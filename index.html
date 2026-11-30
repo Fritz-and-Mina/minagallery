@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MINA Gallery Wall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="MINA Gallery & Café, Weteringschans 69 Amsterdam, opposite the Rijksmuseum. Contemporary and digital art, specialty coffee, and an open call for artists.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +13,7 @@
 /* Layout: the page is a gallery wall — spotlit hero, a horizontal hanging wall for the archive, daylight bands for café and visit. */
 :root{
   --plaster:#E7E9E8; --plaster-2:#DADDDC; --ink:#15171A; --ink-2:#4A4F55; --rule:#C3C8C8;
-  --ultra:#1C34D9; --ultra-ink:#FFFFFF; --spot:rgba(255,248,226,.92); --wall:#1B1D20; --wall-ink:#ECEDEA;
+  --ultra:#1C34D9; --ultra-ink:#FFFFFF; --canal:#C9D3DE; --bike:#D9AFA4; --road:#C4C8C7; --tram:#FBFBF8; --spot:rgba(255,248,226,.92); --wall:#1B1D20; --wall-ink:#ECEDEA;
   --display:"Archivo","Arial Narrow",system-ui,sans-serif;
   --text:"Newsreader",Georgia,"Times New Roman",serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -21,10 +22,10 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --plaster:#121315; --plaster-2:#1A1C1F; --ink:#E9EAE6; --ink-2:#A3A8AD; --rule:#2E3135;
-  --ultra:#7C8DFF; --ultra-ink:#0B0D1A; --wall:#0B0C0D; --wall-ink:#ECEDEA; color-scheme:dark}}
+  --ultra:#7C8DFF; --ultra-ink:#0B0D1A; --canal:#1B2633; --bike:#4A2F2B; --road:#25282C; --tram:#D9DCD8; --wall:#0B0C0D; --wall-ink:#ECEDEA; color-scheme:dark}}
 :root[data-theme="dark"]{
   --plaster:#121315; --plaster-2:#1A1C1F; --ink:#E9EAE6; --ink-2:#A3A8AD; --rule:#2E3135;
-  --ultra:#7C8DFF; --ultra-ink:#0B0D1A; --wall:#0B0C0D; --wall-ink:#ECEDEA; color-scheme:dark}
+  --ultra:#7C8DFF; --ultra-ink:#0B0D1A; --canal:#1B2633; --bike:#4A2F2B; --road:#25282C; --tram:#D9DCD8; --wall:#0B0C0D; --wall-ink:#ECEDEA; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--plaster);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--wall)}
@@ -154,6 +155,9 @@ footer{background:var(--wall);color:var(--wall-ink);padding-block:48px calc(env(
 footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 @media (max-width:760px){footer .cols{grid-template-columns:minmax(0,1fr)}}
 footer .mono{opacity:.65}
+.foot-id{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid color-mix(in srgb,var(--wall-ink) 22%,transparent)}
+.foot-name{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(44px,8.4vw,128px);line-height:.85;letter-spacing:-.02em;min-width:0}
+.foot-id address{font-style:normal;font-family:var(--display);font-variation-settings:"wdth" 100;font-weight:600;font-size:clamp(20px,2.4vw,30px);line-height:1.2}
 .proto{font-family:var(--mono);font-size:11px;letter-spacing:.05em;opacity:.6;margin-top:28px}
 
 
@@ -161,25 +165,30 @@ footer .mono{opacity:.65}
 .frame img,.drawer .poster img{width:100%;height:100%;object-fit:cover;display:block}
 .frame.sq{aspect-ratio:1/1}
 
-/* WAKE THE BEANS — café scrollytelling, its own warm world inside the site */
-.brew{--bean:#3B2417;--crema:#C98B4E;--milk:#F7EFE4;--roast:#1E120B;--foam:#FFF8EE;background:var(--roast);color:var(--milk);position:relative}
-.brew-stage{height:260vh;position:relative}
-.brew-sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);min-height:min(640px,calc(100vh - 56px));display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,64px);padding-block:32px}
-@media (max-width:860px){.brew-stage{height:300vh}.brew-sticky{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:16px}}
-.brew h2{font-variation-settings:"wdth" 125;font-size:clamp(46px,7.4vw,112px);line-height:.85;letter-spacing:-.01em;color:var(--foam)}
-.brew h2 em{font-family:var(--text);font-style:italic;font-weight:400;font-variation-settings:normal;color:var(--crema);letter-spacing:0}
-.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px;max-width:44ch}
-.steps li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;opacity:.38;transition:opacity .4s,transform .4s}
-.steps li.on{opacity:1;transform:translateX(6px)}
-.steps .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--crema);padding-top:4px}
-.steps b{font-family:var(--display);font-variation-settings:"wdth" 100;font-size:20px;font-weight:700;color:var(--foam)}
-.steps span.t{grid-column:2;font-size:16px;color:color-mix(in srgb,var(--milk) 80%,transparent)}
-.brew-canvas{position:relative;width:100%;aspect-ratio:1/1;max-width:640px;max-height:calc(100vh - 120px);justify-self:center}
-@media (max-width:860px){.brew-canvas{max-height:52vh;order:-1}}
-.brew-canvas canvas{width:100%;height:100%;display:block}
-.brew .meter{display:flex;gap:6px;margin-top:22px}
-.brew .meter i{height:3px;flex:1;background:color-mix(in srgb,var(--milk) 18%,transparent);position:relative;overflow:hidden}
-.brew .meter i::after{content:"";position:absolute;inset:0;background:var(--crema);transform:scaleX(var(--f,0));transform-origin:left}
+/* WAKE THE BEANS — one continuous coffee film; the stream and the room drift from espresso to the colours of the artwork */
+.brew{--bean:#3B2417;--crema:#C98B4E;--milk:#F7EFE4;--roast:#1E120B;--foam:#FFF8EE;--cbg:#F2EADF;--cfg:#1E120B;--cacc:#8A4F24;background:var(--cbg);color:var(--cfg);position:relative}
+.brew-film{position:relative}
+.brew-scene{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none;z-index:0}
+.brew-scene canvas{width:100%;height:100%;display:block}
+.chap{position:relative;z-index:1;min-height:125vh;display:flex;align-items:center}
+.chap>.wrap{width:100%}
+.chap-txt{max-width:min(46%,580px)}
+.chap.r .chap-txt{margin-left:auto}
+.chap.c4{min-height:170vh;align-items:flex-start;padding-top:62vh}
+.chap .num{font-family:var(--text);font-size:clamp(56px,7vw,104px);line-height:1;font-weight:300;color:var(--cacc)}
+.chap .mono{color:var(--cacc)}
+.chap h2{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;font-size:clamp(46px,7.2vw,118px);line-height:.84;letter-spacing:-.015em;margin:12px 0 0;color:var(--cfg);text-wrap:balance}
+.chap h2 em{display:block;font-family:var(--text);text-transform:none;font-style:italic;font-weight:400;font-variation-settings:normal;letter-spacing:0;font-size:.4em;line-height:1.12;margin-top:.35em;color:var(--cacc)}
+.chap p{font-size:18px;max-width:42ch;margin-top:18px}
+.chap .label{display:inline-block;background:var(--foam);color:var(--roast);padding:12px 16px;margin-top:20px;font-family:var(--mono);font-size:12px;line-height:1.55;box-shadow:0 2px 0 rgba(30,18,11,.12)}
+.chap .label b{font-family:var(--display);font-size:15px;display:block;letter-spacing:.04em}
+@media (max-width:760px){
+ .chap{min-height:120vh;align-items:flex-end;padding-bottom:8vh}
+ .chap.c4{min-height:170vh;align-items:flex-end;padding-top:0}
+ .chap-txt,.chap.r .chap-txt{max-width:none;margin-left:0;background:color-mix(in srgb,var(--cbg) 88%,transparent);padding:18px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+ .chap h2{font-size:clamp(40px,12vw,64px)}
+}
+.brew-after{background:var(--roast);color:var(--milk);position:relative;z-index:1}
 .marquee{border-block:1px solid color-mix(in srgb,var(--milk) 18%,transparent);overflow:hidden;white-space:nowrap;padding-block:18px}
 .marquee div{display:inline-block;animation:mq 28s linear infinite;font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(28px,4vw,52px);color:var(--foam)}
 .marquee div span{color:var(--crema);font-family:var(--text);font-style:italic;font-weight:400;font-variation-settings:normal;margin:0 .5em}
@@ -278,10 +287,8 @@ footer .mono{opacity:.65}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-
 
 <header class="top">
   <div class="wrap">
@@ -344,21 +351,31 @@ footer .mono{opacity:.65}
 </section>
 
 <section class="brew" id="cafe" aria-labelledby="cafe-h">
-  <div class="brew-stage" id="brewStage">
-    <div class="wrap brew-sticky">
-      <div>
-        <div class="mono" style="color:var(--crema)">MINA Café · Wake the beans</div>
-        <h2 id="cafe-h">Wake the beans. <em>Then look at art.</em></h2>
-        <ol class="steps" id="steps">
-          <li class="on"><span class="k">01</span><b>Wake the beans</b><span class="t">Every cup starts with freshly ground beans, ground when you order.</span></li>
-          <li><span class="k">02</span><b>Pour slowly</b><span class="t">Espresso, then milk, at the bar between the paintings.</span></li>
-          <li><span class="k">03</span><b>Art in every cup</b><span class="t">Take your coffee upstairs, sit with the work on the wall, stay as long as you like.</span></li>
-        </ol>
-        <div class="meter" aria-hidden="true"><i id="m1"></i><i id="m2"></i><i id="m3"></i></div>
-      </div>
-      <div class="brew-canvas"><canvas id="brew" role="img" aria-label="Animated coffee: sleepy coffee beans wake up, are poured into a MINA cup, and the latte foam turns into a painting"></canvas></div>
-    </div>
+  <div class="brew-film" id="brewStage">
+    <div class="brew-scene"><canvas id="brew" role="img" aria-label="Animated coffee film: a coffee bean wakes up and splits, the grounds fall into a dripper, a kettle pours, and the coffee flows across the page as a ribbon that slowly takes on the colours of a painting, until the latte in a MINA cup becomes the artwork"></canvas></div>
+    <div class="chap c1"><div class="wrap"><div class="chap-txt">
+      <div class="mono">MINA Café · Specialty coffee</div>
+      <div class="num" aria-hidden="true">1</div>
+      <h2 id="cafe-h">Wake the beans <em>then look at art.</em></h2>
+      <p>Every cup starts as a sleepy bean, ground the moment you order. Specialty coffee, across the street from the Rijksmuseum.</p>
+    </div></div></div>
+    <div class="chap c2 r"><div class="wrap"><div class="chap-txt">
+      <div class="num" aria-hidden="true">2</div>
+      <h2>Let it bloom <em>a slow pour and thirty seconds of patience.</em></h2>
+      <p>Espresso, filter or a flat white, made at the bar between the paintings.</p>
+    </div></div></div>
+    <div class="chap c3"><div class="wrap"><div class="chap-txt">
+      <div class="num" aria-hidden="true">3</div>
+      <h2>Stay a little longer <em>and your coffee takes on the colours of the room.</em></h2>
+      <p>Take your cup upstairs, sit with the work on the wall and stay as long as you like. Open every day, 08:00 – 18:00.</p>
+    </div></div></div>
+    <div class="chap c4"><div class="wrap"><div class="chap-txt">
+      <div class="num" aria-hidden="true">4</div>
+      <h2>Art in every cup</h2>
+      <div class="label"><b>MINA</b>Latte on porcelain, 2026<br>Colours after Kirillai Mihai, shown at MINA in 2024</div>
+    </div></div></div>
   </div>
+  <div class="brew-after">
   <div class="marquee" aria-hidden="true"><div>Wake the beans<span>and</span>look at art<span>·</span>coffee opposite the Rijksmuseum<span>·</span>Wake the beans<span>and</span>look at art<span>·</span>coffee opposite the Rijksmuseum<span>·</span></div></div>
   <div class="wrap">
     <div class="cafe-info">
@@ -366,6 +383,7 @@ footer .mono{opacity:.65}
       <div><div class="mono">Evenings</div><h3>Art talks &amp; pizza</h3><p>A regular night to talk about the work on the wall. Everyone is welcome, whatever you know about art.</p></div>
       <div><div class="mono">On the digital floor</div><h3>Collect with your latte</h3><p>Set up a wallet with our team and collect digital art, as at the Crypto Art Museum shows.</p></div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -378,21 +396,50 @@ footer .mono{opacity:.65}
       <div class="fact"><div class="mono">Opening hours</div><div class="big">Every day<br>08:00 – 18:00</div><p class="muted">Openings run 17:30 – 20:30 on the first night of a show.</p></div>
       <div class="fact"><div class="mono">Getting here</div><div class="big">Metro 52 · Vijzelgracht</div><p class="muted">A few minutes on foot. Tram stops at the Rijksmuseum and Weteringcircuit.</p></div>
     </div>
-    <div class="mapbox" aria-label="Schematic map">
-      <svg viewBox="0 0 900 260" role="img" aria-label="Schematic: MINA on Weteringschans, Rijksmuseum to the south, Museumplein beyond">
-        <rect width="900" height="260" style="fill:var(--plaster-2)"/>
-        <path d="M0 96 H900" stroke-width="26" fill="none" style="stroke:var(--rule)"/>
-        <path d="M0 96 H900" stroke-width="2" stroke-dasharray="2 10" fill="none" style="stroke:var(--ultra)"/>
-        <text x="24" y="70" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1" style="fill:var(--ink-2)">LIJNBAANSGRACHT / SINGELGRACHT</text>
-        <text x="24" y="130" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1" style="fill:var(--ink-2)">WETERINGSCHANS</text>
-        <rect x="430" y="30" width="70" height="46" style="fill:var(--ultra)"/>
-        <text x="465" y="58" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" style="fill:var(--ultra-ink)">MINA</text>
-        <rect x="508" y="30" width="80" height="46" fill="none" style="stroke:var(--ink-2)"/>
-        <text x="548" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill:var(--ink-2)">THE FRITZ</text>
-        <rect x="330" y="140" width="300" height="70" fill="none" stroke-width="1.5" style="stroke:var(--ink)"/>
-        <text x="480" y="182" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="18" style="fill:var(--ink)">Rijksmuseum</text>
-        <text x="480" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill:var(--ink-2)">↓ MUSEUMPLEIN · VAN GOGH MUSEUM · STEDELIJK</text>
-        <circle cx="780" cy="96" r="9" style="fill:var(--ink)"/><text x="780" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill:var(--ink-2)">M 52 VIJZELGRACHT</text>
+    <div class="mapbox" aria-label="Schematic street map">
+      <svg id="street" viewBox="0 0 900 340" role="img" aria-label="Schematic street: Leidseplein to the west, The Fritz and MINA next to each other on Weteringschans, a tram and cyclists on the bike lanes, the Rijksmuseum to the south">
+        <defs>
+          <g id="cyc"><circle cx="0" cy="0" r="6.5" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/><circle cx="21" cy="0" r="6.5" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/><path d="M0 0 L8 -1 L17 -10 L21 0 M8 -1 L6 -12 M17 -10 L18 -14" fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke:var(--ink)"/><path d="M6 -12 L12 -24 L18 -14" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--ink)"/><circle cx="13" cy="-28" r="3.6" style="fill:var(--ink)"/></g>
+        </defs>
+        <rect width="900" height="340" style="fill:var(--plaster-2)"/>
+        <rect width="900" height="26" style="fill:var(--canal)"/>
+        <text x="24" y="17" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" style="fill:var(--ink-2)">LIJNBAANSGRACHT · SINGELGRACHT</text>
+        <g fill="none" stroke-width="1" style="stroke:var(--rule)">
+          <path d="M20 88 V48 L36 38 L52 48 V88 M60 88 V44 H96 V88 M104 88 V50 L122 36 L140 50 V88 M148 88 V46 H182 V88 M190 88 V42 L206 34 L222 42 V88 M230 88 V48 H268 V88 M276 88 V44 L294 36 L312 44 V88 M320 88 V50 H356 V88 M364 88 V46 L382 38 L400 46 V88"/>
+          <path d="M600 88 V46 H636 V88 M644 88 V42 L662 34 L680 42 V88 M688 88 V48 H724 V88 M732 88 V44 L750 36 L768 44 V88 M776 88 V50 H812 V88 M820 88 V46 L838 38 L856 46 V88"/>
+        </g>
+        <rect x="410" y="36" width="96" height="52" fill="none" stroke-width="1.5" style="stroke:var(--ink-2)"/>
+        <text x="458" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill:var(--ink-2)">THE FRITZ</text>
+        <rect x="514" y="36" width="76" height="52" style="fill:var(--ultra)"/>
+        <text x="552" y="67" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" style="fill:var(--ultra-ink)">MINA</text>
+        <rect y="88" width="900" height="8" style="fill:var(--plaster)"/>
+        <rect y="96" width="900" height="20" style="fill:var(--bike)"/>
+        <rect y="116" width="900" height="54" style="fill:var(--road)"/>
+        <path d="M0 120 H900" stroke-width="1" stroke-dasharray="1 0" style="stroke:var(--ink-2)" opacity=".35"/>
+        <path d="M0 138 H900 M0 152 H900" stroke-width="2" style="stroke:var(--ink-2)" opacity=".55"/>
+        <rect y="170" width="900" height="20" style="fill:var(--bike)"/>
+        <rect y="190" width="900" height="8" style="fill:var(--plaster)"/>
+        <path d="M0 116 H900 M0 170 H900" stroke-width="1" stroke-dasharray="6 6" style="stroke:var(--plaster)"/>
+        <g id="tram" transform="translate(-270 122)">
+          <path d="M70 -2 L82 -12 M82 -12 L94 -2" fill="none" stroke-width="1.5" style="stroke:var(--ink)"/>
+          <path d="M2 4 Q2 0 6 0 H78 V34 H6 Q2 34 2 30 Z M84 0 H160 V34 H84 Z M166 0 H232 Q246 0 248 14 V30 Q248 34 244 34 H166 Z" stroke-width="1.5" style="fill:var(--tram);stroke:var(--ink)"/>
+          <g style="fill:var(--ink)" opacity=".85"><rect x="10" y="6" width="16" height="11"/><rect x="30" y="6" width="16" height="11"/><rect x="58" y="6" width="16" height="11"/><rect x="90" y="6" width="16" height="11"/><rect x="126" y="6" width="16" height="11"/><rect x="172" y="6" width="16" height="11"/><rect x="192" y="6" width="16" height="11"/><path d="M222 6 H236 Q243 8 244 17 H222 Z"/></g>
+          <g style="fill:var(--plaster-2)" stroke-width="1" ><rect x="48" y="6" width="8" height="26" style="stroke:var(--ink)"/><rect x="110" y="6" width="12" height="26" style="stroke:var(--ink)"/><rect x="146" y="6" width="10" height="26" style="stroke:var(--ink)"/><rect x="210" y="6" width="9" height="26" style="stroke:var(--ink)"/></g>
+          <rect x="2" y="23" width="246" height="4" style="fill:var(--ultra)"/>
+        </g>
+        <g class="cyc" data-dir="1" data-o=".05" data-s="1.4" data-y="113" transform="translate(40 113)"><use href="#cyc"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g>
+        <g class="cyc" data-dir="1" data-o=".42" data-s="1.1" data-y="113" transform="translate(380 113)"><use href="#cyc"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g>
+        <g class="cyc" data-dir="1" data-o=".71" data-s="1.7" data-y="113" transform="translate(650 113)"><use href="#cyc"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g>
+        <g class="cyc" data-dir="-1" data-o=".2" data-s="1.3" data-y="187" transform="translate(200 187) scale(-1 1)"><use href="#cyc"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g>
+        <g class="cyc" data-dir="-1" data-o=".55" data-s="1.6" data-y="187" transform="translate(520 187) scale(-1 1)"><use href="#cyc"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g>
+        <g class="cyc" data-dir="-1" data-o=".86" data-s="1.05" data-y="187" transform="translate(800 187) scale(-1 1)"><use href="#cyc"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g>
+        <text x="24" y="220" font-family="Archivo, sans-serif" font-weight="800" font-size="15" style="fill:var(--ink)">← LEIDSEPLEIN</text>
+        <text x="24" y="240" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" style="fill:var(--ink-2)">WETERINGSCHANS</text>
+        <circle cx="862" cy="216" r="8" style="fill:var(--ink)"/>
+        <text x="846" y="220" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" style="fill:var(--ink-2)">VIJZELGRACHT · M52 →</text>
+        <rect x="330" y="236" width="300" height="60" fill="none" stroke-width="1.5" style="stroke:var(--ink)"/>
+        <text x="480" y="272" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="18" style="fill:var(--ink)">Rijksmuseum</text>
+        <text x="480" y="326" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill:var(--ink-2)">↓ MUSEUMPLEIN · VAN GOGH MUSEUM · STEDELIJK</text>
       </svg>
     </div>
   </div>
@@ -463,7 +510,7 @@ footer .mono{opacity:.65}
       <div class="rate hot"><div class="mono">A whole day · 8 hours</div><div class="price">€400</div><p>From the first espresso to the last idea on the whiteboard. Or a talk in the afternoon and music at night.</p></div>
       <div class="rate"><div class="mono">Always in the box</div><ul><li>Wifi, screen and presentation gear</li><li>Air conditioning</li><li>Fresh coffee, tea and snacks from the café</li><li>Lunch and drinks on request</li></ul></div>
     </div>
-    <p class="mono muted" style="margin-top:12px">Rates as on the current minagallery.nl. VAT <span class="tbc">tbc</span></p>
+    <p class="mono muted" style="margin-top:12px">Rates as on the current minagallery.nl, excl. VAT.</p>
   </div>
 </section>
 <section class="band" style="padding-top:0">
@@ -527,12 +574,13 @@ footer .mono{opacity:.65}
 
 <footer>
   <div class="wrap">
+    <div class="foot-id"><div class="foot-name">MINA Gallery</div><address>Weteringschans 69<br>1017 RX, Amsterdam</address></div>
     <div class="cols">
-      <div><div class="logo">MINA</div><p style="margin-top:10px;opacity:.8">Gallery &amp; Café<br>Weteringschans 69, Amsterdam</p></div>
+      <div><div class="mono">Open</div><p style="opacity:.8">Gallery &amp; Café<br>Every day 08:00 – 18:00</p></div>
       <div><div class="mono">Newsletter</div><p style="opacity:.8">Openings and new shows, once a month. <span class="tbc">signup tbc</span></p></div>
       <div><div class="mono">Follow</div><p style="opacity:.8"><a href="https://www.instagram.com/minagallery.cafe/" target="_blank" rel="noopener">Instagram @minagallery.cafe</a><br>+31 6 2036 8280</p></div>
     </div>
-    <div class="proto">Prototype v3 · 30-11-2026 · posters and photos from minagallery.nl and @minagallery.cafe.</div>
+    <div class="proto">Prototype v5 · 30-11-2026 · posters and photos from minagallery.nl and @minagallery.cafe; Playground images are AI impressions.</div>
   </div>
 </footer>
 
@@ -648,70 +696,146 @@ hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();tx=
 hero.addEventListener("pointerleave",()=>{tx=.72;ty=.42});
 addEventListener("resize",()=>{sp.width=0;if(reduce)drawSpot();});
 
-// WAKE THE BEANS — scroll-driven coffee scene
-const bc=document.getElementById("brew"),stage=document.getElementById("brewStage");
+// WAKE THE BEANS — one continuous coffee film (v5). Objects ride with the page; the stream connects them and drifts to the artwork's palette.
+const bc=document.getElementById("brew"),stage=document.getElementById("brewStage"),cafe=document.getElementById("cafe"),chaps=[...stage.querySelectorAll(".chap")];
 const art=new Image();art.src="img/kirillai-work.jpg";
-let P=0,Pt=0,T=0;
-const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,mix=(a,b,t)=>a+(b-a)*t;
-function sizeBrew(){const r=bc.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);bc.width=Math.max(1,r.width*d);bc.height=Math.max(1,r.height*d)}
-function progress(){const r=stage.getBoundingClientRect(),total=r.height-innerHeight*.9;Pt=clamp(-r.top/Math.max(1,total))}
-const BEANS=[...Array(9)].map((_,i)=>({a:i/9*Math.PI*2,r:.9+((i*37)%10)/40,s:.85+((i*53)%10)/30,ph:i*1.7}));
-function bean(g,x,y,s,rot,eye){g.save();g.translate(x,y);g.rotate(rot);
-  const w=22*s,h=30*s,gr=g.createRadialGradient(-w*.3,-h*.35,2,0,0,h);gr.addColorStop(0,"#7A4A2C");gr.addColorStop(.6,"#4A2B19");gr.addColorStop(1,"#2A170D");
-  g.fillStyle=gr;g.beginPath();g.ellipse(0,0,w,h,0,0,7);g.fill();
-  g.strokeStyle="#1A0D06";g.lineWidth=2.2*s;g.beginPath();g.moveTo(0,-h*.82);g.bezierCurveTo(w*.45,-h*.3,-w*.45,h*.3,0,h*.82);g.stroke();
-  // face: closed lids -> open eyes
-  g.fillStyle="#FFF8EE";g.strokeStyle="#FFF8EE";g.lineWidth=2*s;
-  for(const ex of [-w*.42,w*.42]){if(eye<.15){g.beginPath();g.arc(ex,-h*.12,4*s,.15*Math.PI,.85*Math.PI);g.stroke()}else{g.beginPath();g.ellipse(ex,-h*.12,4.4*s,4.4*s*eye,0,0,7);g.fill();g.fillStyle="#1A0D06";g.beginPath();g.arc(ex+1*s,-h*.1,2*s*eye,0,7);g.fill();g.fillStyle="#FFF8EE"}}
-  if(eye>.5){g.beginPath();g.arc(0,h*.18,5*s,.1*Math.PI,.9*Math.PI);g.stroke()}
-  g.restore()}
+let W=1,H=1,DPR=1,FT=null,FTt=0,FH=1,CH=[],CC=[.12,.36,.6,.86],T=0,lastBg="";
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,mix=(a,b,t)=>a+(b-a)*t,sm=t=>(t=clamp(t),t*t*(3-2*t));
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function ramp(st,t){t=clamp(t);for(let i=1;i<st.length;i++)if(t<=st[i][0]){const a=st[i-1],b=st[i],k=(t-a[0])/((b[0]-a[0])||1),A=hex(a[1]),B=hex(b[1]);return A.map((v,j)=>Math.round(mix(v,B[j],k)))}return hex(st[st.length-1][1])}
+const rgba=(c,a=1)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`,shade=(c,k)=>c.map(v=>Math.round(clamp(v*k,0,255)));
+// palettes: espresso and crème → saffron, turquoise, ultramarine-violet and carmine from Kirillai Mihai's painting
+const BG=[[0,"#F2EADF"],[.3,"#EBDCC8"],[.5,"#F2D894"],[.7,"#EDB938"],[1,"#E6A817"]];
+const ACC=[[0,"#8A4F24"],[.4,"#8A4F24"],[.6,"#3A2FB0"],[1,"#2E2590"]];
+const STREAM=[[0,"#2A170D"],[.3,"#4A2A18"],[.44,"#7A4522"],[.54,"#A8601C"],[.64,"#C2243A"],[.76,"#1FB5B8"],[1,"#1FB5B8"]];
+const STRIPE=[[0,"#C98B4E"],[.44,"#E2B57A"],[.56,"#22C2C4"],[.7,"#3A2FB0"],[.84,"#C2243A"],[1,"#F4EBD8"]];
+const MOB=()=>W<760;
+function sizeBrew(){const r=bc.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=Math.max(1,r.width);H=Math.max(1,r.height);bc.width=Math.round(W*DPR);bc.height=Math.round(H*DPR);
+ FH=Math.max(1,stage.offsetHeight);CH=chaps.map(c=>({top:c.offsetTop,h:c.offsetHeight}));CC=CH.map(c=>(c.top+c.h/2)/FH)}
+function progress(){FTt=stage.getBoundingClientRect().top;if(FT===null||reduce)FT=FTt}
+function anchorX(f){const V=MOB()?[.62,.38,.6,.5]:[.72,.3,.7,.66];if(f<=CC[0])return V[0];for(let i=1;i<4;i++)if(f<=CC[i])return mix(V[i-1],V[i],sm((f-CC[i-1])/(CC[i]-CC[i-1])));return V[3]}
+const spiralA=f=>Math.exp(-Math.pow((f-CC[2])/.09,2));
+const rnd=i=>((i*9301+49297)%233280)/233280;
+
+function bean(g,x,y,s,rot,eye,split){
+ const w=64*s,h=88*s,shape=()=>{g.beginPath();g.ellipse(0,0,w,h,0,0,7)};
+ for(const side of split>0?[-1,1]:[0]){
+  g.save();g.translate(x+side*split*80*s,y-split*24*s);g.rotate(rot+side*split*.7);
+  if(side){g.beginPath();g.rect(side<0?-w-4:0,-h-4,w+4,2*h+8);g.clip()}
+  const gr=g.createRadialGradient(-w*.35,-h*.4,4*s,0,0,h*1.05);gr.addColorStop(0,"#8B5A36");gr.addColorStop(.45,"#5A341E");gr.addColorStop(1,"#24130A");
+  g.fillStyle=gr;shape();g.fill();
+  g.strokeStyle="#1A0C05";g.lineWidth=7*s;g.lineCap="round";g.beginPath();g.moveTo(0,-h*.86);g.bezierCurveTo(w*.42,-h*.3,-w*.42,h*.3,0,h*.86);g.stroke();
+  g.strokeStyle="rgba(255,220,180,.2)";g.lineWidth=2*s;g.beginPath();g.moveTo(5*s,-h*.84);g.bezierCurveTo(w*.48,-h*.28,-w*.36,h*.32,5*s,h*.84);g.stroke();
+  g.fillStyle="rgba(255,236,210,.16)";g.beginPath();g.ellipse(-w*.42,-h*.38,w*.18,h*.3,-.35,0,7);g.fill();
+  if(side){g.save();shape();g.clip();const ig=g.createLinearGradient(side<0?-8*s:8*s,0,0,0);ig.addColorStop(0,"rgba(156,106,67,0)");ig.addColorStop(1,"#B07A4E");g.fillStyle=ig;g.fillRect(side<0?-10*s:0,-h,10*s,2*h);g.restore()}
+  // face: sleepy lids that open, gone once the bean splits
+  const fa=clamp(1-split*3);if(fa>0){g.globalAlpha=fa;g.lineWidth=3*s;g.strokeStyle="#FFF4E6";g.fillStyle="#FFF4E6";
+   for(const ex of [-w*.46,w*.46]){if(eye<.2){g.beginPath();g.arc(ex,-h*.1,9*s,.15*Math.PI,.85*Math.PI);g.stroke()}else{g.beginPath();g.ellipse(ex,-h*.1,9*s,9*s*eye,0,0,7);g.fill();g.fillStyle="#1A0C05";g.beginPath();g.arc(ex+2*s,-h*.08,4.4*s*eye,0,7);g.fill();g.fillStyle="#FFF4E6"}}
+   if(eye>.6){g.beginPath();g.arc(0,h*.2,10*s,.15*Math.PI,.85*Math.PI);g.stroke()}g.globalAlpha=1}
+  g.restore()}}
+function miniBean(g,x,y,s,rot){g.save();g.translate(x,y);g.rotate(rot);g.fillStyle="#3B2214";g.beginPath();g.ellipse(0,0,9*s,12*s,0,0,7);g.fill();g.strokeStyle="#140803";g.lineWidth=1.6*s;g.beginPath();g.moveTo(0,-10*s);g.quadraticCurveTo(4*s,0,0,10*s);g.stroke();g.restore()}
+function kettle(g,x,y,s,tilt){
+ g.save();g.translate(x,y);g.rotate(tilt);
+ const st=g.createLinearGradient(-70*s,0,70*s,0);st.addColorStop(0,"#6E767D");st.addColorStop(.35,"#EEF1F2");st.addColorStop(.6,"#B8BFC4");st.addColorStop(1,"#5E666C");
+ g.lineCap="round";g.strokeStyle="#262321";g.lineWidth=12*s;g.beginPath();g.moveTo(50*s,-48*s);g.bezierCurveTo(124*s,-62*s,124*s,42*s,60*s,40*s);g.stroke();
+ g.strokeStyle=st;g.lineWidth=11*s;g.beginPath();g.moveTo(-56*s,38*s);g.bezierCurveTo(-122*s,40*s,-110*s,-70*s,-150*s,-92*s);g.stroke();
+ g.fillStyle=st;g.beginPath();g.moveTo(-48*s,-58*s);g.lineTo(48*s,-58*s);g.bezierCurveTo(70*s,-10*s,74*s,40*s,66*s,56*s);g.lineTo(-66*s,56*s);g.bezierCurveTo(-74*s,40*s,-70*s,-10*s,-48*s,-58*s);g.fill();
+ g.fillStyle="#2F2B28";g.fillRect(-66*s,52*s,132*s,8*s);
+ g.fillStyle=st;g.beginPath();g.ellipse(0,-58*s,50*s,13*s,0,Math.PI,0);g.fill();g.fillStyle="#262321";g.beginPath();g.arc(0,-74*s,8*s,0,7);g.fill();
+ g.restore();const tx=-154*s,ty=-94*s,c=Math.cos(tilt),sn=Math.sin(tilt);return [x+tx*c-ty*sn,y+tx*sn+ty*c]}
+function dripper(g,x,y,s,bloom){
+ const rw=86*s,bw=26*s,hh=96*s;
+ const tg=g.createLinearGradient(x-rw,0,x+rw,0);tg.addColorStop(0,"#7E3218");tg.addColorStop(.4,"#D0744A");tg.addColorStop(.7,"#B4552E");tg.addColorStop(1,"#6E2A12");
+ g.fillStyle="#9A4524";g.beginPath();g.ellipse(x,y+hh+8*s,72*s,13*s,0,0,7);g.fill();
+ g.fillStyle="#C8683A";g.beginPath();g.ellipse(x,y+hh+3*s,68*s,11*s,0,0,7);g.fill();
+ g.fillStyle=tg;g.beginPath();g.moveTo(x-rw,y);g.lineTo(x+rw,y);g.lineTo(x+bw,y+hh);g.lineTo(x-bw,y+hh);g.closePath();g.fill();
+ g.strokeStyle="rgba(60,20,8,.3)";g.lineWidth=1.5*s;for(let k=-3;k<=3;k++){g.beginPath();g.moveTo(x+k*rw/4.3,y+8*s);g.lineTo(x+k*bw/4.3,y+hh-4*s);g.stroke()}
+ g.fillStyle="#D9835A";g.beginPath();g.ellipse(x,y,rw,16*s,0,0,7);g.fill();
+ g.fillStyle="#5A2610";g.beginPath();g.ellipse(x,y+2*s,rw-8*s,12*s,0,0,7);g.fill();
+ if(bloom>0){g.save();g.beginPath();g.ellipse(x,y+2*s,rw-9*s,11*s,0,0,7);g.clip();g.globalAlpha=bloom;g.fillStyle="#6B3B1C";g.fillRect(x-rw,y-20*s,2*rw,40*s);
+  for(let i=0;i<16;i++){const r=rnd(i+3),bx=x+(r-.5)*rw*1.5,by=y+((i%3)-1)*4*s,br=(2+r*4)*s*(.7+.3*Math.sin(T*3+i));g.fillStyle="rgba(214,160,104,.85)";g.beginPath();g.arc(bx,by,br,0,7);g.fill()}g.restore()}
+ return y+hh+10*s}
+function paintedFrame(g,x,y,F,s,a){
+ g.save();g.globalAlpha=a;g.translate(x,y);g.rotate(-.018);g.lineJoin="round";
+ g.strokeStyle="#3A2FB0";g.lineWidth=22*s;g.strokeRect(-F,-F,2*F,2*F);
+ g.strokeStyle="#5546D8";g.lineWidth=7*s;g.strokeRect(-F+5*s,-F-5*s,2*F-8*s,2*F+8*s);
+ g.fillStyle="#E0457B";const n=Math.round(F*8/(30*s));for(let i=0;i<n;i++){const t=i/n*4,sd=Math.floor(t),u=t-sd,P=[[-F+u*2*F,-F],[F,-F+u*2*F],[F-u*2*F,F],[-F,F-u*2*F]][sd];g.beginPath();g.arc(P[0],P[1],4.5*s,0,7);g.fill()}
+ g.restore()}
+function cupTop(g,x,y,s,artP,inP,ribbonOn){
+ if(inP<=0)return;g.save();g.globalAlpha=inP;const R=190*s;
+ if(artP>0)paintedFrame(g,x,y,250*s,s,inP*sm(artP*1.4));
+ g.globalAlpha=inP;g.fillStyle="rgba(60,30,10,.2)";g.beginPath();g.ellipse(x+16*s,y+20*s,R,R*.96,0,0,7);g.fill();
+ const sg=g.createRadialGradient(x-40*s,y-50*s,10,x,y,R);sg.addColorStop(0,"#FFFFFF");sg.addColorStop(.8,"#EEE8DE");sg.addColorStop(1,"#CFC7BA");g.fillStyle=sg;g.beginPath();g.arc(x,y,R,0,7);g.fill();
+ g.strokeStyle="rgba(0,0,0,.06)";g.lineWidth=2*s;g.beginPath();g.arc(x,y,R*.8,0,7);g.stroke();
+ g.fillStyle="#F6F1EA";g.strokeStyle="rgba(0,0,0,.08)";g.beginPath();if(g.roundRect)g.roundRect(x+118*s,y-20*s,74*s,40*s,20*s);else g.rect(x+118*s,y-20*s,74*s,40*s);g.fill();g.stroke();
+ g.fillStyle="#FFFFFF";g.beginPath();g.arc(x,y,134*s,0,7);g.fill();
+ g.strokeStyle="#1C34D9";g.lineWidth=5*s;g.beginPath();g.arc(x,y,130*s,0,7);g.stroke();
+ const L=116*s;g.save();g.beginPath();g.arc(x,y,L,0,7);g.clip();
+ const lg=g.createRadialGradient(x,y,4,x,y,L);lg.addColorStop(0,"#EBCDA5");lg.addColorStop(.55,"#B9773F");lg.addColorStop(1,"#6E3E1E");g.fillStyle=lg;g.fillRect(x-L,y-L,2*L,2*L);
+ // latte swirl turning into paint
+ const sw=sm(artP*2.2),rev=sm((artP-.3)/.55);
+ if(sw>0){const cols=["#FFF4E6","#22C2C4","#E3A511","#C2243A","#3A2FB0"];g.lineCap="round";
+  cols.forEach((c,k)=>{g.strokeStyle=c;g.globalAlpha=inP*(k?sw:1-sw*.3)*(1-rev*.6);g.lineWidth=(k?9:14)*s;g.beginPath();for(let r=4;r<L;r+=3){const a=r*.07/s+T*.5+k*1.25,px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;r===4?g.moveTo(px,py):g.lineTo(px,py)}g.stroke()})}
+ else{g.fillStyle="#FFF4E6";g.globalAlpha=inP*.9;const hs=38*s;g.beginPath();g.moveTo(x,y+hs*.45);g.bezierCurveTo(x-hs*1.2,y-hs*.1,x-hs*.5,y-hs*.75,x,y-hs*.2);g.bezierCurveTo(x+hs*.5,y-hs*.75,x+hs*1.2,y-hs*.1,x,y+hs*.45);g.fill()}
+ if(rev>0&&art.complete&&art.naturalWidth){g.globalAlpha=inP*rev;g.translate(x,y);g.rotate((1-rev)*1.6);const k=Math.max(2*L/art.naturalWidth,2*L/art.naturalHeight)*1.08;g.drawImage(art,-art.naturalWidth*k/2,-art.naturalHeight*k*.48,art.naturalWidth*k,art.naturalHeight*k);g.setTransform(DPR,0,0,DPR,0,0)}
+ if(ribbonOn>0&&!reduce){g.globalAlpha=inP*ribbonOn*.5;g.strokeStyle="#FFF4E6";g.lineWidth=2*s;for(let i=0;i<3;i++){const r=((T*.6+i/3)%1)*L;g.globalAlpha=inP*ribbonOn*.5*(1-r/L);g.beginPath();g.arc(x,y,r,0,7);g.stroke()}}
+ g.restore();
+ g.globalAlpha=inP;g.strokeStyle="rgba(255,248,238,.6)";g.lineWidth=5*s;g.beginPath();g.arc(x,y,L-2*s,0,7);g.stroke();
+ g.fillStyle="rgba(255,255,255,.2)";g.beginPath();g.ellipse(x-52*s,y-62*s,42*s,16*s,-.6,0,7);g.fill();
+ g.restore()}
+function ribbon(g,ys,ye,s,fOf,xOf,ys0){
+ if(ye-ys<4)return;const pts=[];for(let y=ys;y<ye;y+=4)pts.push(y);pts.push(ye);
+ const P=pts.map(y=>{const f=fOf(y),x=xOf(y),tw=Math.cos(y*.019-T*2.6+f*6);let w=mix(9,30,sm((f-.25)/.45))*s*(.26+.74*Math.abs(tw));w*=sm((y-ys0)/(26*s));w*=mix(.45,1,sm((ye-y)/(70*s)));return {x,y,f,tw,w}});
+ P.forEach((p,i)=>{const q0=P[Math.max(0,i-2)],q1=P[Math.min(P.length-1,i+2)],dx=q1.x-q0.x,dy=q1.y-q0.y,l=Math.hypot(dx,dy)||1;p.nx=-dy/l;p.ny=dx/l});
+ for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];
+  const col=shade(ramp(STREAM,a.f),a.tw<0?.78:1);
+  const quad=(o1,o2,c)=>{g.fillStyle=c;g.strokeStyle=c;g.lineWidth=.8;g.beginPath();g.moveTo(a.x+a.nx*a.w*o1,a.y+a.ny*a.w*o1);g.lineTo(b.x+b.nx*b.w*o1,b.y+b.ny*b.w*o1);g.lineTo(b.x+b.nx*b.w*o2,b.y+b.ny*b.w*o2);g.lineTo(a.x+a.nx*a.w*o2,a.y+a.ny*a.w*o2);g.closePath();g.fill();g.stroke()};
+  quad(-1,1,rgba(col));
+  const sa=sm((a.f-.4)/.16);if(sa>0){const sc=ramp(STRIPE,a.f),sd=a.tw<0?-1:1;quad(sd*-.05,sd*.55,rgba(shade(sc,a.tw<0?.8:1),.95*sa))}
+  const hl=.32*Math.abs(a.tw);if(hl>.04){g.strokeStyle=`rgba(255,255,255,${hl})`;g.lineWidth=1.6*s;const o=(a.tw<0?-.72:.72);g.beginPath();g.moveTo(a.x+a.nx*a.w*o,a.y+a.ny*a.w*o);g.lineTo(b.x+b.nx*b.w*o,b.y+b.ny*b.w*o);g.stroke()}}
+ // drops thrown off where the stream spirals
+ for(let i=0;i<34;i++){const r=rnd(i+11),y=ys+(((reduce?0:T*.22)+r)%1)*(ye-ys),f=fOf(y),A=spiralA(f);if(A<.08)continue;const x=xOf(y)+(rnd(i+40)-.5)*170*s*A;g.fillStyle=rgba(ramp(i%2?STREAM:STRIPE,f),.85*A);g.beginPath();g.arc(x,y,(2+r*5)*s,0,7);g.fill()}}
+
 function drawBrew(){
-  const g=bc.getContext("2d"),d=Math.min(2,devicePixelRatio||1),W=bc.width/d,H=bc.height/d;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
-  const S=Math.min(W,H)/600,cx=W/2,bob=reduce?0:Math.sin(T*1.4)*6*S,cy=H*.6+bob;
-  const p=P,wake=ease(clamp(p/.28)),pour=ease(clamp((p-.3)/.3)),artP=ease(clamp((p-.62)/.3));
-  // warm glow
-  const bg=g.createRadialGradient(cx,cy-40*S,10,cx,cy-20*S,Math.min(W,H)*.47);bg.addColorStop(0,"rgba(201,139,78,.35)");bg.addColorStop(1,"rgba(201,139,78,0)");g.fillStyle=bg;g.fillRect(0,0,W,H);
-  // gallery frame appears around the cup at the end
-  if(artP>0){g.save();g.globalAlpha=artP;g.strokeStyle="#C9A45C";g.lineWidth=10*S;const fw=380*S,fh=430*S;g.strokeRect(cx-fw/2,cy-fh*.62,fw,fh);g.lineWidth=1.5*S;g.strokeStyle="rgba(201,164,92,.6)";g.strokeRect(cx-fw/2+14*S,cy-fh*.62+14*S,fw-28*S,fh-28*S);
-    g.fillStyle="#FFF8EE";g.fillRect(cx+fw/2-190*S,cy+fh*.38+18*S,190*S,46*S);g.fillStyle="#1E120B";g.font=`700 ${12*S}px Archivo, sans-serif`;g.fillText("MINA",cx+fw/2-178*S,cy+fh*.38+36*S);g.font=`${10*S}px JetBrains Mono, monospace`;g.fillText("Latte on porcelain, 2026",cx+fw/2-178*S,cy+fh*.38+52*S);g.restore()}
-  // shadow + saucer
-  g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(cx,cy+118*S,170*S,26*S,0,0,7);g.fill();
-  const sg=g.createLinearGradient(0,cy+90*S,0,cy+130*S);sg.addColorStop(0,"#FFFFFF");sg.addColorStop(1,"#D9D3C9");g.fillStyle=sg;g.beginPath();g.ellipse(cx,cy+104*S,160*S,30*S,0,0,7);g.fill();
-  g.fillStyle="#E9E3D8";g.beginPath();g.ellipse(cx,cy+100*S,96*S,16*S,0,0,7);g.fill();
-  // cup body
-  const top=cy-70*S,bot=cy+96*S,rw=118*S,bw=78*S;
-  const cg=g.createLinearGradient(cx-rw,0,cx+rw,0);cg.addColorStop(0,"#CFC8BD");cg.addColorStop(.35,"#FFFFFF");cg.addColorStop(.7,"#F1ECE4");cg.addColorStop(1,"#BDB5A8");
-  // handle
-  g.strokeStyle="#E7E1D7";g.lineWidth=20*S;g.beginPath();g.ellipse(cx+rw-6*S,cy+4*S,44*S,40*S,0,-1.2,1.2);g.stroke();
-  g.fillStyle=cg;g.beginPath();g.moveTo(cx-rw,top);g.lineTo(cx+rw,top);g.bezierCurveTo(cx+rw,cy+40*S,cx+bw,bot,cx,bot);g.bezierCurveTo(cx-bw,bot,cx-rw,cy+40*S,cx-rw,top);g.fill();
-  // ultramarine MINA band
-  g.save();g.clip();g.fillStyle="#1C34D9";g.fillRect(cx-rw,cy+6*S,rw*2,22*S);g.fillStyle="#FFF8EE";g.font=`800 ${13*S}px Archivo, sans-serif`;g.textAlign="center";g.fillText("M I N A",cx,cy+22*S);g.restore();
-  // rim + liquid
-  g.fillStyle="#F7F2EA";g.beginPath();g.ellipse(cx,top,rw,26*S,0,0,7);g.fill();
-  const fill=mix(.0,1,pour);if(fill>0){g.save();g.beginPath();g.ellipse(cx,top+4*S,rw-8*S,(26-4)*S,0,0,7);g.clip();
-    const lg=g.createRadialGradient(cx,top,4,cx,top,rw);lg.addColorStop(0,"#B97A44");lg.addColorStop(.7,"#7A4A2A");lg.addColorStop(1,"#3B2417");g.globalAlpha=Math.min(1,fill*1.4);g.fillStyle=lg;g.fillRect(cx-rw,top-30*S,rw*2,60*S);
-    // art blooms in the foam
-    if(artP>0&&art.complete&&art.naturalWidth){g.globalAlpha=artP*.92;g.translate(cx,top+4*S);g.rotate((1-artP)*2.2);g.scale(1,.24);const R=(rw-12*S)*mix(.2,1,artP);g.beginPath();g.arc(0,0,R,0,7);g.clip();const k=Math.max(2*R/art.naturalWidth,2*R/art.naturalHeight);g.drawImage(art,-art.naturalWidth*k/2,-art.naturalHeight*k/2,art.naturalWidth*k,art.naturalHeight*k);g.setTransform(d,0,0,d,0,0)}
-    // latte heart before art takes over
-    const heart=clamp((p-.5)/.12)*(1-artP);if(heart>0){g.globalAlpha=heart;g.fillStyle="#FFF8EE";g.beginPath();const hx=cx,hy=top+2*S,hs=34*S*heart;g.moveTo(hx,hy+hs*.35);g.bezierCurveTo(hx-hs*1.2,hy-hs*.2,hx-hs*.5,hy-hs*.75,hx,hy-hs*.25);g.bezierCurveTo(hx+hs*.5,hy-hs*.75,hx+hs*1.2,hy-hs*.2,hx,hy+hs*.35);g.fill()}
-    g.restore()}
-  g.strokeStyle="rgba(0,0,0,.12)";g.lineWidth=1.5*S;g.beginPath();g.ellipse(cx,top,rw,26*S,0,0,7);g.stroke();
-  // pour stream
-  if(pour>0&&pour<1){const sw=(10+Math.sin(T*8)*2)*S*(1-Math.abs(pour-.5)*1.2);g.fillStyle="#6A3E22";g.beginPath();g.moveTo(cx-sw/2,0);for(let y=0;y<=top;y+=8){g.lineTo(cx-sw/2+Math.sin(y*.05+T*6)*2*S,y)}g.lineTo(cx+sw/2,top);g.lineTo(cx+sw/2,0);g.fill()}
-  // beans: orbit and wake, then dive into the stream
-  BEANS.forEach((b,i)=>{const dive=clamp((pour*1.6)-i*.06);if(dive>=1)return;
-    const ang=b.a+(reduce?0:T*.35);const ox=cx+Math.cos(ang)*230*S*b.r,oy=cy-40*S+Math.sin(ang)*120*S*b.r+(reduce?0:Math.sin(T*2+b.ph)*8*S);
-    const x=mix(ox,cx,ease(dive)),y=mix(oy,-20*S,ease(dive));const sc=S*b.s*(1-dive*.6);
-    bean(g,x,y,sc*1.25,Math.sin(T+b.ph)*.4+ang,wake)});
-  // steam once the cup is full
-  if(pour>.8){g.strokeStyle="rgba(255,248,238,.5)";g.lineWidth=3*S;g.lineCap="round";for(let k=-1;k<=1;k++){g.globalAlpha=(pour-.8)*5*.6;g.beginPath();for(let y=0;y<120*S;y+=4){const x=cx+k*34*S+Math.sin(y*.04+T*2+k)*10*S;y?g.lineTo(x,top-30*S-y):g.moveTo(x,top-30*S)}g.stroke()}g.globalAlpha=1}
+ const g=bc.getContext("2d");g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+ const ft=FT,mob=MOB(),S=Math.min(W/(mob?520:640),H/820,1.25),fOf=y=>(y-ft)/FH;
+ const bg=ramp(BG,fOf(H/2)),ac=ramp(ACC,fOf(H/2)),key=bg.join()+ac.join();
+ if(key!==lastBg){cafe.style.setProperty("--cbg",rgba(bg));cafe.style.setProperty("--cacc",rgba(ac));lastBg=key}
+ if(ft>H||ft+FH<0||!CH.length)return;
+ const at=(i,k)=>ft+CH[i].top+CH[i].h*k;
+ // 1 bean
+ const by=at(0,mob?.3:.42),bx=W*anchorX(fOf(by)),wake=sm((H*.95-by)/(H*.4)),split=sm((H*.52-by)/(H*.3));
+ // 2 dripper + kettle
+ const dy=at(1,mob?.3:.38),dx=W*anchorX(fOf(dy)),enter=sm((H*1.1-dy)/(H*.4)),pour=sm((H*.8-dy)/(H*.3));
+ // 4 cup locks in place and becomes the painting
+ const cxp=W*(mob?.5:.66),cRaw=ft+CH[3].top+H*.55,cy=Math.max(cRaw,H*(mob?.36:.47)),artP=sm((cy-cRaw)/(H*.38)),inP=sm((H*1.3-cy)/(H*.5));
+ const drB=dy+(96+10)*S,ye0=cy<H+60?cy:H+60,ye=pour>=.999?ye0:Math.min(ye0,drB+pour*H*1.5),endP=sm((artP-.15)/.6),ys=mix(drB,ye0,endP);
+ const xOf=y=>{const f=fOf(y);let x=W*anchorX(f)+(reduce?0:Math.sin(y*.011-T*1.3))*10*S+Math.sin(y*.024-T*2.1+1)*spiralA(f)*W*(mob?.18:.13);
+  x=mix(dx,x,sm((y-drB)/(H*.2)));if(cy<H+60)x=mix(x,cxp,sm(1-(cy-y)/(H*.3)));return x};
+ cupTop(g,cxp,cy,S*(mob?.9:1),artP,inP,pour*(1-endP));
+ if(pour>0)ribbon(g,ys,ye,S,fOf,xOf,drB);
+ // grounds and tumbling beans fall from the split bean into the dripper
+ if(split>0&&by<H+100){const x1=dx,y1=dy;g.fillStyle=`rgba(42,23,13,${.9*split})`;
+  for(let i=0;i<90;i++){const r=rnd(i),p=((reduce?.5:T*.45)+i/90)%1;const x=mix(bx,x1,sm(p))+(r-.5)*mix(8,54,Math.sin(p*Math.PI))*S,y=mix(by,y1,p*p);if(y<-10||y>H+10)continue;g.beginPath();g.arc(x,y,(1.2+r*2.4)*S,0,7);g.fill()}
+  for(let i=0;i<7;i++){const p=((reduce?.3:T*.28)+i/7)%1;const x=mix(bx,x1,sm(p))+(rnd(i+90)-.5)*60*S,y=mix(by,y1,p*p);if(y>-20&&y<H+20){g.globalAlpha=split*clamp((1-p)*4);miniBean(g,x,y,S*1.1,T*2+i);g.globalAlpha=1}}}
+ if(enter>0&&dy<H+300&&drB>-40){
+  const kx=dx+(mob?150:200)*S+(1-ease(enter))*W*.5,ky=dy-150*S,tip=kettle(g,kx,ky,S,-.6*pour);
+  if(pour>.04){g.strokeStyle=`rgba(225,240,248,${.85*pour})`;g.lineWidth=3.4*S;g.lineCap="round";g.beginPath();g.moveTo(tip[0],tip[1]);g.quadraticCurveTo(tip[0]-4*S,(tip[1]+dy)/2,dx+8*S,dy);g.stroke()}
+  dripper(g,dx,dy,S,pour)}
+ if(by>-200&&by<H+200)bean(g,bx,by-split*H*.04,S*(mob?1:1.15),reduce?0:Math.sin(T*.9)*.06,wake,split);
 }
-function brewLoop(){P+=(Pt-P)*.12;T+=.016;drawBrew();
-  const st=document.querySelectorAll("#steps li"),idx=P<.3?0:P<.6?1:2;st.forEach((li,i)=>li.classList.toggle("on",i===idx));
-  [["m1",clamp(P/.3)],["m2",clamp((P-.3)/.3)],["m3",clamp((P-.6)/.4)]].forEach(([id,f])=>document.getElementById(id).style.setProperty("--f",f.toFixed(3)));
-  requestAnimationFrame(brewLoop)}
+function brewLoop(){if(!reduce)T+=.016;if(FT===null)progress();FT+=(FTt-FT)*(reduce?1:.2);if(!document.getElementById("view-home").hidden)drawBrew();requestAnimationFrame(brewLoop)}
 addEventListener("scroll",progress,{passive:true});addEventListener("resize",()=>{sizeBrew();progress()});
+if(document.fonts)document.fonts.ready.then(()=>sizeBrew());
 sizeBrew();progress();brewLoop();
+
+// STREET: the tram rides west → east and cyclists pass both ways as you scroll past the map
+const mapEl=document.querySelector(".mapbox"),tram=document.getElementById("tram"),cycs=[...document.querySelectorAll("#street .cyc")];
+function street(){if(!mapEl||!tram)return;const r=mapEl.getBoundingClientRect();if(!r.height)return;const f=clamp((innerHeight-r.top)/(innerHeight+r.height));
+ tram.setAttribute("transform",`translate(${(-270+f*1170).toFixed(1)} 122)`);
+ cycs.forEach(c=>{const d=+c.dataset.dir,o=+c.dataset.o,sp=+c.dataset.s;const x=((((o+f*sp*d)%1)+1)%1)*960-30;c.setAttribute("transform",`translate(${x.toFixed(1)} ${c.dataset.y})${d<0?" scale(-1 1)":""}`);
+  const leg=c.querySelector(".leg");if(leg){const a=f*sp*40+o*9,px=8+Math.cos(a)*4,py=-1+Math.sin(a)*4;leg.setAttribute("d",`M9 -11 L${px.toFixed(1)} ${py.toFixed(1)}`)}})}
+addEventListener("scroll",()=>requestAnimationFrame(street),{passive:true});addEventListener("resize",street);street();
 
 // form (prototype: nothing is sent)
 document.getElementById("prop").addEventListener("submit",e=>{e.preventDefault();const f=e.target,ok=document.getElementById("ok");
