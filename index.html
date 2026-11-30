@@ -193,7 +193,8 @@ footer .mono{opacity:.65}
 .brew .tbc{background:var(--crema);color:var(--roast)}
 
 /* team */
-.team{grid-template-columns:repeat(4,minmax(0,1fr))}
+.team{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.team{grid-template-columns:minmax(0,1fr)}}
 .person .ph{aspect-ratio:4/5;max-width:100%;background:var(--plaster-2);margin-bottom:14px;overflow:hidden;display:grid;place-items:center}
@@ -204,6 +205,56 @@ footer .mono{opacity:.65}
 .space img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;max-width:100%}
 @media (max-width:700px){.space{grid-template-columns:minmax(0,1fr)}}
 
+
+/* PLAYGROUND page: souterrain world — concrete, warm wood, signal orange */
+#view-playground{--pg-bg:#24211E;--pg-ink:#EFE7DC;--pg-acc:#FF7A3D;--pg-wood:#B07A4A}
+.pg-hero{background:var(--pg-bg);color:var(--pg-ink);padding-block:clamp(48px,7vw,96px)}
+.pg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media (max-width:860px){.pg-grid{grid-template-columns:minmax(0,1fr)}}
+.pg-h{font-family:var(--display);font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(48px,6.6vw,104px);line-height:.86;margin:14px 0 16px;overflow-wrap:anywhere}
+.pg-grid>div{min-width:0}
+.pg-tag{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-acc);margin-bottom:18px}
+.pg-tag span:not(.loop)::after{content:"•";margin-left:14px;color:var(--pg-ink);opacity:.5}
+.pg-tag .loop{font-size:28px;display:inline-block;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.pg-photo{margin:0;position:relative}
+.pg-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;max-width:100%;filter:saturate(.9);box-shadow:24px 24px 0 var(--pg-acc)}
+.pg-photo figcaption{margin-top:34px;opacity:.7}
+.pg-btn{border-color:var(--pg-acc);color:var(--pg-ink)}.pg-btn::before{background:var(--pg-acc)}.pg-btn:hover{color:var(--pg-bg);border-color:var(--pg-acc)}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+@media (max-width:860px){.uses{grid-template-columns:minmax(0,1fr)}}
+.uses article{border-top:3px solid var(--ink);padding-top:16px;min-width:0}
+.uses .mono{color:var(--ultra)}
+.pg-list{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--rule)}
+.pg-list li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--rule);transition:background .3s,padding .3s}
+.pg-list li:hover{background:var(--plaster-2);padding-inline:12px}
+.pg-list li>span:last-child{grid-column:2;color:var(--ink-2)}
+.pg-list b{font-family:var(--display);font-variation-settings:"wdth" 100;font-size:22px}
+.pg-list .mono{color:var(--ink-2);padding-top:6px}
+@media (max-width:640px){.pg-list li{grid-template-columns:minmax(0,1fr)}.pg-list li>span:last-child{grid-column:1}}
+.pg-book{background:#24211E;color:#EFE7DC}
+.pg-book .btn{border-color:#FF7A3D}.pg-book .btn::before{background:#FF7A3D}.pg-book .btn:hover{color:#24211E}
+.pg-book input::placeholder,.pg-book textarea::placeholder{color:rgba(239,231,220,.5)}
+
+/* INSTAGRAM page: a photographer's contact sheet */
+.ig-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.ig-h{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(40px,7vw,96px);line-height:.9;margin:8px 0 12px;overflow-wrap:anywhere}
+.sheet{background:#111;padding:28px clamp(10px,2vw,22px);position:relative;
+  background-image:radial-gradient(circle at 50% 50%,#2a2a2a 38%,transparent 40%),radial-gradient(circle at 50% 50%,#2a2a2a 38%,transparent 40%);
+  background-size:22px 14px,22px 14px;background-repeat:repeat-x,repeat-x;background-position:0 7px,0 calc(100% - 7px)}
+.sheet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.sheet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.sheet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot{position:relative;background:none;border:0;padding:0;cursor:pointer;color:#E8E3D8;text-align:left;font:inherit}
+.shot .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:#222}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s,filter .4s;filter:grayscale(.15)}
+.shot:hover img,.shot:focus-visible img{transform:scale(1.06);filter:none}
+.shot .cap{position:absolute;inset:auto 0 0 0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.shot:hover .cap,.shot:focus-visible .cap{opacity:1;transform:none}
+.shot .fr{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#E8B04A;margin-top:6px}
+.shot .play{position:absolute;top:8px;right:8px;font-size:12px;background:rgba(0,0,0,.55);padding:3px 7px;font-family:var(--mono)}
+.shot.pick .im::after{content:"";position:absolute;inset:6px;border:2px solid rgba(224,71,46,.85);border-radius:46% 54% 48% 52%/55% 45% 55% 45%;transform:rotate(-3deg);pointer-events:none}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -213,14 +264,15 @@ footer .mono{opacity:.65}
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top">MINA<small>GALLERY &amp; CAFÉ</small></a>
+    <a class="logo" href="#now">MINA<small>GALLERY &amp; CAFÉ</small></a>
     <nav class="nav" aria-label="Main">
-      <a href="#now">Now</a><a href="#archive">Archive</a><a href="#cafe">Café</a><a href="#visit">Visit</a><a href="#call">Propose a show</a>
+      <a href="#now">Now</a><a href="#archive">Archive</a><a href="#cafe">Café</a><a href="#playground">Playground</a><a href="#instagram">Instagram</a><a href="#visit">Visit</a><a href="#call">Propose a show</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
+<div id="view-home">
 <section class="hero" id="now" aria-label="Current exhibition">
   <canvas id="spot" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -233,16 +285,16 @@ footer .mono{opacity:.65}
         <a class="btn" href="#visit">Plan your visit</a>
       </div>
     </div>
-    <aside class="label" aria-label="Latest exhibition wall label">
-      <div class="mono" style="opacity:.6;margin-bottom:10px">Latest exhibition</div>
-      <img src="img/dutchtide.jpg" alt="Poster Dutchtide, Crypto Art Museum" style="width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:14px;max-width:100%"><div class="art">Dutchtide</div>
-      <div class="ttl">Crypto Art Museum — Exhibition Nr. 2</div>
+    <aside class="label" aria-label="Current exhibition wall label">
+      <div class="mono" style="opacity:.6;margin-bottom:10px">Now showing</div>
+      <img src="img/ig-09.jpg" alt="Poster Men &amp; Machine, digital art at MINA Gallery" style="width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:14px;max-width:100%"><div class="art">Men &amp; Machine</div>
+      <div class="ttl">Digital art where human imagination meets technology</div>
       <dl>
-        <dt>Dates</dt><dd>10 Oct – 10 Nov 2025</dd>
-        <dt>Medium</dt><dd>Digital work on screens, two floors</dd>
-        <dt>With</dt><dd>Playground Amsterdam, Abbi3, Project Copernicus</dd>
+        <dt>Dates</dt><dd>Nov 2026 <span class="tbc">end date tbc</span></dd>
+        <dt>Open</dt><dd>Every day 08:00 – 18:00</dd>
+        <dt>Before</dt><dd>Ganbrood, Oct 2026</dd>
       </dl>
-      <div class="no"><span>Wall label No. 01</span><button class="chip" style="padding:4px 8px" data-open="dutchtide">Read more</button></div>
+      <div class="no"><span>Wall label No. 01</span><button class="chip" style="padding:4px 8px" data-open="menmachine">Read more</button></div>
     </aside>
   </div>
 </section>
@@ -250,9 +302,10 @@ footer .mono{opacity:.65}
 <section class="band" id="archive" aria-labelledby="arch-h">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="mono muted">Archive 2024 – 2025 · 16 shows</div><h2 id="arch-h">Everything that hung on our walls</h2></div>
+      <div><div class="mono muted">Archive 2024 – 2026 · 18 shows</div><h2 id="arch-h">Everything that hung on our walls</h2></div>
       <div class="filters" role="group" aria-label="Filter exhibitions">
         <button class="chip" aria-pressed="true" data-f="all">All</button>
+        <button class="chip" aria-pressed="false" data-f="2026">2026</button>
         <button class="chip" aria-pressed="false" data-f="2025">2025</button>
         <button class="chip" aria-pressed="false" data-f="2024">2024</button>
         <button class="chip" aria-pressed="false" data-f="solo">Solo</button>
@@ -288,8 +341,8 @@ footer .mono{opacity:.65}
   <div class="marquee" aria-hidden="true"><div>Wake the beans<span>and</span>look at art<span>·</span>coffee opposite the Rijksmuseum<span>·</span>Wake the beans<span>and</span>look at art<span>·</span>coffee opposite the Rijksmuseum<span>·</span></div></div>
   <div class="wrap">
     <div class="cafe-info">
-      <div><div class="mono">At the bar</div><h3>Specialty coffee &amp; tea</h3><p>Full menu and prices follow. <span class="tbc">menu tbc</span></p></div>
-      <div><div class="mono">In the gallery</div><h3>Coffee with the show</h3><p>Every month a new exhibition on the walls around you. Openings are free to walk into.</p></div>
+      <div><div class="mono">From 08:00</div><h3>Breakfast &amp; art</h3><p>Croissants, melted-cheese toasties and the house-made granola bowl, every day until 17:00. Full menu follows. <span class="tbc">menu tbc</span></p></div>
+      <div><div class="mono">Evenings</div><h3>Art talks &amp; pizza</h3><p>A regular night to talk about the work on the wall. Everyone is welcome, whatever you know about art.</p></div>
       <div><div class="mono">On the digital floor</div><h3>Collect with your latte</h3><p>Set up a wallet with our team and collect digital art, as at the Crypto Art Museum shows.</p></div>
     </div>
   </div>
@@ -300,8 +353,8 @@ footer .mono{opacity:.65}
     <div class="mono muted">Visit</div>
     <h2 id="visit-h">Across the street from the Rijksmuseum</h2>
     <div class="facts">
-      <div class="fact"><div class="mono">Address</div><div class="big">Weteringschans 69<br>Amsterdam</div><p class="muted">Next door to The Fritz Hotel.</p></div>
-      <div class="fact"><div class="mono">Opening hours</div><div class="big">Hours <span class="tbc">tbc</span></div><p class="muted">Openings usually 17:30 – 20:30 on the first night of a show.</p></div>
+      <div class="fact"><div class="mono">Address</div><div class="big">Weteringschans 69<br>1017 RX Amsterdam</div><p class="muted">Next door to The Fritz Hotel.</p></div>
+      <div class="fact"><div class="mono">Opening hours</div><div class="big">Every day<br>08:00 – 18:00</div><p class="muted">Breakfast until 17:00. Openings run 17:30 – 20:30 on the first night of a show.</p></div>
       <div class="fact"><div class="mono">Getting here</div><div class="big">Metro 52 · Vijzelgracht</div><p class="muted">A few minutes on foot. Tram stops at the Rijksmuseum and Weteringcircuit.</p></div>
     </div>
     <div class="mapbox" aria-label="Schematic map">
@@ -357,10 +410,94 @@ footer .mono{opacity:.65}
       <div class="person"><div class="ph"><img src="img/frits.jpg" alt="Frits Boers" loading="lazy"></div><h3>Frits Boers</h3><div class="mono muted">Founder &amp; Owner</div></div>
       <div class="person"><div class="ph"><img src="img/romina.jpg" alt="Romina Boers" loading="lazy"></div><h3>Romina Boers</h3><div class="mono muted">Founder</div></div>
       <div class="person"><div class="ph"><span class="ini" aria-hidden="true">SM</span></div><h3>Sebastiaan Mathas</h3><div class="mono muted">General Manager</div></div>
-      <div class="person"><div class="ph"><span class="ini" aria-hidden="true">BB</span></div><h3>Bart Bloemers</h3><div class="mono muted">Board Member</div></div>
+      <div class="person"><div class="ph"><span class="ini" aria-hidden="true">BB</span></div><h3>Bart Bloemers</h3><div class="mono muted">Gallery Holder</div></div>
+      <div class="person"><div class="ph"><span class="ini" aria-hidden="true">LC</span></div><h3>Laura Cussotti</h3><div class="mono muted">Social Media Manager</div></div>
     </div>
   </div>
 </section>
+</div>
+
+<div id="view-playground" hidden>
+<section class="pg-hero">
+  <div class="wrap pg-grid">
+    <div>
+      <div class="mono" style="color:var(--pg-acc)">Souterrain · Weteringschans 69</div>
+      <h1 class="pg-h">MINA’s<br>Playground</h1>
+      <p class="pg-tag"><span>Connect</span><span>Create</span><span>Play</span><span class="loop" aria-hidden="true">↺</span></p>
+      <p class="lede" style="color:var(--pg-ink)">A meeting and workshop room under the gallery, by the Museum District. One long wooden table, digital art on the walls, coffee from upstairs. For teams, workshops, talks and small launches.</p>
+      <div class="btns"><a class="btn pg-btn" href="#pg-book">Book the Playground <span class="arr">→</span></a></div>
+    </div>
+    <figure class="pg-photo"><img src="img/ig-10.jpg" alt="MINA's Playground: a long wooden table in the souterrain with art on the walls"><figcaption class="mono">MINA’s Playground · up to 12 people</figcaption></figure>
+  </div>
+</section>
+<section class="band pg-uses">
+  <div class="wrap">
+    <div class="mono muted">What happens downstairs</div>
+    <h2>One room, three ways to use it</h2>
+    <div class="uses">
+      <article><span class="mono">Meet</span><h3>Team meetings</h3><p>Up to 12 people around one table, with a screen, wifi and coffee from the café upstairs.</p></article>
+      <article><span class="mono">Make</span><h3>Workshops &amp; talks</h3><p>Hands-on sessions and conversations, from beading mornings to improvising with AI.</p></article>
+      <article><span class="mono">Show</span><h3>Exhibitions &amp; launches</h3><p>Digital art on the walls and space for an opening, a drop or a community night.</p></article>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="mono muted">Programme with Playground Amsterdam · host Bart Bloemers</div>
+    <h2>What we played before</h2>
+    <ol class="pg-list">
+      <li><span class="mono">Workshop</span><b>Improvising with AI</b><span>How AI changes creative work, then improvising with it using techniques from improv theatre. With Bart Bloemers and Marthe Sophie. €17.50.</span></li>
+      <li><span class="mono">Exhibition</span><b>Cascrypto – Inside NFT Addiction</b><span>A collector and glitch lover's view of digital art, where collecting becomes creating. Opening Saturday 9 May, on view until 28 May. <span class="tbc">year tbc</span></span></li>
+      <li><span class="mono">Gathering</span><b>End-of-Year Popup Gathering</b><span>A gentle pause in the darkest days of the year, with a collective ritual and new art by JVDE. Sunday 21 December, 14:30 – 16:30. <span class="tbc">year tbc</span></span></li>
+      <li><span class="mono">Exhibition</span><b>Crypto Art Museum Nr. 2 – Dutchtide</b><span>Digital art across two floors, wallet onboarding with Lisanne Drost. 10 Oct – 10 Nov 2025.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="band pg-book" id="pg-book">
+  <div class="wrap split">
+    <div>
+      <div class="mono" style="opacity:.75">Space hire</div>
+      <h2>Book the Playground</h2>
+      <p>Tell us the date, the group and what you want to do. We reply with availability and a price. You can also send a DM to @minagallery.cafe.</p>
+      <p class="mono" style="opacity:.8">Rates <span class="tbc">tbc</span> · +31 6 2036 8280</p>
+    </div>
+    <form id="book" novalidate>
+      <label class="f" for="b-name">Name<input id="b-name" name="name" required placeholder="Your name"></label>
+      <label class="f" for="b-mail">Email<input id="b-mail" name="email" type="email" required placeholder="you@company.com"></label>
+      <label class="f" for="b-date">Date<input id="b-date" name="date" type="date"></label>
+      <label class="f" for="b-ppl">People<select id="b-ppl" name="ppl"><option>2 – 6</option><option>7 – 12</option><option>More (standing event)</option></select></label>
+      <label class="f" for="b-what">What are you planning<textarea id="b-what" name="what" rows="3" placeholder="Meeting, workshop, launch, talk…"></textarea></label>
+      <div><button class="btn" type="submit">Send request <span class="arr">→</span></button></div>
+      <div class="ok" id="bok" role="status"></div>
+    </form>
+  </div>
+</section>
+</div>
+
+<div id="view-instagram" hidden>
+<section class="band ig">
+  <div class="wrap">
+    <div class="ig-head">
+      <div>
+        <div class="mono muted">Contact sheet · latest 12 posts</div>
+        <h1 class="ig-h">@minagallery.cafe</h1>
+        <p class="muted">Work, meet, or come for the coffee. Art gallery, coffee and a creative meeting room by the Museum District.</p>
+      </div>
+      <a class="btn solid" href="https://www.instagram.com/minagallery.cafe/" target="_blank" rel="noopener">Follow on Instagram <span class="arr">↗</span></a>
+    </div>
+    <div class="filters" role="group" aria-label="Filter posts" style="margin:22px 0">
+      <button class="chip" aria-pressed="true" data-ig="all">All</button>
+      <button class="chip" aria-pressed="false" data-ig="exhibitions">Exhibitions</button>
+      <button class="chip" aria-pressed="false" data-ig="coffee">Coffee</button>
+      <button class="chip" aria-pressed="false" data-ig="events">Events</button>
+      <button class="chip" aria-pressed="false" data-ig="space">Space hire</button>
+      <button class="chip" aria-pressed="false" data-ig="moments">Moments</button>
+    </div>
+    <div class="sheet"><div class="sheet-grid" id="igGrid"></div></div>
+    <p class="mono muted" style="margin-top:14px">Prototype: the 12 posts of 30 Nov 2026. The live site pulls new posts automatically through the Instagram API.</p>
+  </div>
+</section>
+</div>
 </main>
 
 <footer>
@@ -368,13 +505,21 @@ footer .mono{opacity:.65}
     <div class="cols">
       <div><div class="logo">MINA</div><p style="margin-top:10px;opacity:.8">Gallery &amp; Café<br>Weteringschans 69, Amsterdam</p></div>
       <div><div class="mono">Newsletter</div><p style="opacity:.8">Openings and new shows, once a month. <span class="tbc">signup tbc</span></p></div>
-      <div><div class="mono">Follow</div><p style="opacity:.8">Instagram <span class="tbc">handle tbc</span><br>+31 6 2036 8280</p></div>
+      <div><div class="mono">Follow</div><p style="opacity:.8"><a href="https://www.instagram.com/minagallery.cafe/" target="_blank" rel="noopener">Instagram @minagallery.cafe</a><br>+31 6 2036 8280</p></div>
     </div>
-    <div class="proto">Prototype v2 · 30-11-2026 · posters and photos from minagallery.nl.</div>
+    <div class="proto">Prototype v3 · 30-11-2026 · posters and photos from minagallery.nl and @minagallery.cafe.</div>
   </div>
 </footer>
 
 <div class="scrim" id="scrim"></div>
+<aside class="drawer" id="igbox" role="dialog" aria-modal="true" aria-labelledby="ig-cap" hidden>
+  <button class="x" id="igx" aria-label="Close">×</button>
+  <div class="mono muted" id="ig-no"></div>
+  <img id="ig-img" alt="" style="width:100%;max-width:420px;margin:14px 0 18px;display:block">
+  <p id="ig-cap" style="font-size:20px"></p>
+  <div class="mono muted" id="ig-meta"></div>
+  <p style="margin-top:18px"><a class="btn" id="ig-link" href="#" target="_blank" rel="noopener">Open on Instagram <span class="arr">↗</span></a></p>
+</aside>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
   <button class="x" id="dx" aria-label="Close">×</button>
   <div class="mono muted" id="d-no"></div>
@@ -391,6 +536,8 @@ footer .mono{opacity:.65}
 </script>
 <script>
 const SHOWS=[
+ {id:"menmachine",y:2026,k:["group","digital"],artist:"Digital artists",title:"Men & Machine",dates:"Nov 2026",medium:"Digital art",text:"Digital art where human imagination meets technology. Taking over from Ganbrood's show in October.",url:"instagram.com/minagallery.cafe",img:"ig-09",tbc:"Artist names and end date"},
+ {id:"ganbrood",y:2026,k:["solo","digital"],artist:"Ganbrood",title:"Ganbrood",dates:"Oct 2026",medium:"Exhibition",text:"Ganbrood's work filled MINA's walls in October 2026.",url:"instagram.com/minagallery.cafe",c:["#1C34D9","#0E1022","#C98B4E"],tbc:"Title, dates and poster"},
  {id:"dutchtide",y:2025,k:["solo","digital"],artist:"Dutchtide",title:"Crypto Art Museum — Exhibition Nr. 2",dates:"10 Oct – 10 Nov 2025",medium:"Digital art on screens across two floors; permanent collection in Copernicus Sphere #1",text:"The second Crypto Art exhibition at MINA, with new work by Dutchtide, creator of Midnight Breeze, about absence, waves and storms. Screens showed digital art every day; visitors could set up a Base wallet with Lisanne Drost, collect art or become a Friend of the Museum. With Playground Amsterdam, Abbi3, Project Copernicus and Visueel Versterkt.",url:"/dutchtide-exhibition/"},
  {id:"telescore",y:2025,k:["solo"],artist:"Iyamari",title:"Telescore Project",dates:"5 Jul – 22 Aug 2025",medium:"Exhibition",text:"The Telescore Project began in Japan in 2016 and became a theatre performance with dancers in London in 2018. After the move to the Netherlands in 2019 it paused during lockdown; this exhibition opened a new chapter, rooted in nature and music.",url:"/telescore-project-exhibition-amsterdam/"},
  {id:"echoes",y:2025,k:["group"],artist:"Rebecca Engels & Sravani Panchavati",title:"Echoes of the Wild",dates:"6 – 27 Jun 2025",medium:"Two-person exhibition",text:"Rebecca Engels and Sravani Panchavati take you on a trip through nature and the wild.",url:"/echos-in-the-wild/"},
@@ -428,9 +575,9 @@ function wrapText(g,txt,x,y,max,lh){const w=txt.split(" ");let line="",lines=[];
 
 const wall=document.getElementById("wall");let shown=SHOWS;
 function render(){wall.innerHTML="";shown.forEach((s,i)=>{const b=document.createElement("button");b.className="work";b.dataset.open=s.id;b.setAttribute("aria-label",`${s.artist}, ${s.title}, ${s.dates}`);
- b.innerHTML=`<div class="frame${s.sq?" sq":""}"><img src="img/${s.id}.jpg" alt="Poster: ${s.title.replace(/"/g,"")}" loading="lazy"></div><div class="meta"><span class="who"></span><span class="what"></span><span class="when"></span><span class="tag"></span></div>`;
+ b.innerHTML=`<div class="frame${s.sq?" sq":""}">${s.c?"<canvas></canvas>":`<img src="img/${s.img||s.id}.jpg" alt="Poster: ${s.title.replace(/"/g,"")}" loading="lazy">`}</div><div class="meta"><span class="who"></span><span class="what"></span><span class="when"></span><span class="tag"></span></div>`;
  b.querySelector(".who").textContent=s.artist;b.querySelector(".what").textContent=s.title;b.querySelector(".when").textContent=s.dates;b.querySelector(".tag").textContent=s.k.join(" · ");
- wall.appendChild(b)});
+ wall.appendChild(b);if(s.c)requestAnimationFrame(()=>poster(b.querySelector("canvas"),s))});
  document.getElementById("ctot").textContent=pad(shown.length);updCount()}
 function updCount(){const items=[...wall.children];if(!items.length)return;const x=wall.scrollLeft;let idx=0;items.forEach((el,i)=>{if(el.offsetLeft-wall.offsetLeft<=x+20)idx=i});document.getElementById("cnum").textContent=pad(idx+1)}
 wall.addEventListener("scroll",()=>requestAnimationFrame(updCount),{passive:true});
@@ -453,8 +600,8 @@ function openShow(id){const s=SHOWS.find(x=>x.id===id);if(!s)return;lastFocus=do
  document.getElementById("d-title").textContent=s.title;document.getElementById("d-artist").textContent=s.artist;
  const dl=document.getElementById("d-dl");dl.innerHTML="";[["Dates",s.dates],["Medium",s.medium],["Type",s.k.join(", ")],["Year",String(s.y)]].forEach(([k,v])=>{const dt=document.createElement("dt");dt.textContent=k;dt.style.opacity=".6";const dd=document.createElement("dd");dd.textContent=v;dd.style.margin="0";dl.append(dt,dd)});
  document.getElementById("d-text").textContent=s.text||"Exhibition text from the original page will be placed here.";
- document.getElementById("d-note").textContent=`Original page: minagallery.nl${s.url} (kept as redirect)`+(s.tbc?` · To confirm: ${s.tbc}`:"");
- dr.hidden=false;requestAnimationFrame(()=>{dr.classList.add("on");sc.classList.add("on");const di=document.getElementById("d-img");di.src="img/"+s.id+".jpg";di.alt="Poster: "+s.title;di.parentElement.style.aspectRatio=s.sq?"1/1":"3/4";document.getElementById("dx").focus()})}
+ document.getElementById("d-note").textContent=(s.url.startsWith("instagram")?"Source: Instagram @minagallery.cafe":`Original page: minagallery.nl${s.url} (kept as redirect)`)+(s.tbc?` · To confirm: ${s.tbc}`:"");
+ dr.hidden=false;requestAnimationFrame(()=>{dr.classList.add("on");sc.classList.add("on");const di=document.getElementById("d-img");di.src=s.c?"":"img/"+(s.img||s.id)+".jpg";di.hidden=!!s.c;di.alt="Poster: "+s.title;di.parentElement.style.aspectRatio=s.sq?"1/1":"3/4";document.getElementById("dx").focus()})}
 function closeShow(){dr.classList.remove("on");sc.classList.remove("on");setTimeout(()=>{dr.hidden=true},450);if(lastFocus)lastFocus.focus()}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t)openShow(t.dataset.open)});
 document.getElementById("dx").onclick=closeShow;sc.onclick=closeShow;addEventListener("keydown",e=>{if(e.key==="Escape"&&!dr.hidden)closeShow()});
@@ -545,6 +692,49 @@ sizeBrew();progress();brewLoop();
 document.getElementById("prop").addEventListener("submit",e=>{e.preventDefault();const f=e.target,ok=document.getElementById("ok");
  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){ok.textContent="Add your name and a valid email address.";return}
  ok.textContent="Thanks, "+f.name.value.trim().split(" ")[0]+". This is a prototype, so nothing was sent yet.";f.reset()});
+
+
+// ROUTER: home sections vs. Playground / Instagram pages
+const VIEWS={playground:"view-playground",instagram:"view-instagram"};
+function route(){const h=(location.hash||"").slice(1);const page=VIEWS[h];
+ document.getElementById("view-home").hidden=!!page;Object.values(VIEWS).forEach(id=>document.getElementById(id).hidden=VIEWS[h]!==id);
+ document.querySelectorAll(".nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+h?"page":"false"));
+ if(page){scrollTo(0,0)}else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+ if(!page){requestAnimationFrame(()=>{sizeBrew();progress()})}}
+addEventListener("hashchange",route);
+
+// INSTAGRAM contact sheet
+const IG=[
+ {n:1,c:"exhibitions",t:"What you need to know about AI art. Love it or question it, it is changing the art world.",d:"29 Nov 2026",u:"p/DgVZ9c2jR9I",pick:1},
+ {n:2,c:"exhibitions",t:"From Ganbrood to Men & Machine: last month Ganbrood filled our walls, now digital art where human imagination meets technology.",d:"Nov 2026",u:"reel/DgH6y9ytm2e",r:1},
+ {n:3,c:"moments",t:"A day at MINA: golden autumn light, fresh coffee and art on every wall.",d:"Nov 2026",u:"reel/DgGEhz5Nhll",r:1},
+ {n:4,c:"coffee",t:"The best way to drink coffee: by the window, watching the street, inspired by the art around you.",d:"Nov 2026",u:"reel/DgDGt8kNlcq",r:1},
+ {n:5,c:"coffee",t:"Breakfast & Art, every day from 8 am.",d:"19 Nov 2026",u:"p/Df7r3S7DZk_",pick:1},
+ {n:6,c:"coffee",t:"Melted cheese, croissants and the house-made granola bowl, everyone's favourite.",d:"Nov 2026",u:"reel/Df5By6RNQMO",r:1},
+ {n:7,c:"events",t:"A chill night at MINA: art talks and pizza. Everyone is welcome, whatever you know about art.",d:"Nov 2026",u:"p/Df2S0cVjX8a"},
+ {n:8,c:"events",t:"Art talks & pizza: come and say what you think.",d:"Nov 2026",u:"reel/DfxJjzutthp",r:1},
+ {n:9,c:"exhibitions",t:"Digital art lovers: Men & Machine at MINA Gallery, open every day 8:00 – 18:00.",d:"12 Nov 2026",u:"p/DfpijH5t-Pb",pick:1},
+ {n:10,c:"space",t:"A meeting room that doesn't put anyone to sleep: MINA's Playground, up to 12 people, digital art on the walls.",d:"Nov 2026",u:"reel/DfmyEaptBA-",r:1},
+ {n:11,c:"moments",t:"Open hours 08:00 – 18:00: fresh coffee, a place to work, free wifi.",d:"9 Nov 2026",u:"p/Dfha4TdtsTl"},
+ {n:12,c:"coffee",t:"Where art and coffee collide.",d:"Nov 2026",u:"reel/DffU2nFtSPy",r:1}];
+const pad2=n=>String(n).padStart(2,"0");
+function renderIG(f){const g=document.getElementById("igGrid");g.innerHTML="";IG.filter(x=>f==="all"||x.c===f).forEach(x=>{
+ const b=document.createElement("button");b.className="shot"+(x.pick?" pick":"");b.dataset.ig=x.n;b.setAttribute("aria-label",x.t);
+ b.innerHTML=`<div class="im"><img src="img/ig-${pad2(x.n)}.jpg" alt="" loading="lazy">${x.r?'<span class="play">▶ REEL</span>':""}<div class="cap"></div></div><div class="fr"><span>${pad2(x.n)}A</span><span>${x.d.toUpperCase()}</span></div>`;
+ b.querySelector(".cap").textContent=x.t;b.querySelector("img").alt=x.t;g.appendChild(b)})}
+document.querySelectorAll("[data-ig]").forEach(ch=>{if(ch.classList.contains("chip"))ch.addEventListener("click",()=>{document.querySelectorAll(".chip[data-ig]").forEach(c=>c.setAttribute("aria-pressed",c===ch));renderIG(ch.dataset.ig)})});
+const igb=document.getElementById("igbox");
+document.getElementById("igGrid").addEventListener("click",e=>{const t=e.target.closest(".shot");if(!t)return;const x=IG.find(y=>y.n==t.dataset.ig);lastFocus=t;
+ document.getElementById("ig-no").textContent=`Frame ${pad2(x.n)}A · ${x.r?"Reel":"Post"} · ${x.d}`;const im=document.getElementById("ig-img");im.src=`img/ig-${pad2(x.n)}.jpg`;im.alt=x.t;
+ document.getElementById("ig-cap").textContent=x.t;document.getElementById("ig-meta").textContent="Category: "+x.c;document.getElementById("ig-link").href="https://www.instagram.com/minagallery.cafe/"+x.u+"/";
+ igb.hidden=false;requestAnimationFrame(()=>{igb.classList.add("on");sc.classList.add("on");document.getElementById("igx").focus()})});
+function closeIG(){igb.classList.remove("on");sc.classList.remove("on");setTimeout(()=>{igb.hidden=true},450);if(lastFocus)lastFocus.focus()}
+document.getElementById("igx").onclick=closeIG;sc.addEventListener("click",()=>{if(!igb.hidden)closeIG()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!igb.hidden)closeIG()});
+renderIG("all");
+document.getElementById("book").addEventListener("submit",e=>{e.preventDefault();const f=e.target,ok=document.getElementById("bok");
+ if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){ok.textContent="Add your name and a valid email address.";return}
+ ok.textContent="Thanks, "+f.name.value.trim().split(" ")[0]+". This is a prototype, so nothing was sent yet.";f.reset()});
+route();
 
 render();drawSpot();
 
