@@ -1,0 +1,1104 @@
+<title>MINA Gallery Wall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="MINA Gallery & Café, Weteringschans 69 Amsterdam, opposite the Rijksmuseum. Contemporary and digital art, specialty coffee, and an open call for artists.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: the page is a gallery wall — spotlit hero, a horizontal hanging wall for the archive, daylight bands for café and visit. */
+:root{
+  --plaster:#E7E9E8; --plaster-2:#DADDDC; --ink:#15171A; --ink-2:#4A4F55; --rule:#C3C8C8;
+  --ultra:#1C34D9; --ultra-ink:#FFFFFF; --canal:#C9D3DE; --bike:#D9AFA4; --road:#C4C8C7; --tram:#FBFBF8; --spot:rgba(255,248,226,.92); --wall:#1B1D20; --wall-ink:#ECEDEA;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --text:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --gutR:max(16px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --plaster:#121315; --plaster-2:#1A1C1F; --ink:#E9EAE6; --ink-2:#A3A8AD; --rule:#2E3135;
+  --ultra:#7C8DFF; --ultra-ink:#0B0D1A; --canal:#1B2633; --bike:#4A2F2B; --road:#25282C; --tram:#D9DCD8; --wall:#0B0C0D; --wall-ink:#ECEDEA; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --plaster:#121315; --plaster-2:#1A1C1F; --ink:#E9EAE6; --ink-2:#A3A8AD; --rule:#2E3135;
+  --ultra:#7C8DFF; --ultra-ink:#0B0D1A; --canal:#1B2633; --bike:#4A2F2B; --road:#25282C; --tram:#D9DCD8; --wall:#0B0C0D; --wall-ink:#ECEDEA; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--plaster);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--wall)}
+a{color:inherit}
+.wrap{padding-left:var(--gut);padding-right:var(--gutR);max-width:1320px;margin:0 auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--ultra);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--wall) 92%,transparent);backdrop-filter:blur(8px);color:var(--wall-ink)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding-block:14px}
+.logo{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 125;font-size:22px;letter-spacing:.02em;text-decoration:none}
+.logo small{font-weight:400;font-variation-settings:"wdth" 75;font-size:12px;letter-spacing:.12em;margin-left:8px;opacity:.7}
+.nav{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
+.nav a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.8;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover{opacity:1}.nav a:hover::after{transform:scaleX(1)}
+@media (max-width:720px){.nav{display:none}}
+
+/* hero: dark wall with spotlight */
+.hero{position:relative;background:var(--wall);color:var(--wall-ink);overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero .wrap{padding-block:clamp(56px,9vw,120px) clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:end}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kicker{color:color-mix(in srgb,var(--wall-ink) 70%,transparent)}
+h1{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(48px,9.5vw,148px);line-height:.86;letter-spacing:-.01em;margin:18px 0 22px;text-wrap:balance}
+h1 .thin{font-weight:300;font-variation-settings:"wdth" 62;display:block;font-size:.42em;letter-spacing:.01em;line-height:1.05;margin-top:.25em}
+.lede{max-width:34ch;font-size:clamp(18px,1.6vw,22px);color:color-mix(in srgb,var(--wall-ink) 82%,transparent)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:14px 20px;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .35s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ultra);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.btn:hover{color:var(--ultra-ink);border-color:var(--ultra)}.btn:hover::before{transform:none}
+.btn.solid{background:var(--ultra);border-color:var(--ultra);color:var(--ultra-ink)}
+.btn.solid::before{background:var(--wall-ink)}.btn.solid:hover{color:var(--wall)}
+.btn .arr{display:inline-block;transition:transform .3s;margin-left:6px}.btn:hover .arr{transform:translateX(4px)}
+
+/* wall label card in hero */
+.label{background:var(--wall-ink);color:#15171A;padding:22px 22px 18px;max-width:380px;justify-self:end;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+@media (max-width:860px){.label{justify-self:start}}
+.label .art{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 100;font-size:20px;line-height:1.15}
+.label .ttl{font-style:italic;font-size:19px;margin:2px 0 10px}
+.label dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-family:var(--mono);font-size:12px}
+.label dt{opacity:.6;text-transform:uppercase;letter-spacing:.06em}.label dd{margin:0}
+.label .no{display:flex;justify-content:space-between;border-top:1px solid #C3C8C8;margin-top:14px;padding-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+
+/* sections */
+section{scroll-margin-top:70px}
+.band{padding-block:clamp(64px,8vw,112px)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(34px,5vw,64px);line-height:.95;margin:6px 0 0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 100;font-size:22px;margin:0 0 6px}
+p{margin:0 0 1em;max-width:62ch}
+.muted{color:var(--ink-2)}
+
+/* archive wall */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--plaster);border-color:var(--ink)}
+.wallbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0 8px;flex-wrap:wrap}
+.counter{font-family:var(--mono);font-size:13px;letter-spacing:.08em}
+.counter b{font-family:var(--display);font-variation-settings:"wdth" 62;font-size:40px;font-weight:300;vertical-align:-6px;letter-spacing:0}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.arrows button:hover{background:var(--ink);color:var(--plaster)}
+.wall{display:flex;gap:clamp(28px,4vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 4px 28px;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior-x:contain}
+.wall.drag{cursor:grabbing;scroll-snap-type:none}
+.work{flex:0 0 auto;width:clamp(230px,26vw,320px);scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.frame{position:relative;aspect-ratio:3/4;max-width:100%;background:var(--plaster-2);box-shadow:0 1px 0 var(--rule),0 24px 40px -24px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.frame canvas{width:100%;height:100%;display:block}
+.frame::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% -10%,rgba(255,250,235,.28),transparent 60%);pointer-events:none}
+.work:hover .frame,.work:focus-visible .frame{transform:translateY(-8px)}
+.work .meta{margin-top:16px;display:grid;gap:2px}
+.work .who{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 92;font-size:18px;line-height:1.2}
+.work .what{font-style:italic;color:var(--ink-2)}
+.work .when{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;padding:2px 6px;margin-top:6px;justify-self:start}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,11,12,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--plaster);color:var(--ink);z-index:41;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) max(24px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 32px) 24px}
+.drawer.on{transform:none}
+.drawer .x{position:sticky;top:0;float:right;width:44px;height:44px;border:1px solid var(--ink);background:var(--plaster);color:var(--ink);font-size:20px;cursor:pointer}
+.drawer .poster{aspect-ratio:3/4;max-width:340px;margin:12px 0 24px;box-shadow:0 24px 40px -24px rgba(0,0,0,.45)}
+.drawer .poster canvas{width:100%;height:100%;display:block}
+.drawer h3{font-size:34px;font-variation-settings:"wdth" 112;line-height:1}
+.drawer .note{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:20px}
+
+/* café: daylight band */
+.cafe{background:var(--plaster-2)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.cup{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.cup canvas{width:100%;height:100%}
+.list{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--rule)}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.list li span:last-child{font-family:var(--mono);font-size:13px;color:var(--ink-2);text-align:right}
+
+/* visit */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:28px}
+@media (max-width:860px){.facts{grid-template-columns:minmax(0,1fr)}}
+.fact{background:var(--plaster);padding:24px;min-width:0}
+.fact .mono{color:var(--ink-2)}
+.fact .big{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 92;font-size:24px;line-height:1.2;margin:8px 0}
+.tbc{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--ultra);color:var(--ultra-ink);padding:2px 6px;vertical-align:middle}
+.mapbox{margin-top:28px;border:1px solid var(--rule);overflow-x:auto}
+.mapbox svg{display:block;width:100%;min-width:560px;height:auto}
+
+/* call for artists */
+.call{background:var(--ultra);color:var(--ultra-ink)}
+.call h2{font-variation-settings:"wdth" 125}
+.call .split{align-items:start}
+form{display:grid;gap:14px}
+label.f{display:grid;gap:6px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+input,textarea,select{font:inherit;font-family:var(--text);font-size:17px;text-transform:none;letter-spacing:0;padding:12px 14px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:0}
+.call input::placeholder,.call textarea::placeholder{color:color-mix(in srgb,var(--ultra-ink) 55%,transparent)}
+.call .btn{border-color:var(--ultra-ink)}
+.call .btn::before{background:var(--ultra-ink)}.call .btn:hover{color:var(--ultra)}
+.ok{font-family:var(--mono);font-size:13px;min-height:1.4em}
+
+/* team + footer */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+@media (max-width:640px){.team{grid-template-columns:minmax(0,1fr)}}
+.person{border-top:1px solid var(--ink);padding-top:14px}
+footer{background:var(--wall);color:var(--wall-ink);padding-block:48px calc(env(safe-area-inset-bottom,0px) + 32px)}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+@media (max-width:760px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+footer .mono{opacity:.65}
+.foot-id{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid color-mix(in srgb,var(--wall-ink) 22%,transparent)}
+.foot-name{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(44px,8.4vw,128px);line-height:.85;letter-spacing:-.02em;min-width:0}
+.foot-id address{font-style:normal;font-family:var(--display);font-variation-settings:"wdth" 100;font-weight:600;font-size:clamp(20px,2.4vw,30px);line-height:1.2}
+.proto{font-family:var(--mono);font-size:11px;letter-spacing:.05em;opacity:.6;margin-top:28px}
+
+
+/* frames with real posters */
+.frame img,.drawer .poster img{width:100%;height:100%;object-fit:cover;display:block}
+.frame.sq{aspect-ratio:1/1}
+
+/* WAKE THE BEANS — one continuous coffee film; the stream and the room drift from espresso to the colours of the artwork */
+.brew{--bean:#3B2417;--crema:#C98B4E;--milk:#F7EFE4;--roast:#1E120B;--foam:#FFF8EE;--cbg:#F2EADF;--cfg:#1E120B;--cacc:#8A4F24;background:var(--cbg);color:var(--cfg);position:relative}
+.brew-film{position:relative;overflow:clip}
+.brew-scene{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none;z-index:0}
+.brew-scene canvas{width:100%;height:100%;display:block}
+.chap{position:relative;z-index:1;min-height:125vh;display:flex;align-items:center}
+.chap>.wrap{width:100%}
+.chap-txt{max-width:min(46%,580px)}
+.chap.r .chap-txt{margin-left:auto}
+.chap.c4{min-height:170vh;align-items:flex-start;padding-top:62vh}
+.chap .num{font-family:var(--text);font-size:clamp(56px,7vw,104px);line-height:1;font-weight:300;color:var(--cacc)}
+.chap .mono{color:var(--cacc)}
+.chap h2{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;font-size:clamp(46px,7.2vw,118px);line-height:.84;letter-spacing:-.015em;margin:12px 0 0;color:var(--cfg);text-wrap:balance}
+.chap h2 em{display:block;font-family:var(--text);text-transform:none;font-style:italic;font-weight:400;font-variation-settings:normal;letter-spacing:0;font-size:.4em;line-height:1.12;margin-top:.35em;color:var(--cacc)}
+.chap p{font-size:18px;max-width:42ch;margin-top:18px}
+.chap .label{display:inline-block;background:var(--foam);color:var(--roast);padding:12px 16px;margin-top:20px;font-family:var(--mono);font-size:12px;line-height:1.55;box-shadow:0 2px 0 rgba(30,18,11,.12)}
+.chap .label b{font-family:var(--display);font-size:15px;display:block;letter-spacing:.04em}
+@media (max-width:760px){
+ .chap{min-height:120vh;align-items:flex-end;padding-bottom:8vh}
+ .chap.c4{min-height:170vh;align-items:flex-end;padding-top:0}
+ .chap-txt,.chap.r .chap-txt{max-width:none;margin-left:0;background:color-mix(in srgb,var(--cbg) 88%,transparent);padding:18px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+ .chap h2{font-size:clamp(40px,12vw,64px)}
+}
+.brew-after{background:var(--roast);color:var(--milk);position:relative;z-index:1}
+.marquee{border-block:1px solid color-mix(in srgb,var(--milk) 18%,transparent);overflow:hidden;white-space:nowrap;padding-block:18px}
+.marquee div{display:inline-block;animation:mq 28s linear infinite;font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(28px,4vw,52px);color:var(--foam)}
+.marquee div span{color:var(--crema);font-family:var(--text);font-style:italic;font-weight:400;font-variation-settings:normal;margin:0 .5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cafe-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:color-mix(in srgb,var(--milk) 16%,transparent);margin-block:48px 72px}
+@media (max-width:860px){.cafe-info{grid-template-columns:minmax(0,1fr)}}
+.cafe-info>div{background:var(--roast);padding:24px;min-width:0}
+.cafe-info .mono{color:var(--crema)}
+.cafe-info h3{color:var(--foam);margin-top:8px}
+.cafe-info p{color:color-mix(in srgb,var(--milk) 78%,transparent);font-size:16px}
+.brew .tbc{background:var(--crema);color:var(--roast)}
+
+/* café page: teaser on home + menu */
+.cafe-teaser{background:#F2EADF;color:#1E120B}
+.cafe-teaser .mono{color:#8A4F24}.cafe-teaser p{max-width:44ch;margin:14px 0 24px}
+.cafe-teaser .btn{display:inline-block}.cafe-teaser .btn::before{background:#1E120B}.cafe-teaser .btn:hover{color:#F2EADF}
+.teaser-ill{justify-self:center;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.teaser-ill:hover{transform:rotate(-8deg) scale(1.04)}
+.teaser-ill svg{width:min(220px,50vw);height:auto;display:block}
+.brew-scene canvas{position:absolute;inset:0}
+.menu{position:relative;z-index:1;background:#F2EADF;color:#1E120B;padding-block:clamp(64px,8vw,112px);border-top:1px solid #1E120B}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1px solid #1E120B;padding-bottom:24px}
+.menu-head .mono,.menu-note{color:#8A4F24}.menu-head h2{font-variation-settings:"wdth" 125;font-size:clamp(46px,7vw,104px);text-transform:uppercase;line-height:.86}
+.menu-head p{max-width:46ch;margin-top:12px}.menu-note{text-align:right;line-height:1.6}
+.m-tabs{display:flex;gap:28px;margin:28px 0 8px;flex-wrap:wrap}
+.m-tabs button{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:none;border:0;padding:6px 0;color:#1E120B;cursor:pointer;opacity:.55;border-bottom:2px solid transparent}
+.m-tabs button[aria-selected="true"]{opacity:1;border-color:#1C34D9}
+.m-tabs button:focus-visible{outline:2px solid #1C34D9;outline-offset:3px}
+.m-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;padding-top:20px}
+@media (max-width:760px){.m-panel{grid-template-columns:minmax(0,1fr)}}
+.m-sec{min-width:0}
+.m-sec h3{display:flex;align-items:baseline;gap:10px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.m-sec h3 span{color:#8A4F24}.m-sec h3::after{content:"";flex:1;border-bottom:1px solid rgba(30,18,11,.3)}
+.menu .it{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:8px;padding:8px 0}
+.menu .it .n{font-family:var(--display);font-weight:600;font-size:19px}
+.menu .it .dl{border-bottom:1px dotted rgba(30,18,11,.35);transform:translateY(-4px)}
+.menu .it .p,.m-extras .p{font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums}
+.menu .it .d{grid-column:1/-1;font-style:italic;font-size:16px;color:#6B4A33;margin-top:2px}
+.m-extras{grid-column:1/-1;background:#1C34D9;color:#FFF8EE;padding:22px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:center}
+@media (max-width:760px){.m-extras{grid-template-columns:minmax(0,1fr)}}
+.m-extras .eh{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;font-size:24px;line-height:.9;max-width:6ch}
+.m-extras .ex{display:grid;grid-template-columns:auto 1fr auto;column-gap:8px;align-items:baseline;padding:4px 0}
+.m-extras .ex .n{font-size:17px}.m-extras .ex .dl{border-bottom:1px dotted rgba(255,248,238,.5);transform:translateY(-4px)}
+/* team */
+.team-row .person{border-top:0;padding-top:0}
+.team-row{margin-top:24px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.team-track{display:flex;gap:40px;width:max-content;animation:teamscroll 32s linear infinite;padding-block:8px}
+.team-row:hover .team-track{animation-play-state:paused}
+@keyframes teamscroll{to{transform:translateX(calc(-50% - 20px))}}
+.person{display:flex;align-items:center;gap:16px;flex:0 0 auto}
+.person .ph{width:96px;height:96px;flex:0 0 96px;border-radius:50%;background:var(--plaster-2);overflow:hidden;display:grid;place-items:center}
+.person .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .6s}
+.person:hover .ph img{filter:none;transform:scale(1.06)}
+.person h3{font-size:19px;margin:0 0 2px;white-space:nowrap}
+.person .mono{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.team-track{animation:none;flex-wrap:wrap;width:auto}.team-track .dup{display:none!important}.team-row{mask-image:none;-webkit-mask-image:none}}
+.space{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;margin-top:28px}
+.space img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;max-width:100%}
+@media (max-width:700px){.space{grid-template-columns:minmax(0,1fr)}}
+
+
+/* PLAYGROUND page: souterrain world — concrete, warm wood, signal orange */
+#view-playground{--pg-bg:#24211E;--pg-ink:#EFE7DC;--pg-acc:#FF7A3D;--pg-wood:#B07A4A}
+.pg-hero{background:var(--pg-bg);color:var(--pg-ink);padding-block:clamp(48px,7vw,96px)}
+.pg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media (max-width:860px){.pg-grid{grid-template-columns:minmax(0,1fr)}}
+.pg-h{font-family:var(--display);font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(48px,6.6vw,104px);line-height:.86;margin:14px 0 16px;overflow-wrap:anywhere}
+.pg-grid>div{min-width:0}
+.pg-tag{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-acc);margin-bottom:18px}
+.pg-tag span:not(.loop)::after{content:"•";margin-left:14px;color:var(--pg-ink);opacity:.5}
+.pg-tag .loop{font-size:28px;display:inline-block;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.pg-photo{margin:0;position:relative}
+.pg-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;max-width:100%;filter:saturate(.9);box-shadow:24px 24px 0 var(--pg-acc)}
+.pg-photo figcaption{margin-top:34px;opacity:.7}
+.pg-btn{border-color:var(--pg-acc);color:var(--pg-ink)}.pg-btn::before{background:var(--pg-acc)}.pg-btn:hover{color:var(--pg-bg);border-color:var(--pg-acc)}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+@media (max-width:860px){.uses{grid-template-columns:minmax(0,1fr)}}
+.uses article{border-top:3px solid var(--ink);padding-top:16px;min-width:0}
+.uses .mono{color:var(--ultra)}
+.pg-list{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--rule)}
+.pg-list li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--rule);transition:background .3s,padding .3s}
+.pg-list li:hover{background:var(--plaster-2);padding-inline:12px}
+.pg-list li>span:last-child{grid-column:2;color:var(--ink-2)}
+.pg-list b{font-family:var(--display);font-variation-settings:"wdth" 100;font-size:22px}
+.pg-list .mono{color:var(--ink-2);padding-top:6px}
+@media (max-width:640px){.pg-list li{grid-template-columns:minmax(0,1fr)}.pg-list li>span:last-child{grid-column:1}}
+.pg-book{background:#24211E;color:#EFE7DC}
+.pg-book .btn{border-color:#FF7A3D}.pg-book .btn::before{background:#FF7A3D}.pg-book .btn:hover{color:#24211E}
+.pg-book input::placeholder,.pg-book textarea::placeholder{color:rgba(239,231,220,.5)}
+
+.opts{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(16px,calc((100vw - 1320px)/2 + 16px));padding:8px max(16px,calc((100vw - 1320px)/2 + 16px)) 18px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 90%,transparent)}
+.opt{flex:0 0 clamp(250px,28vw,360px);margin:0;scroll-snap-align:start}
+.opt .oi{aspect-ratio:4/5;overflow:hidden;background:var(--plaster-2)}
+.opt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.opt:hover img{transform:scale(1.06)}
+.opt figcaption{padding-top:14px}
+.opt .mono{color:var(--ultra)}
+.opt h3{font-size:24px;margin:4px 0 6px}
+.opt p{font-size:16px;color:var(--ink-2)}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+@media (max-width:860px){.rates{grid-template-columns:minmax(0,1fr)}}
+.rate{border:1px solid var(--ink);padding:24px;min-width:0;transition:transform .3s,box-shadow .3s}
+.rate:hover{transform:translateY(-4px);box-shadow:8px 8px 0 #FF7A3D}
+.rate.hot{background:var(--ink);color:var(--plaster)}
+.rate .price{font-family:var(--display);font-weight:900;font-variation-settings:"wdth" 125;font-size:64px;line-height:1;margin:10px 0}
+.rate ul{margin:10px 0 0;padding-left:18px}
+
+/* INSTAGRAM page: a photographer's contact sheet */
+.ig-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.ig-h{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(40px,7vw,96px);line-height:.9;margin:8px 0 12px;overflow-wrap:anywhere}
+.sheet{background:#111;padding:28px clamp(10px,2vw,22px);position:relative;
+  background-image:radial-gradient(circle at 50% 50%,#2a2a2a 38%,transparent 40%),radial-gradient(circle at 50% 50%,#2a2a2a 38%,transparent 40%);
+  background-size:22px 14px,22px 14px;background-repeat:repeat-x,repeat-x;background-position:0 7px,0 calc(100% - 7px)}
+.sheet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.sheet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.sheet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot{position:relative;background:none;border:0;padding:0;cursor:pointer;color:#E8E3D8;text-align:left;font:inherit}
+.shot .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:#222}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s,filter .4s;filter:grayscale(.15)}
+.shot:hover img,.shot:focus-visible img{transform:scale(1.06);filter:none}
+.shot .cap{position:absolute;inset:auto 0 0 0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.shot:hover .cap,.shot:focus-visible .cap{opacity:1;transform:none}
+.shot .fr{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#E8B04A;margin-top:6px}
+.shot .play{position:absolute;top:8px;right:8px;font-size:12px;background:rgba(0,0,0,.55);padding:3px 7px;font-family:var(--mono)}
+.shot.pick .im::after{content:"";position:absolute;inset:6px;border:2px solid rgba(224,71,46,.85);border-radius:46% 54% 48% 52%/55% 45% 55% 45%;transform:rotate(-3deg);pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#now">MINA<small>GALLERY &amp; CAFÉ</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#now">Now</a><a href="#archive">Archive</a><a href="#cafe">Café</a><a href="#playground">Playground</a><a href="#instagram">Instagram</a><a href="#visit">Visit</a><a href="#call">Propose a show</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div id="view-home">
+<section class="hero" id="now" aria-label="Current exhibition">
+  <canvas id="spot" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="mono kicker">Weteringschans 69 · Amsterdam · opposite the Rijksmuseum</div>
+      <h1>MINA<span class="thin">Contemporary &amp; digital art, with good coffee</span></h1>
+      <p class="lede">A small gallery and café where artists and (digital) art lovers meet. New work every month, openings you can walk into, coffee while you look.</p>
+      <div class="btns">
+        <a class="btn solid" href="#archive">See the exhibitions <span class="arr">→</span></a>
+        <a class="btn" href="#visit">Plan your visit</a>
+      </div>
+    </div>
+    <aside class="label" aria-label="Current exhibition wall label">
+      <div class="mono" style="opacity:.6;margin-bottom:10px">Now showing</div>
+      <img src="img/ig-09.jpg" alt="Poster Men &amp; Machine, digital art at MINA Gallery" style="width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:14px;max-width:100%"><div class="art">Men &amp; Machine</div>
+      <div class="ttl">Digital art where human imagination meets technology</div>
+      <dl>
+        <dt>Dates</dt><dd>Nov 2026 <span class="tbc">end date tbc</span></dd>
+        <dt>Open</dt><dd>Every day 08:00 – 18:00</dd>
+        <dt>Before</dt><dd>Ganbrood, Oct 2026</dd>
+      </dl>
+      <div class="no"><span>Wall label No. 01</span><button class="chip" style="padding:4px 8px" data-open="menmachine">Read more</button></div>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="archive" aria-labelledby="arch-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="mono muted">Archive 2024 – 2026 · 18 shows</div><h2 id="arch-h">Everything that hung on our walls</h2></div>
+      <div class="filters" role="group" aria-label="Filter exhibitions">
+        <button class="chip" aria-pressed="true" data-f="all">All</button>
+        <button class="chip" aria-pressed="false" data-f="2026">2026</button>
+        <button class="chip" aria-pressed="false" data-f="2025">2025</button>
+        <button class="chip" aria-pressed="false" data-f="2024">2024</button>
+        <button class="chip" aria-pressed="false" data-f="solo">Solo</button>
+        <button class="chip" aria-pressed="false" data-f="group">Group</button>
+        <button class="chip" aria-pressed="false" data-f="digital">Digital</button>
+        <button class="chip" aria-pressed="false" data-f="workshop">Workshop</button>
+      </div>
+    </div>
+    <div class="wallbar">
+      <div class="counter mono" aria-live="polite">Wall label No. <b id="cnum">01</b> / <span id="ctot">16</span></div>
+      <div class="arrows"><button id="prev" aria-label="Previous work">←</button><button id="next" aria-label="Next work">→</button></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="wall" id="wall" tabindex="0" aria-label="Exhibition wall, scroll sideways"></div></div>
+</section>
+
+<section class="band cafe-teaser" aria-labelledby="cafe-teaser-h">
+  <div class="wrap split">
+    <div>
+      <div class="mono">MINA Café</div>
+      <h2 id="cafe-teaser-h">Wake the beans, then look at art</h2>
+      <p>Specialty coffee, toasties, granola and homemade cake between the paintings. Open every day, 08:00 – 18:00.</p>
+      <a class="btn" href="#cafe">See the café and the menu <span class="arr">→</span></a>
+    </div>
+    <a class="teaser-ill" href="#cafe" aria-label="Go to the café page"><svg viewBox="0 0 220 240" class="ill" width="220" aria-hidden="true"><defs><radialGradient id="bg1" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#9A6640"/><stop offset=".5" stop-color="#5A341E"/><stop offset="1" stop-color="#24130A"/></radialGradient></defs>
+<ellipse cx="118" cy="226" rx="62" ry="9" fill="#1E120B" opacity=".14"/>
+<g transform="rotate(14 110 118)"><ellipse cx="110" cy="118" rx="70" ry="96" fill="url(#bg1)"/>
+<path d="M110 30 C150 80 70 156 110 206" fill="none" stroke="#1A0C05" stroke-width="8" stroke-linecap="round"/>
+<path d="M116 32 C158 84 80 158 116 204" fill="none" stroke="#F4D9B8" stroke-opacity=".25" stroke-width="2.5"/>
+<ellipse cx="72" cy="74" rx="13" ry="26" fill="#FFECD2" opacity=".16" transform="rotate(-20 72 74)"/>
+<ellipse cx="80" cy="106" rx="11" ry="12" fill="#FFF4E6"/><circle cx="83" cy="108" r="5.5" fill="#1A0C05"/>
+<ellipse cx="140" cy="106" rx="11" ry="12" fill="#FFF4E6"/><circle cx="143" cy="108" r="5.5" fill="#1A0C05"/>
+<path d="M98 136 Q110 148 124 136" fill="none" stroke="#FFF4E6" stroke-width="3.5" stroke-linecap="round"/></g>
+<g fill="none" stroke="#8A4F24" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M182 40 c-8 -10 8 -16 0 -28"/><path d="M196 52 c-8 -10 8 -16 0 -28"/></g></svg></a>
+  </div>
+</section>
+
+<section class="band" id="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+    <div class="mono muted">Visit</div>
+    <h2 id="visit-h">Across the street from the Rijksmuseum</h2>
+    <div class="facts">
+      <div class="fact"><div class="mono">Address</div><div class="big">Weteringschans 69<br>1017 RX Amsterdam</div><p class="muted">Next door to The Fritz Hotel.</p></div>
+      <div class="fact"><div class="mono">Opening hours</div><div class="big">Every day<br>08:00 – 18:00</div><p class="muted">Openings run 17:30 – 20:30 on the first night of a show.</p></div>
+      <div class="fact"><div class="mono">Getting here</div><div class="big">Metro 52 · Vijzelgracht</div><p class="muted">A few minutes on foot. Tram stops at the Rijksmuseum and Weteringcircuit.</p></div>
+    </div>
+    <div class="mapbox" aria-label="Schematic street map">
+      <svg id="street" viewBox="0 0 900 424" role="img" aria-label="Schematic street: Leidseplein to the west, The Fritz and MINA side by side on Weteringschans, tram 7 stopping at the Rijksmuseum &amp; MINA Gallery stop, cyclists and cargo bikes on both bike lanes and the Rijksmuseum to the south">
+  <defs><g id="cyc"><circle cx="0" cy="0" r="6.5" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/><circle cx="21" cy="0" r="6.5" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/><path d="M0 0 L8 -1 L17 -10 L21 0 M8 -1 L6 -12 M17 -10 L18 -14" fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke:var(--ink)"/><path d="M6 -12 L12 -24 L18 -14" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--ink)"/><circle cx="13" cy="-28" r="3.6" style="fill:var(--ink)"/></g><g id="bak"><circle cx="0" cy="0" r="6.5" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/><circle cx="34" cy="1.5" r="5" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/><path d="M0 0 L8 -1 L16 -2 L34 1.5 M8 -1 L6 -12 M16 -2 L17 -15 M15 -15 H20" fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke:var(--ink)"/><path d="M20 -12 H40 L38 -3 H22 Z" stroke-width="1.2" style="fill:#b98a55;stroke:var(--ink)"/><path d="M23 -9 H37" stroke-width=".6" style="stroke:var(--ink)" opacity=".5"/><circle cx="31" cy="-16" r="3" style="fill:var(--ink)"/><path d="M28 -13 h6" stroke-width="2" style="stroke:var(--ultra)"/><path d="M6 -12 L10 -24 L17 -15" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--ink)"/><circle cx="11" cy="-28" r="3.6" style="fill:var(--ink)"/></g></defs>
+  <rect width="900" height="424" style="fill:var(--plaster-2)"/>
+  <rect width="900" height="26" style="fill:var(--canal)"/>
+  <path d="M0 8 Q30 5 60 8 T120 8 T180 8 M300 18 Q330 15 360 18 T420 18 M620 10 Q650 7 680 10 T740 10" fill="none" stroke-width=".7" style="stroke:var(--ink-2)" opacity=".35"/>
+  <g opacity=".55"><path d="M380 30 V22" stroke-width="1.4" style="stroke:var(--ink-2)"/><circle cx="380" cy="15" r="10" stroke-width=".8" style="stroke:var(--ink-2);fill:color-mix(in srgb,var(--canal) 45%,#7d9a74)"/></g><g opacity=".55"><path d="M620 30 V22" stroke-width="1.4" style="stroke:var(--ink-2)"/><circle cx="620" cy="15" r="10" stroke-width=".8" style="stroke:var(--ink-2);fill:color-mix(in srgb,var(--canal) 45%,#7d9a74)"/></g><g opacity=".55"><path d="M700 30 V22" stroke-width="1.4" style="stroke:var(--ink-2)"/><circle cx="700" cy="15" r="10" stroke-width=".8" style="stroke:var(--ink-2);fill:color-mix(in srgb,var(--canal) 45%,#7d9a74)"/></g><g opacity=".55"><path d="M780 30 V22" stroke-width="1.4" style="stroke:var(--ink-2)"/><circle cx="780" cy="15" r="10" stroke-width=".8" style="stroke:var(--ink-2);fill:color-mix(in srgb,var(--canal) 45%,#7d9a74)"/></g><g opacity=".55"><path d="M860 30 V22" stroke-width="1.4" style="stroke:var(--ink-2)"/><circle cx="860" cy="15" r="10" stroke-width=".8" style="stroke:var(--ink-2);fill:color-mix(in srgb,var(--canal) 45%,#7d9a74)"/></g>
+  <text x="24" y="17" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" style="fill:var(--ink-2)">LIJNBAANSGRACHT · SINGELGRACHT</text>
+  <path d="M20 92 V52 H26 V47 H30 V42 H46 V47 H50 V52 H56 V92 M60 92 V54 Q64 54 66 48 Q68 38 78 36 Q88 38 90 48 Q92 54 96 54 V92 M104 92 V50 H112 V40 H132 V50 H140 V92 M103 50 H141 M148 92 V52 H154 V47 H158 V42 H174 V47 H178 V52 H184 V92 M190 92 V54 Q194 54 196 48 Q198 38 208 36 Q218 38 220 48 Q222 54 226 54 V92 M230 92 V50 H238 V40 H258 V50 H266 V92 M229 50 H267 M276 92 V52 H282 V47 H286 V42 H302 V47 H306 V52 H312 V92 M320 92 V54 Q324 54 326 48 Q328 38 338 36 Q348 38 350 48 Q352 54 356 54 V92 M364 92 V50 H372 V40 H392 V50 H400 V92 M363 50 H401 M600 92 V52 H606 V47 H610 V42 H626 V47 H630 V52 H636 V92 M644 92 V54 Q648 54 650 48 Q652 38 662 36 Q672 38 674 48 Q676 54 680 54 V92 M688 92 V50 H696 V40 H716 V50 H724 V92 M687 50 H725 M732 92 V52 H738 V47 H742 V42 H758 V47 H762 V52 H768 V92 M776 92 V54 Q780 54 782 48 Q784 38 794 36 Q804 38 806 48 Q808 54 812 54 V92 M820 92 V50 H828 V40 H848 V50 H856 V92 M819 50 H857 M860 92 V52 H866 V47 H870 V42 H886 V47 H890 V52 H896 V92" fill="none" stroke-width="1" style="stroke:var(--rule)"/><path d="M26 58 h7 v8 h-7z M43 58 h7 v8 h-7z M26 70 h7 v8 h-7z M43 70 h7 v8 h-7z M35 92 v-10 a3 3 0 0 1 6 0 v10 M32 92 h12 M37 44 h2 M66 58 h7 v8 h-7z M83 58 h7 v8 h-7z M66 70 h7 v8 h-7z M83 70 h7 v8 h-7z M75 92 v-10 a3 3 0 0 1 6 0 v10 M72 92 h12 M76 42 a2 2 0 1 1 4 0 a2 2 0 1 1 -4 0 M110 58 h7 v8 h-7z M127 58 h7 v8 h-7z M110 70 h7 v8 h-7z M127 70 h7 v8 h-7z M119 92 v-10 a3 3 0 0 1 6 0 v10 M116 92 h12 M121 44 h2 M154 58 h7 v8 h-7z M171 58 h7 v8 h-7z M154 70 h7 v8 h-7z M171 70 h7 v8 h-7z M163 92 v-10 a3 3 0 0 1 6 0 v10 M160 92 h12 M165 44 h2 M196 58 h7 v8 h-7z M213 58 h7 v8 h-7z M196 70 h7 v8 h-7z M213 70 h7 v8 h-7z M205 92 v-10 a3 3 0 0 1 6 0 v10 M202 92 h12 M206 42 a2 2 0 1 1 4 0 a2 2 0 1 1 -4 0 M236 58 h7 v8 h-7z M253 58 h7 v8 h-7z M236 70 h7 v8 h-7z M253 70 h7 v8 h-7z M245 92 v-10 a3 3 0 0 1 6 0 v10 M242 92 h12 M247 44 h2 M282 58 h7 v8 h-7z M299 58 h7 v8 h-7z M282 70 h7 v8 h-7z M299 70 h7 v8 h-7z M291 92 v-10 a3 3 0 0 1 6 0 v10 M288 92 h12 M293 44 h2 M326 58 h7 v8 h-7z M343 58 h7 v8 h-7z M326 70 h7 v8 h-7z M343 70 h7 v8 h-7z M335 92 v-10 a3 3 0 0 1 6 0 v10 M332 92 h12 M336 42 a2 2 0 1 1 4 0 a2 2 0 1 1 -4 0 M370 58 h7 v8 h-7z M387 58 h7 v8 h-7z M370 70 h7 v8 h-7z M387 70 h7 v8 h-7z M379 92 v-10 a3 3 0 0 1 6 0 v10 M376 92 h12 M381 44 h2 M606 58 h7 v8 h-7z M623 58 h7 v8 h-7z M606 70 h7 v8 h-7z M623 70 h7 v8 h-7z M615 92 v-10 a3 3 0 0 1 6 0 v10 M612 92 h12 M617 44 h2 M650 58 h7 v8 h-7z M667 58 h7 v8 h-7z M650 70 h7 v8 h-7z M667 70 h7 v8 h-7z M659 92 v-10 a3 3 0 0 1 6 0 v10 M656 92 h12 M660 42 a2 2 0 1 1 4 0 a2 2 0 1 1 -4 0 M694 58 h7 v8 h-7z M711 58 h7 v8 h-7z M694 70 h7 v8 h-7z M711 70 h7 v8 h-7z M703 92 v-10 a3 3 0 0 1 6 0 v10 M700 92 h12 M705 44 h2 M738 58 h7 v8 h-7z M755 58 h7 v8 h-7z M738 70 h7 v8 h-7z M755 70 h7 v8 h-7z M747 92 v-10 a3 3 0 0 1 6 0 v10 M744 92 h12 M749 44 h2 M782 58 h7 v8 h-7z M799 58 h7 v8 h-7z M782 70 h7 v8 h-7z M799 70 h7 v8 h-7z M791 92 v-10 a3 3 0 0 1 6 0 v10 M788 92 h12 M792 42 a2 2 0 1 1 4 0 a2 2 0 1 1 -4 0 M826 58 h7 v8 h-7z M843 58 h7 v8 h-7z M826 70 h7 v8 h-7z M843 70 h7 v8 h-7z M835 92 v-10 a3 3 0 0 1 6 0 v10 M832 92 h12 M837 44 h2 M866 58 h7 v8 h-7z M883 58 h7 v8 h-7z M866 70 h7 v8 h-7z M883 70 h7 v8 h-7z M875 92 v-10 a3 3 0 0 1 6 0 v10 M872 92 h12 M877 44 h2" fill="none" stroke-width=".8" style="stroke:var(--rule)"/><rect x="410" y="36" width="96" height="56" fill="none" stroke-width="1.5" style="stroke:var(--ink-2)"/><text x="458" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" style="fill:var(--ink-2)">THE FRITZ</text><text x="458" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" letter-spacing="1.6" style="fill:var(--ink-2)">HOTEL · Nº 67</text><path d="M452 92 v-9 h12 v9" stroke-width="1" fill="none" style="stroke:var(--ink-2)"/><rect x="514" y="36" width="76" height="56" style="fill:var(--ultra)"/><text x="552" y="64" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" style="fill:var(--ultra-ink)">MINA</text><text x="552" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" letter-spacing="1.4" style="fill:var(--ultra-ink)">GALLERY · Nº 69</text><path d="M520 92 V82 H584 V92 M536 82 V92 M568 82 V92" stroke-width=".9" fill="none" style="stroke:var(--ultra-ink)"/>
+  <rect y="92" width="900" height="8" style="fill:var(--plaster)"/>
+  <rect y="100" width="900" height="18" style="fill:var(--bike)"/>
+  <rect y="118" width="900" height="48" style="fill:var(--road)"/>
+  <path d="M0 136 H900 M0 150 H900" stroke-width="2" style="stroke:var(--ink-2)" opacity=".55"/>
+  <path d="M0 110 H900" stroke-width=".8" style="stroke:var(--ink-2)" opacity=".5"/>
+  <path d="M60 106 l-6 3 l6 3 M200 106 l-6 3 l6 3 M760 106 l-6 3 l6 3" fill="none" stroke-width="1" style="stroke:var(--ink-2)" opacity=".6"/>
+  <rect y="180" width="900" height="18" style="fill:var(--bike)"/>
+  <path d="M120 186 l6 3 l-6 3 M700 186 l6 3 l-6 3" fill="none" stroke-width="1" style="stroke:var(--ink-2)" opacity=".6"/>
+  <rect y="198" width="900" height="10" style="fill:var(--plaster)"/>
+  <path d="M0 118 H900 M0 180 H900" stroke-width="1" stroke-dasharray="6 6" style="stroke:var(--plaster)"/>
+  <g id="tramLayer"><g id="tram" data-stop="380" data-len="250" data-doors="52,116,151,214" transform="translate(-270 124)">
+  <path d="M70 -2 L82 -12 M82 -12 L94 -2" fill="none" stroke-width="1.5" style="stroke:var(--ink)"/>
+  <path d="M2 4 Q2 0 6 0 H78 V34 H6 Q2 34 2 30 Z M84 0 H160 V34 H84 Z M166 0 H232 Q246 0 248 14 V30 Q248 34 244 34 H166 Z" stroke-width="1.5" style="fill:var(--tram);stroke:var(--ink)"/>
+  <path d="M78 6 H84 M78 28 H84 M160 6 H166 M160 28 H166" stroke-width="1.2" style="stroke:var(--ink)"/>
+  <g style="fill:var(--ink)" opacity=".85"><rect x="10" y="6" width="16" height="11"/><rect x="30" y="6" width="14" height="11"/><rect x="60" y="6" width="14" height="11"/><rect x="88" y="6" width="16" height="11"/><rect x="126" y="6" width="16" height="11"/><rect x="172" y="6" width="16" height="11"/><rect x="190" y="6" width="16" height="11"/><path d="M222 6 H236 Q243 8 244 17 H222 Z"/></g>
+  <rect x="2" y="23" width="246" height="4" style="fill:var(--ultra)"/>
+  <text x="26" y="32.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="5.8" letter-spacing=".5" style="fill:var(--ink)">TRAM 7</text>
+  <rect x="224" y="-7" width="20" height="9" rx="1.5" style="fill:var(--ink)"/><text x="234" y="0.4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" style="fill:#f3c94a">7</text>
+  <rect x="6" y="-7" width="20" height="9" rx="1.5" style="fill:var(--ink)"/><text x="16" y="0.4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" style="fill:#f3c94a">7</text>
+  <rect x="47" y="5" width="10" height="28" style="fill:var(--ink)" opacity=".75"/><rect class="door" x="47" y="5" width="10" height="28" stroke-width="1" style="fill:var(--tram);stroke:var(--ink)"/><rect x="111" y="5" width="10" height="28" style="fill:var(--ink)" opacity=".75"/><rect class="door" x="111" y="5" width="10" height="28" stroke-width="1" style="fill:var(--tram);stroke:var(--ink)"/><rect x="146" y="5" width="10" height="28" style="fill:var(--ink)" opacity=".75"/><rect class="door" x="146" y="5" width="10" height="28" stroke-width="1" style="fill:var(--tram);stroke:var(--ink)"/><rect x="209" y="5" width="10" height="28" style="fill:var(--ink)" opacity=".75"/><rect class="door" x="209" y="5" width="10" height="28" stroke-width="1" style="fill:var(--tram);stroke:var(--ink)"/>
+  <circle cx="30" cy="37" r="3.4" style="fill:var(--ink)"/><circle cx="60" cy="37" r="3.4" style="fill:var(--ink)"/><circle cx="190" cy="37" r="3.4" style="fill:var(--ink)"/><circle cx="220" cy="37" r="3.4" style="fill:var(--ink)"/>
+  <circle cx="246" cy="24" r="1.8" style="fill:#f3c94a"/>
+</g></g>
+  <rect x="330" y="166" width="310" height="14" style="fill:var(--plaster)"/><path d="M330 166 H640 M330 180 H640" stroke-width="1" style="stroke:var(--ink-2)"/><path d="M334 168 H636" stroke-width="1" stroke-dasharray="3 3" style="stroke:var(--ink-2)" opacity=".6"/><path d="M566 178 V150 M618 178 V150" stroke-width="1.6" style="stroke:var(--ink)"/><rect x="566" y="152" width="52" height="22" style="fill:var(--canal)" opacity=".55"/><path d="M574 171 H610 M576 171 V175 M608 171 V175" stroke-width="1.4" style="stroke:var(--ink)"/><path d="M560 150 H624" stroke-width="3.5" stroke-linecap="square" style="stroke:var(--ink)"/><path d="M346 179 V140" stroke-width="2" style="stroke:var(--ink)"/><path d="M343 179 h6" stroke-width="1.6" style="stroke:var(--ink)"/><rect x="314" y="108" width="64" height="36" style="fill:var(--ink)"/><rect x="314" y="108" width="64" height="10" style="fill:var(--ultra)"/><text x="346" y="115.8" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="600" letter-spacing="1.8" style="fill:var(--ultra-ink)">HALTE</text><text x="346" y="129" text-anchor="middle" font-family="Archivo, sans-serif" font-size="9.4" font-weight="700" style="fill:var(--plaster-2)">Rijksmuseum</text><text x="346" y="139.4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" style="fill:var(--plaster-2)">&amp; MINA Gallery</text>
+  <g class="person" data-role="alight" data-i="0" data-x="0" data-door="0" data-to="300" transform="translate(0 176)"><path class="pleg" d="M0 -10 L-3 0 M0 -10 L3 0" stroke-width="2" stroke-linecap="round" fill="none" style="stroke:var(--ink)"/><path d="M-3.5 -20 Q0 -23 3.5 -20 L3 -9 H-3Z" style="fill:var(--ink)"/><circle cx="0" cy="-23.5" r="3.4" style="fill:var(--ink)"/></g><g class="person" data-role="alight" data-i="1" data-x="0" data-door="2" data-to="660" transform="translate(0 176)"><path class="pleg" d="M0 -10 L-3 0 M0 -10 L3 0" stroke-width="2" stroke-linecap="round" fill="none" style="stroke:var(--ink)"/><path d="M-3.5 -20 Q0 -23 3.5 -20 L3 -9 H-3Z" style="fill:var(--ultra)"/><circle cx="0" cy="-23.5" r="3.4" style="fill:var(--ink)"/></g><g class="person" data-role="alight" data-i="2" data-x="0" data-door="1" data-to="250" transform="translate(0 176)"><path class="pleg" d="M0 -10 L-3 0 M0 -10 L3 0" stroke-width="2" stroke-linecap="round" fill="none" style="stroke:var(--ink)"/><path d="M-3.5 -20 Q0 -23 3.5 -20 L3 -9 H-3Z" style="fill:var(--ink)"/><circle cx="0" cy="-23.5" r="3.4" style="fill:var(--ink)"/></g><g class="person" data-role="board" data-i="0" data-x="590" data-door="3" data-to="0" transform="translate(590 176)"><path class="pleg" d="M0 -10 L-3 0 M0 -10 L3 0" stroke-width="2" stroke-linecap="round" fill="none" style="stroke:var(--ink)"/><path d="M-3.5 -20 Q0 -23 3.5 -20 L3 -9 H-3Z" style="fill:var(--ink-2)"/><circle cx="0" cy="-23.5" r="3.4" style="fill:var(--ink)"/></g><g class="person" data-role="board" data-i="1" data-x="610" data-door="2" data-to="0" transform="translate(610 176)"><path class="pleg" d="M0 -10 L-3 0 M0 -10 L3 0" stroke-width="2" stroke-linecap="round" fill="none" style="stroke:var(--ink)"/><path d="M-3.5 -20 Q0 -23 3.5 -20 L3 -9 H-3Z" style="fill:var(--ink)"/><circle cx="0" cy="-23.5" r="3.4" style="fill:var(--ink)"/></g><g class="person" data-role="board" data-i="2" data-x="548" data-door="1" data-to="0" transform="translate(548 176)"><path class="pleg" d="M0 -10 L-3 0 M0 -10 L3 0" stroke-width="2" stroke-linecap="round" fill="none" style="stroke:var(--ink)"/><path d="M-3.5 -20 Q0 -23 3.5 -20 L3 -9 H-3Z" style="fill:var(--ultra)"/><circle cx="0" cy="-23.5" r="3.4" style="fill:var(--ink)"/></g>
+  <g class="cyc" data-dir="-1" data-o="0.05" data-s="1.4" data-y="112" transform="translate(-60 112)"><use href="#cyc"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g><g class="cyc" data-dir="-1" data-o="0.42" data-s="1.1" data-y="112" transform="translate(-60 112)"><use href="#bak"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g><g class="cyc" data-dir="-1" data-o="0.71" data-s="1.7" data-y="112" transform="translate(-60 112)"><use href="#cyc"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g><g class="cyc" data-dir="1" data-o="0.2" data-s="1.3" data-y="192" transform="translate(-60 192)"><use href="#cyc"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g><g class="cyc" data-dir="1" data-o="0.55" data-s="1.0" data-y="192" transform="translate(-60 192)"><use href="#bak"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g><g class="cyc" data-dir="1" data-o="0.86" data-s="1.6" data-y="192" transform="translate(-60 192)"><use href="#cyc"/><path class="leg" d="M9 -11 L12 -1" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--ink)"/></g>
+  <g><path d="M140 206 V168 Q140 162 146 162 H150" fill="none" stroke-width="1.8" style="stroke:var(--ink)"/><rect x="147" y="161" width="8" height="3" style="fill:var(--ink)"/><path d="M148 164 h6" stroke-width="1.4" style="stroke:#f3c94a"/></g><g><path d="M660 206 V168 Q660 162 666 162 H670" fill="none" stroke-width="1.8" style="stroke:var(--ink)"/><rect x="667" y="161" width="8" height="3" style="fill:var(--ink)"/><path d="M668 164 h6" stroke-width="1.4" style="stroke:#f3c94a"/></g><g><path d="M820 206 V168 Q820 162 826 162 H830" fill="none" stroke-width="1.8" style="stroke:var(--ink)"/><rect x="827" y="161" width="8" height="3" style="fill:var(--ink)"/><path d="M828 164 h6" stroke-width="1.4" style="stroke:#f3c94a"/></g><g><path d="M734 206 V176" stroke-width="1.8" style="stroke:var(--ink)"/><rect x="690" y="162" width="88" height="16" rx="2.5" stroke-width="1" style="fill:#1d3f8a;stroke:#f4f1ea"/><rect x="692" y="164" width="84" height="12" rx="1.5" fill="none" stroke-width=".6" style="stroke:#f4f1ea"/><text x="734" y="173.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.4" font-weight="700" letter-spacing=".3" style="fill:#f4f1ea">Weteringschans</text></g>
+  <text x="24" y="232" font-family="Archivo, sans-serif" font-weight="800" font-size="15" style="fill:var(--ink)">← LEIDSEPLEIN</text>
+  <text x="24" y="250" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" style="fill:var(--ink-2)">WETERINGSCHANS</text>
+  <circle cx="862" cy="228" r="8" style="fill:var(--ink)"/><text x="862" y="231.5" text-anchor="middle" font-family="Archivo, sans-serif" font-size="9" font-weight="800" style="fill:var(--plaster-2)">M</text>
+  <text x="846" y="232" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" style="fill:var(--ink-2)">VIJZELGRACHT · M52 →</text>
+  <path d="M244 380 H716" stroke-width="2" style="stroke:var(--ink)"/><rect x="262" y="318" width="436" height="62" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M262 318 L284 294 L394 294 L404 318 M556 318 L566 294 L676 294 L698 318" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M300 306 v-6 l4 -5 l4 5 v6z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M322 306 v-6 l4 -5 l4 5 v6z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M344 306 v-6 l4 -5 l4 5 v6z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M366 306 v-6 l4 -5 l4 5 v6z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M388 306 v-6 l4 -5 l4 5 v6z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M578 306 v-6 l4 -5 l4 5 v6z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M600 306 v-6 l4 -5 l4 5 v6z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M622 306 v-6 l4 -5 l4 5 v6z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M644 306 v-6 l4 -5 l4 5 v6z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M666 306 v-6 l4 -5 l4 5 v6z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M262 340 H402 M558 340 H698 M262 362 H402 M558 362 H698" fill="none" stroke-width=".8" style="stroke:var(--ink-2)"/><path d="M262 341.5 H402 M558 341.5 H698" fill="none" stroke-width=".8" style="stroke:var(--ultra)" opacity=".8"/><rect x="250" y="300" width="20" height="80" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M248 300 L260 276 L272 300Z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M260 276 V268" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><circle cx="260" cy="267" r="1.4" style="fill:var(--ultra)"/><path d="M255 316 v-6 a5 5 0 0 1 10 0 v6z M255 340 v-8 a5 5 0 0 1 10 0 v8z M255 364 v-8 a5 5 0 0 1 10 0 v8z" fill="none" stroke-width=".8" style="stroke:var(--ink-2)"/><rect x="690" y="300" width="20" height="80" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M688 300 L700 276 L712 300Z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M700 276 V268" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><circle cx="700" cy="267" r="1.4" style="fill:var(--ultra)"/><path d="M695 316 v-6 a5 5 0 0 1 10 0 v6z M695 340 v-8 a5 5 0 0 1 10 0 v8z M695 364 v-8 a5 5 0 0 1 10 0 v8z" fill="none" stroke-width=".8" style="stroke:var(--ink-2)"/><rect x="402" y="292" width="156" height="88" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M402 292 L480 260 L558 292" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M418 286 L480 266 L542 286" fill="none" stroke-width=".8" style="stroke:var(--ink-2)"/><circle cx="480" cy="280" r="6" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><circle cx="480" cy="280" r="2.4" style="fill:var(--ultra)"/><path d="M480 260 V252" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><circle cx="480" cy="251" r="1.6" style="fill:var(--ultra)"/><path d="M402 326 H558" stroke-width="1" style="stroke:var(--ink)"/><path d="M402 329 H558" stroke-width="1.6" style="stroke:var(--ultra)"/><rect x="410" y="250" width="32" height="76" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M410 274 H442 M410 300 H442" fill="none" stroke-width=".8" style="stroke:var(--ink-2)"/><path d="M417 268 v-10 a4 4 0 0 1 8 0 v10z M427 268 v-10 a4 4 0 0 1 8 0 v10z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M419 266 v-6 M421 266 v-6 M429 266 v-6 M431 266 v-6" fill="none" stroke-width=".6" style="stroke:var(--ink)"/><path d="M420 296 v-14 a6 6 0 0 1 12 0 v14z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M406 250 L426 208 L446 250Z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M413 240 H439" stroke-width="2" style="stroke:var(--ultra)"/><path d="M426 208 V196" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><circle cx="426" cy="194" r="2" style="fill:var(--ultra)"/><path d="M406 250 h40" stroke-width="2" style="stroke:var(--ultra)"/><rect x="518" y="250" width="32" height="76" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M518 274 H550 M518 300 H550" fill="none" stroke-width=".8" style="stroke:var(--ink-2)"/><path d="M525 268 v-10 a4 4 0 0 1 8 0 v10z M535 268 v-10 a4 4 0 0 1 8 0 v10z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M527 266 v-6 M529 266 v-6 M537 266 v-6 M539 266 v-6" fill="none" stroke-width=".6" style="stroke:var(--ink)"/><path d="M528 296 v-14 a6 6 0 0 1 12 0 v14z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><path d="M514 250 L534 208 L554 250Z" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:var(--plaster-2)"/><path d="M521 240 H547" stroke-width="2" style="stroke:var(--ultra)"/><path d="M534 208 V196" stroke-width="1.3" stroke-linejoin="round" style="stroke:var(--ink);fill:none"/><circle cx="534" cy="194" r="2" style="fill:var(--ultra)"/><path d="M514 250 h40" stroke-width="2" style="stroke:var(--ultra)"/><path d="M446 380 V360 a10 10 0 0 1 20 0 V380" stroke-width="1.3" style="stroke:var(--ink);fill:color-mix(in srgb,var(--ink) 16%,var(--plaster-2))"/><path d="M470 380 V360 a10 10 0 0 1 20 0 V380" stroke-width="1.3" style="stroke:var(--ink);fill:color-mix(in srgb,var(--ink) 16%,var(--plaster-2))"/><path d="M494 380 V360 a10 10 0 0 1 20 0 V380" stroke-width="1.3" style="stroke:var(--ink);fill:color-mix(in srgb,var(--ink) 16%,var(--plaster-2))"/><path d="M440 352 H520" fill="none" stroke-width=".8" style="stroke:var(--ink-2)"/><path d="M408 318 v-11 a3.5 3.5 0 0 1 7 0 v11z M421 318 v-11 a3.5 3.5 0 0 1 7 0 v11z M434 318 v-11 a3.5 3.5 0 0 1 7 0 v11z M525 318 v-11 a3.5 3.5 0 0 1 7 0 v11z M538 318 v-11 a3.5 3.5 0 0 1 7 0 v11z M551 318 v-11 a3.5 3.5 0 0 1 7 0 v11z M446 320 v-10 a3 3 0 0 1 6 0 v10z M458 320 v-10 a3 3 0 0 1 6 0 v10z M470 320 v-10 a3 3 0 0 1 6 0 v10z M482 320 v-10 a3 3 0 0 1 6 0 v10z M494 320 v-10 a3 3 0 0 1 6 0 v10z M506 320 v-10 a3 3 0 0 1 6 0 v10z M276 336 v-8 a3 3 0 0 1 6 0 v8z M276 358 v-8 a3 3 0 0 1 6 0 v8z M276 378 v-8 a3 3 0 0 1 6 0 v8z M288 336 v-8 a3 3 0 0 1 6 0 v8z M288 358 v-8 a3 3 0 0 1 6 0 v8z M288 378 v-8 a3 3 0 0 1 6 0 v8z M300 336 v-8 a3 3 0 0 1 6 0 v8z M300 358 v-8 a3 3 0 0 1 6 0 v8z M300 378 v-8 a3 3 0 0 1 6 0 v8z M312 336 v-8 a3 3 0 0 1 6 0 v8z M312 358 v-8 a3 3 0 0 1 6 0 v8z M312 378 v-8 a3 3 0 0 1 6 0 v8z M324 336 v-8 a3 3 0 0 1 6 0 v8z M324 358 v-8 a3 3 0 0 1 6 0 v8z M324 378 v-8 a3 3 0 0 1 6 0 v8z M336 336 v-8 a3 3 0 0 1 6 0 v8z M336 358 v-8 a3 3 0 0 1 6 0 v8z M336 378 v-8 a3 3 0 0 1 6 0 v8z M348 336 v-8 a3 3 0 0 1 6 0 v8z M348 358 v-8 a3 3 0 0 1 6 0 v8z M348 378 v-8 a3 3 0 0 1 6 0 v8z M360 336 v-8 a3 3 0 0 1 6 0 v8z M360 358 v-8 a3 3 0 0 1 6 0 v8z M360 378 v-8 a3 3 0 0 1 6 0 v8z M372 336 v-8 a3 3 0 0 1 6 0 v8z M372 358 v-8 a3 3 0 0 1 6 0 v8z M372 378 v-8 a3 3 0 0 1 6 0 v8z M384 336 v-8 a3 3 0 0 1 6 0 v8z M384 358 v-8 a3 3 0 0 1 6 0 v8z M384 378 v-8 a3 3 0 0 1 6 0 v8z M566 336 v-8 a3 3 0 0 1 6 0 v8z M566 358 v-8 a3 3 0 0 1 6 0 v8z M566 378 v-8 a3 3 0 0 1 6 0 v8z M578 336 v-8 a3 3 0 0 1 6 0 v8z M578 358 v-8 a3 3 0 0 1 6 0 v8z M578 378 v-8 a3 3 0 0 1 6 0 v8z M590 336 v-8 a3 3 0 0 1 6 0 v8z M590 358 v-8 a3 3 0 0 1 6 0 v8z M590 378 v-8 a3 3 0 0 1 6 0 v8z M602 336 v-8 a3 3 0 0 1 6 0 v8z M602 358 v-8 a3 3 0 0 1 6 0 v8z M602 378 v-8 a3 3 0 0 1 6 0 v8z M614 336 v-8 a3 3 0 0 1 6 0 v8z M614 358 v-8 a3 3 0 0 1 6 0 v8z M614 378 v-8 a3 3 0 0 1 6 0 v8z M626 336 v-8 a3 3 0 0 1 6 0 v8z M626 358 v-8 a3 3 0 0 1 6 0 v8z M626 378 v-8 a3 3 0 0 1 6 0 v8z M638 336 v-8 a3 3 0 0 1 6 0 v8z M638 358 v-8 a3 3 0 0 1 6 0 v8z M638 378 v-8 a3 3 0 0 1 6 0 v8z M650 336 v-8 a3 3 0 0 1 6 0 v8z M650 358 v-8 a3 3 0 0 1 6 0 v8z M650 378 v-8 a3 3 0 0 1 6 0 v8z M662 336 v-8 a3 3 0 0 1 6 0 v8z M662 358 v-8 a3 3 0 0 1 6 0 v8z M662 378 v-8 a3 3 0 0 1 6 0 v8z M674 336 v-8 a3 3 0 0 1 6 0 v8z M674 358 v-8 a3 3 0 0 1 6 0 v8z M674 378 v-8 a3 3 0 0 1 6 0 v8z M686 336 v-8 a3 3 0 0 1 6 0 v8z M686 358 v-8 a3 3 0 0 1 6 0 v8z M686 378 v-8 a3 3 0 0 1 6 0 v8z" fill="none" stroke-width=".9" style="stroke:var(--ink-2)"/>
+  <text x="480" y="400" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="15" letter-spacing="2" style="fill:var(--ink)">RIJKSMUSEUM</text>
+  <text x="480" y="416" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" style="fill:var(--ink-2)">↓ MUSEUMPLEIN · VAN GOGH MUSEUM · STEDELIJK</text>
+</svg>
+    </div>
+  </div>
+</section>
+
+<section class="band call" id="call" aria-labelledby="call-h">
+  <div class="wrap split">
+    <div>
+      <div class="mono" style="opacity:.75">Open call</div>
+      <h2 id="call-h">Your work on this wall next month</h2>
+      <p>We show new artists, small groups and digital work, and we host launches, talks and workshops. Tell us what you want to show; we reply to every proposal.</p>
+      <p class="mono" style="opacity:.8">Or call +31 6 2036 8280</p>
+    </div>
+    <form id="prop" novalidate>
+      <label class="f" for="p-name">Name<input id="p-name" name="name" required placeholder="Your name"></label>
+      <label class="f" for="p-mail">Email<input id="p-mail" name="email" type="email" required placeholder="you@studio.com"></label>
+      <label class="f" for="p-kind">What do you propose<select id="p-kind" name="kind"><option>Solo exhibition</option><option>Group show</option><option>Digital / crypto art</option><option>Workshop or talk</option><option>Event or launch</option></select></label>
+      <label class="f" for="p-msg">Tell us about the work<textarea id="p-msg" name="msg" rows="4" placeholder="Medium, size, links to your portfolio, preferred month"></textarea></label>
+      <div><button class="btn" type="submit">Send proposal <span class="arr">→</span></button></div>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="mono muted">Since 2018</div>
+    <h2 id="about-h">A family-run gallery on the museum quarter</h2>
+    <p>MINA opened in 2018 as a café and gallery near Museumplein. After a pause during COVID-19 it came back with a monthly programme of emerging artists, group shows and the Crypto Art Museum.</p>
+    <div class="space">
+      <img src="img/space-1.jpg" alt="Inside MINA Gallery &amp; Café" loading="lazy">
+      <img src="img/space-2.jpg" alt="MINA Gallery space with artworks" loading="lazy">
+    </div>
+    <div class="mono muted" style="margin-top:48px">The people behind MINA</div>
+    <div class="team-row" aria-label="Team"><div class="team-track"><div class="person"><div class="ph"><img src="img/frits.jpg" alt="Frits Boers" loading="lazy"></div><div><h3>Frits Boers</h3><div class="mono muted">Founder &amp; Owner</div></div></div><div class="person"><div class="ph"><img src="img/romina.jpg" alt="Romina Boers" loading="lazy"></div><div><h3>Romina Boers</h3><div class="mono muted">Founder</div></div></div><div class="person"><div class="ph"><img src="img/sebastiaan.jpg" alt="Sebastiaan Mathas" loading="lazy"></div><div><h3>Sebastiaan Mathas</h3><div class="mono muted">General Manager</div></div></div><div class="person"><div class="ph"><img src="img/bart.jpg" alt="Bart Bloemers" loading="lazy"></div><div><h3>Bart Bloemers</h3><div class="mono muted">Gallery Holder</div></div></div><div class="person"><div class="ph"><img src="img/laura.jpg" alt="Laura Cussotti" loading="lazy"></div><div><h3>Laura Cussotti</h3><div class="mono muted">Social Media Manager</div></div></div><div class="dup" aria-hidden="true" style="display:contents"><div class="person"><div class="ph"><img aria-hidden="true" src="img/frits.jpg" alt="Frits Boers" loading="lazy"></div><div><h3>Frits Boers</h3><div class="mono muted">Founder &amp; Owner</div></div></div><div class="person"><div class="ph"><img aria-hidden="true" src="img/romina.jpg" alt="Romina Boers" loading="lazy"></div><div><h3>Romina Boers</h3><div class="mono muted">Founder</div></div></div><div class="person"><div class="ph"><img aria-hidden="true" src="img/sebastiaan.jpg" alt="Sebastiaan Mathas" loading="lazy"></div><div><h3>Sebastiaan Mathas</h3><div class="mono muted">General Manager</div></div></div><div class="person"><div class="ph"><img aria-hidden="true" src="img/bart.jpg" alt="Bart Bloemers" loading="lazy"></div><div><h3>Bart Bloemers</h3><div class="mono muted">Gallery Holder</div></div></div><div class="person"><div class="ph"><img aria-hidden="true" src="img/laura.jpg" alt="Laura Cussotti" loading="lazy"></div><div><h3>Laura Cussotti</h3><div class="mono muted">Social Media Manager</div></div></div></div></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div id="view-playground" hidden>
+<section class="pg-hero">
+  <div class="wrap pg-grid">
+    <div>
+      <div class="mono" style="color:var(--pg-acc)">Souterrain · Weteringschans 69</div>
+      <h1 class="pg-h">MINA’s<br>Playground</h1>
+      <p class="pg-tag"><span>Connect</span><span>Create</span><span>Play</span><span class="loop" aria-hidden="true">↺</span></p>
+      <p class="lede" style="color:var(--pg-ink)">A meeting and workshop room under the gallery, by the Museum District. One long wooden table, digital art on the walls, coffee from upstairs. For teams, workshops, talks and small launches.</p>
+      <div class="btns"><a class="btn pg-btn" href="#pg-book">Book the Playground <span class="arr">→</span></a></div>
+    </div>
+    <figure class="pg-photo"><img src="img/ig-10.jpg" alt="MINA's Playground: a long wooden table in the souterrain with art on the walls"><figcaption class="mono">MINA’s Playground · up to 12 people</figcaption></figure>
+  </div>
+</section>
+<section class="band pg-uses">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="mono muted">What happens downstairs</div><h2>One room, endless ways to play</h2></div>
+    <div class="arrows"><button id="optPrev" aria-label="Previous">←</button><button id="optNext" aria-label="Next">→</button></div></div>
+  </div>
+  <div class="opts" id="opts" tabindex="0" aria-label="Ways to use MINA's Playground, scroll sideways"><figure class="opt"><div class="oi"><img src="img/pg-1.jpg" alt="MINA's Playground set up for meetings" loading="lazy"></div><figcaption><span class="mono">01 / 08</span><h3>Meetings</h3><p>Ideas flow better at one long table with art on every wall. Up to 12 around the table.</p></figcaption></figure><figure class="opt"><div class="oi"><img src="img/pg-2.jpg" alt="MINA's Playground set up for workshops" loading="lazy"></div><figcaption><span class="mono">02 / 08</span><h3>Workshops</h3><p>Hands busy, heads open: painting, beading, AI, writing. We clear the table, you bring the plan.</p></figcaption></figure><figure class="opt"><div class="oi"><img src="img/pg-3.jpg" alt="MINA's Playground set up for keynotes" loading="lazy"></div><figcaption><span class="mono">03 / 08</span><h3>Keynotes</h3><p>Chairs in rows, one voice, a screen full of digital art behind you. Small room, big stage.</p></figcaption></figure><figure class="opt"><div class="oi"><img src="img/pg-4.jpg" alt="MINA's Playground set up for presentations" loading="lazy"></div><figcaption><span class="mono">04 / 08</span><h3>Presentations</h3><p>Launch the product, pitch the plan, show the work. Screen and sound ready when you walk in.</p></figcaption></figure><figure class="opt"><div class="oi"><img src="img/pg-5.jpg" alt="MINA's Playground set up for live music" loading="lazy"></div><figcaption><span class="mono">05 / 08</span><h3>Live music</h3><p>An acoustic set in a basement full of art. Close enough to hear the strings breathe.</p></figcaption></figure><figure class="opt"><div class="oi"><img src="img/pg-6.jpg" alt="MINA's Playground set up for cabaret and comedy" loading="lazy"></div><figcaption><span class="mono">06 / 08</span><h3>Cabaret &amp; comedy</h3><p>A mic, a spotlight and 30 friends who laugh too loud. Exactly how it should be.</p></figcaption></figure><figure class="opt"><div class="oi"><img src="img/pg-7.jpg" alt="MINA's Playground set up for tastings" loading="lazy"></div><figcaption><span class="mono">07 / 08</span><h3>Tastings</h3><p>Wine, coffee, cheese or chocolate along the long table. Sip, swirl, discuss the art.</p></figcaption></figure><figure class="opt"><div class="oi"><img src="img/pg-8.jpg" alt="MINA's Playground set up for private lunches" loading="lazy"></div><figcaption><span class="mono">08 / 08</span><h3>Private lunches</h3><p>Birthdays, bachelor lunches, team celebrations. Food from upstairs, the table is yours.</p></figcaption></figure></div>
+  <div class="wrap"><p class="mono muted" style="margin-top:14px">Images: AI-generated impressions of the room (ChatGPT), based on a photo of MINA's Playground.</p></div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="mono muted">Rates</div>
+    <h2>Pick your playtime</h2>
+    <div class="rates">
+      <div class="rate"><div class="mono">Half a day · 4 hours</div><div class="price">€220</div><p>Long enough for a sharp meeting, a workshop with a proper coffee break, or a tasting that doesn't rush.</p></div>
+      <div class="rate hot"><div class="mono">A whole day · 8 hours</div><div class="price">€400</div><p>From the first espresso to the last idea on the whiteboard. Or a talk in the afternoon and music at night.</p></div>
+      <div class="rate"><div class="mono">Always in the box</div><ul><li>Wifi, screen and presentation gear</li><li>Air conditioning</li><li>Fresh coffee, tea and snacks from the café</li><li>Lunch and drinks on request</li></ul></div>
+    </div>
+    <p class="mono muted" style="margin-top:12px">Rates as on the current minagallery.nl, excl. VAT.</p>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="mono muted">Programme with Playground Amsterdam · host Bart Bloemers</div>
+    <h2>What we played before</h2>
+    <ol class="pg-list">
+      <li><span class="mono">Workshop</span><b>Improvising with AI</b><span>How AI changes creative work, then improvising with it using techniques from improv theatre. With Bart Bloemers and Marthe Sophie. €17.50.</span></li>
+      <li><span class="mono">Exhibition</span><b>Cascrypto – Inside NFT Addiction</b><span>A collector and glitch lover's view of digital art, where collecting becomes creating. Opening Saturday 9 May, on view until 28 May. <span class="tbc">year tbc</span></span></li>
+      <li><span class="mono">Gathering</span><b>End-of-Year Popup Gathering</b><span>A gentle pause in the darkest days of the year, with a collective ritual and new art by JVDE. Sunday 21 December, 14:30 – 16:30. <span class="tbc">year tbc</span></span></li>
+      <li><span class="mono">Exhibition</span><b>Crypto Art Museum Nr. 2 – Dutchtide</b><span>Digital art across two floors, wallet onboarding with Lisanne Drost. 10 Oct – 10 Nov 2025.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="band pg-book" id="pg-book">
+  <div class="wrap split">
+    <div>
+      <div class="mono" style="opacity:.75">Space hire</div>
+      <h2>Book the Playground</h2>
+      <p>Tell us the date, the group and what you want to do. We reply with availability and a price. You can also send a DM to @minagallery.cafe.</p>
+      <p class="mono" style="opacity:.8">Half day €220 · Full day €400 · +31 6 2036 8280</p>
+    </div>
+    <form id="book" novalidate>
+      <label class="f" for="b-name">Name<input id="b-name" name="name" required placeholder="Your name"></label>
+      <label class="f" for="b-mail">Email<input id="b-mail" name="email" type="email" required placeholder="you@company.com"></label>
+      <label class="f" for="b-date">Date<input id="b-date" name="date" type="date"></label>
+      <label class="f" for="b-ppl">People<select id="b-ppl" name="ppl"><option>2 – 6</option><option>7 – 12</option><option>More (standing event)</option></select></label>
+      <label class="f" for="b-what">What are you planning<textarea id="b-what" name="what" rows="3" placeholder="Meeting, workshop, launch, talk…"></textarea></label>
+      <div><button class="btn" type="submit">Send request <span class="arr">→</span></button></div>
+      <div class="ok" id="bok" role="status"></div>
+    </form>
+  </div>
+</section>
+</div>
+
+<div id="view-instagram" hidden>
+<section class="band ig">
+  <div class="wrap">
+    <div class="ig-head">
+      <div>
+        <div class="mono muted">Contact sheet · latest 12 posts</div>
+        <h1 class="ig-h">@minagallery.cafe</h1>
+        <p class="muted">Work, meet, or come for the coffee. Art gallery, coffee and a creative meeting room by the Museum District.</p>
+      </div>
+      <a class="btn solid" href="https://www.instagram.com/minagallery.cafe/" target="_blank" rel="noopener">Follow on Instagram <span class="arr">↗</span></a>
+    </div>
+    <div class="filters" role="group" aria-label="Filter posts" style="margin:22px 0">
+      <button class="chip" aria-pressed="true" data-ig="all">All</button>
+      <button class="chip" aria-pressed="false" data-ig="exhibitions">Exhibitions</button>
+      <button class="chip" aria-pressed="false" data-ig="coffee">Coffee</button>
+      <button class="chip" aria-pressed="false" data-ig="events">Events</button>
+      <button class="chip" aria-pressed="false" data-ig="space">Space hire</button>
+      <button class="chip" aria-pressed="false" data-ig="moments">Moments</button>
+    </div>
+    <div class="sheet"><div class="sheet-grid" id="igGrid"></div></div>
+    <p class="mono muted" style="margin-top:14px">Prototype: the 12 posts of 30 Nov 2026. The live site pulls new posts automatically through the Instagram API.</p>
+  </div>
+</section>
+</div>
+<div id="view-cafe" hidden>
+<section class="brew" id="cafe" aria-labelledby="cafe-h">
+  <div class="brew-film" id="brewStage">
+    <div class="brew-scene"><canvas id="brew3d" aria-hidden="true"></canvas><canvas id="brew" role="img" aria-label="Animated coffee film: a coffee bean wakes up and splits, the grounds fall into a dripper, a kettle pours, and the coffee flows across the page as a ribbon that slowly takes on the colours of a painting, until the latte in a MINA cup becomes the artwork"></canvas></div>
+    <div class="chap c1"><div class="wrap"><div class="chap-txt">
+      <div class="mono">MINA Café · Specialty coffee</div>
+      <div class="num" aria-hidden="true">1</div>
+      <h2 id="cafe-h">Wake the beans <em>then look at art.</em></h2>
+      <p>Every cup starts as a sleepy bean, ground the moment you order. Specialty coffee, across the street from the Rijksmuseum.</p>
+    </div></div></div>
+    <div class="chap c2 r"><div class="wrap"><div class="chap-txt">
+      <div class="num" aria-hidden="true">2</div>
+      <h2>Let it bloom <em>a slow pour and thirty seconds of patience.</em></h2>
+      <p>Espresso, filter or a flat white, made at the bar between the paintings.</p>
+    </div></div></div>
+    <div class="chap c3"><div class="wrap"><div class="chap-txt">
+      <div class="num" aria-hidden="true">3</div>
+      <h2>Stay a little longer <em>and your coffee takes on the colours of the room.</em></h2>
+      <p>Take your cup upstairs, sit with the work on the wall and stay as long as you like. Open every day, 08:00 – 18:00.</p>
+    </div></div></div>
+    <div class="chap c4"><div class="wrap"><div class="chap-txt">
+      <div class="num" aria-hidden="true">4</div>
+      <h2>Art in every cup</h2>
+      <div class="label"><b>MINA</b>Latte on porcelain, 2026<br>Colours after Kirillai Mihai, shown at MINA in 2024</div>
+    </div></div></div>
+  </div>
+  <div class="brew-after">
+  <div class="marquee" aria-hidden="true"><div>Wake the beans<span>and</span>look at art<span>·</span>coffee opposite the Rijksmuseum<span>·</span>Wake the beans<span>and</span>look at art<span>·</span>coffee opposite the Rijksmuseum<span>·</span></div></div>
+  <div class="wrap">
+    <div class="cafe-info">
+      <div><div class="mono">From 08:00</div><h3>Breakfast &amp; art</h3><p>Croissants, melted-cheese toasties and the house-made granola bowl, every morning from 08:00. Full menu follows. <span class="tbc">menu tbc</span></p></div>
+      <div><div class="mono">Evenings</div><h3>Art talks &amp; pizza</h3><p>A regular night to talk about the work on the wall. Everyone is welcome, whatever you know about art.</p></div>
+      <div><div class="mono">On the digital floor</div><h3>Collect with your latte</h3><p>Set up a wallet with our team and collect digital art, as at the Crypto Art Museum shows.</p></div>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="menu-head">
+      <div><div class="mono">MINA Café · Menu</div><h2 id="menu-h">The menu</h2><p>Please order at the counter. Every hot drink can also be made iced.</p></div>
+      <p class="mono menu-note">Open every day<br>08:00 – 18:00</p>
+    </div>
+    <div class="m-tabs" role="tablist" aria-label="Menu"><button role="tab" aria-selected="true" aria-controls="m-drinks" id="mt-drinks">Coffee &amp; drinks</button><button role="tab" aria-selected="false" aria-controls="m-food" id="mt-food">Food, wine &amp; beer</button></div><div class="m-panel" id="m-drinks" role="tabpanel" aria-labelledby="mt-drinks"><section class="m-sec"><h3><span>01</span>Basic coffee</h3><div class="it"><span class="n">Espresso</span><span class="dl" aria-hidden="true"></span><span class="p">€2.80</span></div><div class="it"><span class="n">Americano</span><span class="dl" aria-hidden="true"></span><span class="p">€3.40</span></div><div class="it"><span class="n">Cappuccino</span><span class="dl" aria-hidden="true"></span><span class="p">€4.00</span></div><div class="it"><span class="n">Latte macchiato</span><span class="dl" aria-hidden="true"></span><span class="p">€4.30</span></div><div class="it"><span class="n">Mocca</span><span class="dl" aria-hidden="true"></span><span class="p">€4.90</span></div><div class="it"><span class="n">Flat white</span><span class="dl" aria-hidden="true"></span><span class="p">€4.80</span></div></section><section class="m-sec"><h3><span>02</span>Specialty drinks</h3><div class="it"><span class="n">Chai latte</span><span class="dl" aria-hidden="true"></span><span class="p">€4.90</span></div><div class="it"><span class="n">Dirty chai</span><span class="dl" aria-hidden="true"></span><span class="p">€5.80</span></div><div class="it"><span class="n">Kurkuma latte</span><span class="dl" aria-hidden="true"></span><span class="p">€4.90</span></div><div class="it"><span class="n">Matcha latte</span><span class="dl" aria-hidden="true"></span><span class="p">€5.30</span></div><div class="it"><span class="n">Hot chocolate</span><span class="dl" aria-hidden="true"></span><span class="p">€4.50</span></div></section><div class="m-extras"><div class="eh">Make it yours</div><div><div class="ex"><span class="n">Extra shot · plant-based milk (oat, coco, almond, soy)</span><span class="dl" aria-hidden="true"></span><span class="p">€0.60</span></div><div class="ex"><span class="n">Syrups · chocolate, caramel, vanilla, amaretto</span><span class="dl" aria-hidden="true"></span><span class="p">€0.30</span></div><div class="ex"><span class="n">Every hot drink can be made iced</span><span class="dl" aria-hidden="true"></span><span class="p">€0.20</span></div></div></div><section class="m-sec"><h3><span>04</span>Soft drinks</h3><div class="it"><span class="n">Soda</span><span class="dl" aria-hidden="true"></span><span class="p">€3.70</span><span class="d">Cola, Cola Zero, Fanta, Sprite, Lipton Ice Tea, Red Bull</span></div><div class="it"><span class="n">Bottled water</span><span class="dl" aria-hidden="true"></span><span class="p">€3.50</span><span class="d">Still, sparkling</span></div><div class="it"><span class="n">Juice</span><span class="dl" aria-hidden="true"></span><span class="p">€4.00</span><span class="d">Apple, orange</span></div></section><section class="m-sec"><h3><span>05</span>Tea</h3><div class="it"><span class="n">Tea</span><span class="dl" aria-hidden="true"></span><span class="p">€3.70</span><span class="d">English, Earl Grey, green, lemon &amp; ginger and more</span></div><div class="it"><span class="n">Fresh mint</span><span class="dl" aria-hidden="true"></span><span class="p">€4.20</span></div><div class="it"><span class="n">Fresh ginger</span><span class="dl" aria-hidden="true"></span><span class="p">€4.20</span></div></section></div><div class="m-panel" id="m-food" role="tabpanel" aria-labelledby="mt-food" hidden><section class="m-sec"><h3><span>01</span>Fresh juice &amp; smoothies</h3><div class="it"><span class="n">Fresh orange juice</span><span class="dl" aria-hidden="true"></span><span class="p">€6.80</span></div><div class="it"><span class="n">Forest fruit smoothie</span><span class="dl" aria-hidden="true"></span><span class="p">€7.80</span><span class="d">Apple juice, forest fruit &amp; yoghurt</span></div><div class="it"><span class="n">Strawberry &amp; banana smoothie</span><span class="dl" aria-hidden="true"></span><span class="p">€7.80</span><span class="d">Orange juice, strawberries, banana, yoghurt &amp; honey</span></div></section><section class="m-sec"><h3><span>02</span>Super tosti&#x27;s</h3><div class="it"><span class="n">2 cheeses</span><span class="dl" aria-hidden="true"></span><span class="p">€8.50</span></div><div class="it"><span class="n">Ham &amp; cheese</span><span class="dl" aria-hidden="true"></span><span class="p">€8.50</span></div><div class="it"><span class="n">Cheese &amp; kimchi</span><span class="dl" aria-hidden="true"></span><span class="p">€9.50</span></div><div class="it"><span class="n">Vegan rendang</span><span class="dl" aria-hidden="true"></span><span class="p">€8.50</span></div></section><section class="m-sec"><h3><span>03</span>Breakfast</h3><div class="it"><span class="n">Croissant</span><span class="dl" aria-hidden="true"></span><span class="p">€4.20</span><span class="d">With jam &amp; butter</span></div><div class="it"><span class="n">Granola bowl</span><span class="dl" aria-hidden="true"></span><span class="p">€8.90</span><span class="d">Greek yoghurt, banana, fruits, honey &amp; homemade granola</span></div></section><section class="m-sec"><h3><span>04</span>Cake &amp; cookies</h3><div class="it"><span class="n">Cakes</span><span class="dl" aria-hidden="true"></span><span class="p">€5.50</span><span class="d">Banana bread, lemon &amp; poppy, courgette &amp; walnut, carrot, blueberry cheesecake, vegan brownie</span></div><div class="it"><span class="n">Homemade cookies</span><span class="dl" aria-hidden="true"></span><span class="p">€2.80</span><span class="d">Chocolate chip, oats &amp; honey, red velvet</span></div></section><section class="m-sec"><h3><span>05</span>Wines</h3><div class="it"><span class="n">Wine</span><span class="dl" aria-hidden="true"></span><span class="p">€6.80</span><span class="d">Red, white, rosé</span></div><div class="it"><span class="n">Prosecco</span><span class="dl" aria-hidden="true"></span><span class="p">€7.80</span></div></section><section class="m-sec"><h3><span>06</span>Beers</h3><div class="it"><span class="n">Birra Moretti 4.6%</span><span class="dl" aria-hidden="true"></span><span class="p">€5.90</span></div><div class="it"><span class="n">Heineken 5.0%</span><span class="dl" aria-hidden="true"></span><span class="p">€5.90</span></div><div class="it"><span class="n">Heineken 0.0%</span><span class="dl" aria-hidden="true"></span><span class="p">€5.30</span></div><div class="it"><span class="n">Copernicus IPA 5.5%</span><span class="dl" aria-hidden="true"></span><span class="p">€6.80</span></div></section></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-id"><div class="foot-name">MINA Gallery</div><address>Weteringschans 69<br>1017 RX, Amsterdam</address></div>
+    <div class="cols">
+      <div><div class="mono">Open</div><p style="opacity:.8">Gallery &amp; Café<br>Every day 08:00 – 18:00</p></div>
+      <div><div class="mono">Newsletter</div><p style="opacity:.8">Openings and new shows, once a month. <span class="tbc">signup tbc</span></p></div>
+      <div><div class="mono">Follow</div><p style="opacity:.8"><a href="https://www.instagram.com/minagallery.cafe/" target="_blank" rel="noopener">Instagram @minagallery.cafe</a><br>+31 6 2036 8280</p></div>
+    </div>
+    <div class="proto">Prototype v7 · 30-11-2026 · posters and photos from minagallery.nl and @minagallery.cafe; Playground images are AI impressions.</div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="igbox" role="dialog" aria-modal="true" aria-labelledby="ig-cap" hidden>
+  <button class="x" id="igx" aria-label="Close">×</button>
+  <div class="mono muted" id="ig-no"></div>
+  <img id="ig-img" alt="" style="width:100%;max-width:420px;margin:14px 0 18px;display:block">
+  <p id="ig-cap" style="font-size:20px"></p>
+  <div class="mono muted" id="ig-meta"></div>
+  <p style="margin-top:18px"><a class="btn" id="ig-link" href="#" target="_blank" rel="noopener">Open on Instagram <span class="arr">↗</span></a></p>
+</aside>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+  <button class="x" id="dx" aria-label="Close">×</button>
+  <div class="mono muted" id="d-no"></div>
+  <div class="poster"><img id="d-img" alt=""></div>
+  <h3 id="d-title"></h3>
+  <div class="ttl" id="d-artist" style="font-style:italic;font-size:20px;margin:6px 0 14px"></div>
+  <dl class="mono" id="d-dl" style="display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 18px;font-size:12px"></dl>
+  <p id="d-text"></p>
+  <div class="note" id="d-note"></div>
+</aside>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ArtGallery","name":"MINA Gallery & Café","address":{"@type":"PostalAddress","streetAddress":"Weteringschans 69","addressLocality":"Amsterdam","addressCountry":"NL"},"telephone":"+31620368280","foundingDate":"2018","url":"https://minagallery.nl/"}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+const SHOWS=[
+ {id:"menmachine",y:2026,k:["group","digital"],artist:"Digital artists",title:"Men & Machine",dates:"Nov 2026",medium:"Digital art",text:"Digital art where human imagination meets technology. Taking over from Ganbrood's show in October.",url:"instagram.com/minagallery.cafe",img:"ig-09",tbc:"Artist names and end date"},
+ {id:"ganbrood",y:2026,k:["solo","digital"],artist:"Ganbrood",title:"Ganbrood",dates:"Oct 2026",medium:"Exhibition",text:"Ganbrood's work filled MINA's walls in October 2026.",url:"instagram.com/minagallery.cafe",c:["#1C34D9","#0E1022","#C98B4E"],tbc:"Title, dates and poster"},
+ {id:"dutchtide",y:2025,k:["solo","digital"],artist:"Dutchtide",title:"Crypto Art Museum — Exhibition Nr. 2",dates:"10 Oct – 10 Nov 2025",medium:"Digital art on screens across two floors; permanent collection in Copernicus Sphere #1",text:"The second Crypto Art exhibition at MINA, with new work by Dutchtide, creator of Midnight Breeze, about absence, waves and storms. Screens showed digital art every day; visitors could set up a Base wallet with Lisanne Drost, collect art or become a Friend of the Museum. With Playground Amsterdam, Abbi3, Project Copernicus and Visueel Versterkt.",url:"/dutchtide-exhibition/"},
+ {id:"telescore",y:2025,k:["solo"],artist:"Iyamari",title:"Telescore Project",dates:"5 Jul – 22 Aug 2025",medium:"Exhibition",text:"The Telescore Project began in Japan in 2016 and became a theatre performance with dancers in London in 2018. After the move to the Netherlands in 2019 it paused during lockdown; this exhibition opened a new chapter, rooted in nature and music.",url:"/telescore-project-exhibition-amsterdam/"},
+ {id:"echoes",y:2025,k:["group"],artist:"Rebecca Engels & Sravani Panchavati",title:"Echoes of the Wild",dates:"6 – 27 Jun 2025",medium:"Two-person exhibition",text:"Rebecca Engels and Sravani Panchavati take you on a trip through nature and the wild.",url:"/echos-in-the-wild/"},
+ {id:"mimi",y:2025,k:["solo"],artist:"Mimi Yamanaka",title:"Mimi Yamanaka",dates:"24 May 2025",medium:"Ten new paintings",text:"Born in Tokyo and trained in oil painting at Tama Art University, Mimi worked for over ten years in film and advertising and as an illustrator for clients such as Shiseido and UNIQLO. She moved to the Netherlands in 2021 and returned to her own practice with ten new works for this show.",url:"/mimi-yamanaka/",tbc:"Name spelling (Yamanaka or Tanaka) and year"},
+ {id:"orange",y:2025,k:["group"],artist:"Eight international artists",title:"Orange Feest",dates:"25 Apr 2025",medium:"Group exhibition",text:"A colourful group show around King's Day with Andra Bercea, Gaely Miran, Guillermo Balboa, Marcela Perrusquía, Mihai Kirilla, Rika Maja Duevel, Tamara Shachar and Wessam Matouk: international artists living in the Netherlands who found inspiration in Dutch culture.",url:"/orange-feest/"},
+ {id:"szilvia",y:2025,k:["solo"],artist:"Szilvia Medgyesi",title:"Emotional Landscapes",dates:"28 Mar – 18 Apr 2025",medium:"Solo exhibition",text:"Hungarian-born and based in Amsterdam, Szilvia Medgyesi turns her experiences into visual stories about the full range of emotion, from love to loss.",url:"/szilvia-medgyesi-emotional-landscapes/"},
+ {id:"saeed",y:2025,k:["solo"],artist:"Saeed ZamZam",title:"Point of Stability",dates:"24 Jan – 22 Feb 2025",medium:"Solo exhibition",text:"Saeed ZamZam is a multidisciplinary designer and artist in Amsterdam, working across interior design, scenography and fine art, trained in Aleppo and Damascus.",url:"/point-of-stability-saeed-zam-zam/"},
+ {id:"dmytro",y:2024,k:["solo"],artist:"Dmytro Trach",title:"Dmytro Trach",dates:"Oct 2024",medium:"Exhibition",text:"Dmytro Trach is a Ukrainian multidisciplinary artist based in Amsterdam, who started making art at the age of ten.",url:"/dmytro-exposition"},
+ {id:"emelly",y:2024,k:["solo"],artist:"Emelly Velasco",title:"Emelly Velasco",dates:"7 Sep – 4 Oct 2024",medium:"Solo exhibition",text:"A search for feminine energy shown with power and aesthetics, in a visual language full of royalty and its hierarchies.",url:"/emelly-velasco"},
+ {id:"beading",y:2024,k:["workshop"],artist:"Workshop",title:"Beading Workshop",dates:"10 Aug 2024 · 10:00 – 13:00",medium:"Hands-on workshop",text:"A morning beading workshop for beginners and experienced jewellery makers alike, with guidance from expert instructors.",url:"/beading-workshop",tbc:"Year",sq:1},
+ {id:"roxxane",y:2024,k:["solo"],artist:"Roxxane",title:"Roxxane",dates:"2 – 30 Aug 2024",medium:"Solo exhibition",text:"",url:"/roxxane-exhibition"},
+ {id:"wessam",y:2024,k:["solo"],artist:"Wessam Matouk",title:"Wessam Matouk",dates:"15 Jun – 27 Jul 2024",medium:"Solo exhibition",text:"",url:"/wessam-matouk",tbc:"Artist text (the old page shows another artist's bio)"},
+ {id:"oana",y:2024,k:["solo"],artist:"Oana Maria",title:"Oana Maria",dates:"Jun 2024",medium:"Solo exhibition",text:"",url:"/oana-maria",tbc:"Artist text (the old page shows another artist's bio)"},
+ {id:"kirillai",y:2024,k:["solo"],artist:"Kirillai Mihai",title:"Three perspectives",dates:"Feb 2024",medium:"Exhibition",text:"A collection that shows the three major perspectives through which the artist sees the world working, starting with the abstract that represents time.",url:"/kirilla-mihai-exposition",sq:1},
+ {id:"ioana",y:2024,k:["solo"],artist:"Ioana Zberea",title:"Ioana Zberea",dates:"Feb 2024",medium:"Exhibition",text:"Born in Romania in 1985 and trained at the University of Fine Arts in Bucharest, Ioana Zberea works in Amsterdam. She turned to art after a career in software development.",url:"/ioana-exposition",sq:1},
+ {id:"petemoei",y:2024,k:["solo"],artist:"Anouk Andriessen (Petemoei)",title:"Dreamscape",dates:"Jan 2024",medium:"Intuitive abstract mixed media",text:"Anouk Andriessen makes intuitive abstract mixed-media work under the name Petemoei, old Dutch for fairy godmother.",url:"/petemoei-exposition",sq:1}
+];
+const pad=n=>String(n).padStart(2,"0");
+function seed(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return()=>((h=Math.imul(h^h>>>15,2246822507),h=Math.imul(h^h>>>13,3266489909),(h^=h>>>16)>>>0)/4294967296)}
+function poster(cv,s){
+  const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.max(200,r.width),H=W*4/3;
+  cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);
+  const rnd=seed(s.id),[a,b,c]=s.c;g.fillStyle=b;g.fillRect(0,0,W,H);
+  const mode=Math.floor(rnd()*3);
+  if(mode===0){for(let i=0;i<7;i++){g.fillStyle=[a,c,a][i%3];g.globalAlpha=.85;g.beginPath();g.arc(rnd()*W,rnd()*H*.75,W*(.08+rnd()*.32),0,7);g.fill()}}
+  else if(mode===1){for(let i=0;i<12;i++){g.fillStyle=i%2?a:c;g.globalAlpha=.9;const x=rnd()*W,y=rnd()*H*.7;g.fillRect(x,y,W*(.1+rnd()*.5),H*(.02+rnd()*.12))}}
+  else{g.translate(W/2,H*.38);for(let i=0;i<18;i++){g.rotate(.35);g.fillStyle=i%3?a:c;g.globalAlpha=.75;g.fillRect(0,-3,W*(.15+rnd()*.3),6+rnd()*14)}g.setTransform(dpr,0,0,dpr,0,0)}
+  const lum=h=>{const n=parseInt(h.slice(1),16);return .2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255)};
+  const tc=[a,c].sort((p,q)=>Math.abs(lum(q)-lum(b))-Math.abs(lum(p)-lum(b)))[0];
+  g.globalAlpha=1;g.fillStyle=b;g.globalAlpha=.78;g.fillRect(0,H*.62,W,H*.38);g.globalAlpha=1;g.fillStyle=tc;g.font=`800 ${W*.11}px Archivo, Arial Narrow, sans-serif`;
+  const t=s.title.split("—")[0].trim().toUpperCase();wrapText(g,t,W*.07,H*.8,W*.86,W*.11);
+  g.font=`400 ${W*.045}px JetBrains Mono, monospace`;g.fillText(s.dates.toUpperCase(),W*.07,H*.94);
+}
+function wrapText(g,txt,x,y,max,lh){const w=txt.split(" ");let line="",lines=[];for(const word of w){const t=line?line+" "+word:word;if(g.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}lines.push(line);lines=lines.slice(-3);lines.forEach((l,i)=>g.fillText(l,x,y-(lines.length-1-i)*lh))}
+
+const wall=document.getElementById("wall");let shown=SHOWS;
+function render(){wall.innerHTML="";shown.forEach((s,i)=>{const b=document.createElement("button");b.className="work";b.dataset.open=s.id;b.setAttribute("aria-label",`${s.artist}, ${s.title}, ${s.dates}`);
+ b.innerHTML=`<div class="frame${s.sq?" sq":""}">${s.c?"<canvas></canvas>":`<img src="img/${s.img||s.id}.jpg" alt="Poster: ${s.title.replace(/"/g,"")}" loading="lazy">`}</div><div class="meta"><span class="who"></span><span class="what"></span><span class="when"></span><span class="tag"></span></div>`;
+ b.querySelector(".who").textContent=s.artist;b.querySelector(".what").textContent=s.title;b.querySelector(".when").textContent=s.dates;b.querySelector(".tag").textContent=s.k.join(" · ");
+ wall.appendChild(b);if(s.c)requestAnimationFrame(()=>poster(b.querySelector("canvas"),s))});
+ document.getElementById("ctot").textContent=pad(shown.length);updCount()}
+function updCount(){const items=[...wall.children];if(!items.length)return;const x=wall.scrollLeft;let idx=0;items.forEach((el,i)=>{if(el.offsetLeft-wall.offsetLeft<=x+20)idx=i});document.getElementById("cnum").textContent=pad(idx+1)}
+wall.addEventListener("scroll",()=>requestAnimationFrame(updCount),{passive:true});
+document.querySelectorAll("[data-f]").forEach(ch=>ch.addEventListener("click",()=>{document.querySelectorAll("[data-f]").forEach(c=>c.setAttribute("aria-pressed",c===ch));const f=ch.dataset.f;shown=f==="all"?SHOWS:SHOWS.filter(s=>String(s.y)===f||s.k.includes(f));wall.scrollLeft=0;render()}));
+const step=()=>{const w=wall.children[0];return w?w.getBoundingClientRect().width+parseFloat(getComputedStyle(wall).columnGap||40):300};
+document.getElementById("next").onclick=()=>wall.scrollBy({left:step(),behavior:"smooth"});
+document.getElementById("prev").onclick=()=>wall.scrollBy({left:-step(),behavior:"smooth"});
+wall.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){wall.scrollBy({left:step(),behavior:"smooth"})}if(e.key==="ArrowLeft"){wall.scrollBy({left:-step(),behavior:"smooth"})}});
+// drag to scroll (mouse)
+let down=false,sx=0,sl=0,moved=0;
+wall.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;moved=0;sx=e.clientX;sl=wall.scrollLeft;wall.classList.add("drag")});
+addEventListener("pointermove",e=>{if(!down)return;const d=e.clientX-sx;moved=Math.abs(d);wall.scrollLeft=sl-d});
+addEventListener("pointerup",()=>{down=false;wall.classList.remove("drag")});
+wall.addEventListener("click",e=>{if(moved>6){e.stopPropagation();e.preventDefault();moved=0}},true);
+
+// drawer
+const dr=document.getElementById("drawer"),sc=document.getElementById("scrim");let lastFocus=null;
+function openShow(id){const s=SHOWS.find(x=>x.id===id);if(!s)return;lastFocus=document.activeElement;
+ document.getElementById("d-no").textContent=`Wall label No. ${pad(SHOWS.indexOf(s)+1)} / ${SHOWS.length}`;
+ document.getElementById("d-title").textContent=s.title;document.getElementById("d-artist").textContent=s.artist;
+ const dl=document.getElementById("d-dl");dl.innerHTML="";[["Dates",s.dates],["Medium",s.medium],["Type",s.k.join(", ")],["Year",String(s.y)]].forEach(([k,v])=>{const dt=document.createElement("dt");dt.textContent=k;dt.style.opacity=".6";const dd=document.createElement("dd");dd.textContent=v;dd.style.margin="0";dl.append(dt,dd)});
+ document.getElementById("d-text").textContent=s.text||"Exhibition text from the original page will be placed here.";
+ document.getElementById("d-note").textContent=(s.url.startsWith("instagram")?"Source: Instagram @minagallery.cafe":`Original page: minagallery.nl${s.url} (kept as redirect)`)+(s.tbc?` · To confirm: ${s.tbc}`:"");
+ dr.hidden=false;requestAnimationFrame(()=>{dr.classList.add("on");sc.classList.add("on");const di=document.getElementById("d-img");di.src=s.c?"":"img/"+(s.img||s.id)+".jpg";di.hidden=!!s.c;di.alt="Poster: "+s.title;di.parentElement.style.aspectRatio=s.sq?"1/1":"3/4";document.getElementById("dx").focus()})}
+function closeShow(){dr.classList.remove("on");sc.classList.remove("on");setTimeout(()=>{dr.hidden=true},450);if(lastFocus)lastFocus.focus()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t)openShow(t.dataset.open)});
+document.getElementById("dx").onclick=closeShow;sc.onclick=closeShow;addEventListener("keydown",e=>{if(e.key==="Escape"&&!dr.hidden)closeShow()});
+
+// hero spotlight
+const sp=document.getElementById("spot"),hero=sp.parentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let mx=.72,my=.42,tx=mx,ty=my;
+function drawSpot(){const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(sp.width!==Math.round(r.width*dpr)){sp.width=r.width*dpr;sp.height=r.height*dpr}
+ const g=sp.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);const W=r.width,H=r.height;g.clearRect(0,0,W,H);
+ // plaster texture: faint vertical joins
+ g.fillStyle="rgba(255,255,255,.025)";for(let x=0;x<W;x+=160)g.fillRect(x,0,1,H);
+ mx+=(tx-mx)*.08;my+=(ty-my)*.08;const cx=mx*W,cy=my*H,R=Math.max(W,H)*.42;
+ const gr=g.createRadialGradient(cx,cy,0,cx,cy,R);gr.addColorStop(0,"rgba(255,246,220,.20)");gr.addColorStop(.45,"rgba(255,246,220,.07)");gr.addColorStop(1,"rgba(255,246,220,0)");
+ g.fillStyle=gr;g.fillRect(0,0,W,H);
+ // beam
+ g.fillStyle="rgba(255,246,220,.035)";g.beginPath();g.moveTo(cx-40,0);g.lineTo(cx+40,0);g.lineTo(cx+R*.5,cy);g.lineTo(cx-R*.5,cy);g.closePath();g.fill();
+ if(!reduce)requestAnimationFrame(drawSpot)}
+hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height});
+hero.addEventListener("pointerleave",()=>{tx=.72;ty=.42});
+addEventListener("resize",()=>{sp.width=0;if(reduce)drawSpot();});
+
+// WAKE THE BEANS — one continuous coffee film (v5). Objects ride with the page; the stream connects them and drifts to the artwork's palette.
+const bc=document.getElementById("brew"),stage=document.getElementById("brewStage"),cafe=document.getElementById("cafe"),chaps=[...stage.querySelectorAll(".chap")];
+const art=new Image();art.src="img/kirillai-work.jpg";
+let W=1,H=1,DPR=1,FT=null,FTt=0,FH=1,CH=[],CC=[.12,.36,.6,.86],T=0,lastBg="";
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,mix=(a,b,t)=>a+(b-a)*t,sm=t=>(t=clamp(t),t*t*(3-2*t));
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function ramp(st,t){t=clamp(t);for(let i=1;i<st.length;i++)if(t<=st[i][0]){const a=st[i-1],b=st[i],k=(t-a[0])/((b[0]-a[0])||1),A=hex(a[1]),B=hex(b[1]);return A.map((v,j)=>Math.round(mix(v,B[j],k)))}return hex(st[st.length-1][1])}
+const rgba=(c,a=1)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`,shade=(c,k)=>c.map(v=>Math.round(clamp(v*k,0,255)));
+// palettes: espresso and crème → saffron, turquoise, ultramarine-violet and carmine from Kirillai Mihai's painting
+const BG=[[0,"#F2EADF"],[.3,"#EBDCC8"],[.5,"#F2D894"],[.7,"#EDB938"],[1,"#E6A817"]];
+const ACC=[[0,"#8A4F24"],[.4,"#8A4F24"],[.6,"#3A2FB0"],[1,"#2E2590"]];
+const STREAM=[[0,"#2A170D"],[.3,"#4A2A18"],[.44,"#7A4522"],[.54,"#A8601C"],[.64,"#C2243A"],[.76,"#1FB5B8"],[1,"#1FB5B8"]];
+const STRIPE=[[0,"#C98B4E"],[.44,"#E2B57A"],[.56,"#22C2C4"],[.7,"#3A2FB0"],[.84,"#C2243A"],[1,"#F4EBD8"]];
+const MOB=()=>W<760;
+function sizeBrew(){const r=bc.parentElement.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=Math.max(1,r.width);H=Math.max(1,r.height);bc.width=Math.round(W*DPR);bc.height=Math.round(H*DPR);
+ FH=Math.max(1,stage.offsetHeight);CH=chaps.map(c=>({top:c.offsetTop,h:c.offsetHeight}));CC=CH.map(c=>(c.top+c.h/2)/FH)}
+function progress(){FTt=stage.getBoundingClientRect().top;if(FT===null||reduce)FT=FTt}
+function anchorX(f){const V=MOB()?[.62,.38,.6,.5]:[.72,.3,.7,.66];if(f<=CC[0])return V[0];for(let i=1;i<4;i++)if(f<=CC[i])return mix(V[i-1],V[i],sm((f-CC[i-1])/(CC[i]-CC[i-1])));return V[3]}
+const spiralA=f=>Math.exp(-Math.pow((f-CC[2])/.09,2));
+const rnd=i=>((i*9301+49297)%233280)/233280;
+
+function bean(g,x,y,s,rot,eye,split){
+ const w=64*s,h=88*s,shape=()=>{g.beginPath();g.ellipse(0,0,w,h,0,0,7)};
+ for(const side of split>0?[-1,1]:[0]){
+  g.save();g.translate(x+side*split*80*s,y-split*24*s);g.rotate(rot+side*split*.7);
+  if(side){g.beginPath();g.rect(side<0?-w-4:0,-h-4,w+4,2*h+8);g.clip()}
+  const gr=g.createRadialGradient(-w*.35,-h*.4,4*s,0,0,h*1.05);gr.addColorStop(0,"#8B5A36");gr.addColorStop(.45,"#5A341E");gr.addColorStop(1,"#24130A");
+  g.fillStyle=gr;shape();g.fill();
+  g.strokeStyle="#1A0C05";g.lineWidth=7*s;g.lineCap="round";g.beginPath();g.moveTo(0,-h*.86);g.bezierCurveTo(w*.42,-h*.3,-w*.42,h*.3,0,h*.86);g.stroke();
+  g.strokeStyle="rgba(255,220,180,.2)";g.lineWidth=2*s;g.beginPath();g.moveTo(5*s,-h*.84);g.bezierCurveTo(w*.48,-h*.28,-w*.36,h*.32,5*s,h*.84);g.stroke();
+  g.fillStyle="rgba(255,236,210,.16)";g.beginPath();g.ellipse(-w*.42,-h*.38,w*.18,h*.3,-.35,0,7);g.fill();
+  if(side){g.save();shape();g.clip();const ig=g.createLinearGradient(side<0?-8*s:8*s,0,0,0);ig.addColorStop(0,"rgba(156,106,67,0)");ig.addColorStop(1,"#B07A4E");g.fillStyle=ig;g.fillRect(side<0?-10*s:0,-h,10*s,2*h);g.restore()}
+  // face: sleepy lids that open, gone once the bean splits
+  const fa=clamp(1-split*3);if(fa>0){g.globalAlpha=fa;g.lineWidth=3*s;g.strokeStyle="#FFF4E6";g.fillStyle="#FFF4E6";
+   for(const ex of [-w*.46,w*.46]){if(eye<.2){g.beginPath();g.arc(ex,-h*.1,9*s,.15*Math.PI,.85*Math.PI);g.stroke()}else{g.beginPath();g.ellipse(ex,-h*.1,9*s,9*s*eye,0,0,7);g.fill();g.fillStyle="#1A0C05";g.beginPath();g.arc(ex+2*s,-h*.08,4.4*s*eye,0,7);g.fill();g.fillStyle="#FFF4E6"}}
+   if(eye>.6){g.beginPath();g.arc(0,h*.2,10*s,.15*Math.PI,.85*Math.PI);g.stroke()}g.globalAlpha=1}
+  g.restore()}}
+function miniBean(g,x,y,s,rot){g.save();g.translate(x,y);g.rotate(rot);g.fillStyle="#3B2214";g.beginPath();g.ellipse(0,0,9*s,12*s,0,0,7);g.fill();g.strokeStyle="#140803";g.lineWidth=1.6*s;g.beginPath();g.moveTo(0,-10*s);g.quadraticCurveTo(4*s,0,0,10*s);g.stroke();g.restore()}
+function kettle(g,x,y,s,tilt){
+ g.save();g.translate(x,y);g.rotate(tilt);
+ const st=g.createLinearGradient(-70*s,0,70*s,0);st.addColorStop(0,"#6E767D");st.addColorStop(.35,"#EEF1F2");st.addColorStop(.6,"#B8BFC4");st.addColorStop(1,"#5E666C");
+ g.lineCap="round";g.strokeStyle="#262321";g.lineWidth=12*s;g.beginPath();g.moveTo(50*s,-48*s);g.bezierCurveTo(124*s,-62*s,124*s,42*s,60*s,40*s);g.stroke();
+ g.strokeStyle=st;g.lineWidth=11*s;g.beginPath();g.moveTo(-56*s,38*s);g.bezierCurveTo(-122*s,40*s,-110*s,-70*s,-150*s,-92*s);g.stroke();
+ g.fillStyle=st;g.beginPath();g.moveTo(-48*s,-58*s);g.lineTo(48*s,-58*s);g.bezierCurveTo(70*s,-10*s,74*s,40*s,66*s,56*s);g.lineTo(-66*s,56*s);g.bezierCurveTo(-74*s,40*s,-70*s,-10*s,-48*s,-58*s);g.fill();
+ g.fillStyle="#2F2B28";g.fillRect(-66*s,52*s,132*s,8*s);
+ g.fillStyle=st;g.beginPath();g.ellipse(0,-58*s,50*s,13*s,0,Math.PI,0);g.fill();g.fillStyle="#262321";g.beginPath();g.arc(0,-74*s,8*s,0,7);g.fill();
+ g.restore();const tx=-154*s,ty=-94*s,c=Math.cos(tilt),sn=Math.sin(tilt);return [x+tx*c-ty*sn,y+tx*sn+ty*c]}
+function dripper(g,x,y,s,bloom){
+ const rw=86*s,bw=26*s,hh=96*s;
+ const tg=g.createLinearGradient(x-rw,0,x+rw,0);tg.addColorStop(0,"#7E3218");tg.addColorStop(.4,"#D0744A");tg.addColorStop(.7,"#B4552E");tg.addColorStop(1,"#6E2A12");
+ g.fillStyle="#9A4524";g.beginPath();g.ellipse(x,y+hh+8*s,72*s,13*s,0,0,7);g.fill();
+ g.fillStyle="#C8683A";g.beginPath();g.ellipse(x,y+hh+3*s,68*s,11*s,0,0,7);g.fill();
+ g.fillStyle=tg;g.beginPath();g.moveTo(x-rw,y);g.lineTo(x+rw,y);g.lineTo(x+bw,y+hh);g.lineTo(x-bw,y+hh);g.closePath();g.fill();
+ g.strokeStyle="rgba(60,20,8,.3)";g.lineWidth=1.5*s;for(let k=-3;k<=3;k++){g.beginPath();g.moveTo(x+k*rw/4.3,y+8*s);g.lineTo(x+k*bw/4.3,y+hh-4*s);g.stroke()}
+ g.fillStyle="#D9835A";g.beginPath();g.ellipse(x,y,rw,16*s,0,0,7);g.fill();
+ g.fillStyle="#5A2610";g.beginPath();g.ellipse(x,y+2*s,rw-8*s,12*s,0,0,7);g.fill();
+ if(bloom>0){g.save();g.beginPath();g.ellipse(x,y+2*s,rw-9*s,11*s,0,0,7);g.clip();g.globalAlpha=bloom;g.fillStyle="#6B3B1C";g.fillRect(x-rw,y-20*s,2*rw,40*s);
+  for(let i=0;i<16;i++){const r=rnd(i+3),bx=x+(r-.5)*rw*1.5,by=y+((i%3)-1)*4*s,br=(2+r*4)*s*(.7+.3*Math.sin(T*3+i));g.fillStyle="rgba(214,160,104,.85)";g.beginPath();g.arc(bx,by,br,0,7);g.fill()}g.restore()}
+ return y+hh+10*s}
+function paintedFrame(g,x,y,F,s,a){
+ g.save();g.globalAlpha=a;g.translate(x,y);g.rotate(-.018);g.lineJoin="round";
+ g.strokeStyle="#3A2FB0";g.lineWidth=22*s;g.strokeRect(-F,-F,2*F,2*F);
+ g.strokeStyle="#5546D8";g.lineWidth=7*s;g.strokeRect(-F+5*s,-F-5*s,2*F-8*s,2*F+8*s);
+ g.fillStyle="#E0457B";const n=Math.round(F*8/(30*s));for(let i=0;i<n;i++){const t=i/n*4,sd=Math.floor(t),u=t-sd,P=[[-F+u*2*F,-F],[F,-F+u*2*F],[F-u*2*F,F],[-F,F-u*2*F]][sd];g.beginPath();g.arc(P[0],P[1],4.5*s,0,7);g.fill()}
+ g.restore()}
+function cupTop(g,x,y,s,artP,inP,ribbonOn){
+ if(inP<=0)return;g.save();g.globalAlpha=inP;const R=190*s;
+ if(artP>0)paintedFrame(g,x,y,250*s,s,inP*sm(artP*1.4));
+ g.globalAlpha=inP;g.fillStyle="rgba(60,30,10,.2)";g.beginPath();g.ellipse(x+16*s,y+20*s,R,R*.96,0,0,7);g.fill();
+ const sg=g.createRadialGradient(x-40*s,y-50*s,10,x,y,R);sg.addColorStop(0,"#FFFFFF");sg.addColorStop(.8,"#EEE8DE");sg.addColorStop(1,"#CFC7BA");g.fillStyle=sg;g.beginPath();g.arc(x,y,R,0,7);g.fill();
+ g.strokeStyle="rgba(0,0,0,.06)";g.lineWidth=2*s;g.beginPath();g.arc(x,y,R*.8,0,7);g.stroke();
+ g.fillStyle="#F6F1EA";g.strokeStyle="rgba(0,0,0,.08)";g.beginPath();if(g.roundRect)g.roundRect(x+118*s,y-20*s,74*s,40*s,20*s);else g.rect(x+118*s,y-20*s,74*s,40*s);g.fill();g.stroke();
+ g.fillStyle="#FFFFFF";g.beginPath();g.arc(x,y,134*s,0,7);g.fill();
+ g.strokeStyle="#1C34D9";g.lineWidth=5*s;g.beginPath();g.arc(x,y,130*s,0,7);g.stroke();
+ const L=116*s;g.save();g.beginPath();g.arc(x,y,L,0,7);g.clip();
+ const lg=g.createRadialGradient(x,y,4,x,y,L);lg.addColorStop(0,"#EBCDA5");lg.addColorStop(.55,"#B9773F");lg.addColorStop(1,"#6E3E1E");g.fillStyle=lg;g.fillRect(x-L,y-L,2*L,2*L);
+ // latte swirl turning into paint
+ const sw=sm(artP*2.2),rev=sm((artP-.3)/.55);
+ if(sw>0){const cols=["#FFF4E6","#22C2C4","#E3A511","#C2243A","#3A2FB0"];g.lineCap="round";
+  cols.forEach((c,k)=>{g.strokeStyle=c;g.globalAlpha=inP*(k?sw:1-sw*.3)*(1-rev*.6);g.lineWidth=(k?9:14)*s;g.beginPath();for(let r=4;r<L;r+=3){const a=r*.07/s+T*.5+k*1.25,px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;r===4?g.moveTo(px,py):g.lineTo(px,py)}g.stroke()})}
+ else{g.fillStyle="#FFF4E6";g.globalAlpha=inP*.9;const hs=38*s;g.beginPath();g.moveTo(x,y+hs*.45);g.bezierCurveTo(x-hs*1.2,y-hs*.1,x-hs*.5,y-hs*.75,x,y-hs*.2);g.bezierCurveTo(x+hs*.5,y-hs*.75,x+hs*1.2,y-hs*.1,x,y+hs*.45);g.fill()}
+ if(rev>0&&art.complete&&art.naturalWidth){g.globalAlpha=inP*rev;g.translate(x,y);g.rotate((1-rev)*1.6);const k=Math.max(2*L/art.naturalWidth,2*L/art.naturalHeight)*1.08;g.drawImage(art,-art.naturalWidth*k/2,-art.naturalHeight*k*.48,art.naturalWidth*k,art.naturalHeight*k);g.setTransform(DPR,0,0,DPR,0,0)}
+ if(ribbonOn>0&&!reduce){g.globalAlpha=inP*ribbonOn*.5;g.strokeStyle="#FFF4E6";g.lineWidth=2*s;for(let i=0;i<3;i++){const r=((T*.6+i/3)%1)*L;g.globalAlpha=inP*ribbonOn*.5*(1-r/L);g.beginPath();g.arc(x,y,r,0,7);g.stroke()}}
+ g.restore();
+ g.globalAlpha=inP;g.strokeStyle="rgba(255,248,238,.6)";g.lineWidth=5*s;g.beginPath();g.arc(x,y,L-2*s,0,7);g.stroke();
+ g.fillStyle="rgba(255,255,255,.2)";g.beginPath();g.ellipse(x-52*s,y-62*s,42*s,16*s,-.6,0,7);g.fill();
+ g.restore()}
+function ribbon(g,ys,ye,s,fOf,xOf,ys0){
+ if(ye-ys<4)return;const pts=[];for(let y=ys;y<ye;y+=4)pts.push(y);pts.push(ye);
+ const P=pts.map(y=>{const f=fOf(y),x=xOf(y),tw=Math.cos(y*.019-T*2.6+f*6);let w=mix(9,30,sm((f-.25)/.45))*s*(.26+.74*Math.abs(tw));w*=sm((y-ys0)/(26*s));w*=mix(.45,1,sm((ye-y)/(70*s)));return {x,y,f,tw,w}});
+ P.forEach((p,i)=>{const q0=P[Math.max(0,i-2)],q1=P[Math.min(P.length-1,i+2)],dx=q1.x-q0.x,dy=q1.y-q0.y,l=Math.hypot(dx,dy)||1;p.nx=-dy/l;p.ny=dx/l});
+ for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];
+  const col=shade(ramp(STREAM,a.f),a.tw<0?.78:1);
+  const quad=(o1,o2,c)=>{g.fillStyle=c;g.strokeStyle=c;g.lineWidth=.8;g.beginPath();g.moveTo(a.x+a.nx*a.w*o1,a.y+a.ny*a.w*o1);g.lineTo(b.x+b.nx*b.w*o1,b.y+b.ny*b.w*o1);g.lineTo(b.x+b.nx*b.w*o2,b.y+b.ny*b.w*o2);g.lineTo(a.x+a.nx*a.w*o2,a.y+a.ny*a.w*o2);g.closePath();g.fill();g.stroke()};
+  quad(-1,1,rgba(col));
+  const sa=sm((a.f-.4)/.16);if(sa>0){const sc=ramp(STRIPE,a.f),sd=a.tw<0?-1:1;quad(sd*-.05,sd*.55,rgba(shade(sc,a.tw<0?.8:1),.95*sa))}
+  const hl=.32*Math.abs(a.tw);if(hl>.04){g.strokeStyle=`rgba(255,255,255,${hl})`;g.lineWidth=1.6*s;const o=(a.tw<0?-.72:.72);g.beginPath();g.moveTo(a.x+a.nx*a.w*o,a.y+a.ny*a.w*o);g.lineTo(b.x+b.nx*b.w*o,b.y+b.ny*b.w*o);g.stroke()}}
+ // drops thrown off where the stream spirals
+ for(let i=0;i<34;i++){const r=rnd(i+11),y=ys+(((reduce?0:T*.22)+r)%1)*(ye-ys),f=fOf(y),A=spiralA(f);if(A<.08)continue;const x=xOf(y)+(rnd(i+40)-.5)*170*s*A;g.fillStyle=rgba(ramp(i%2?STREAM:STRIPE,f),.85*A);g.beginPath();g.arc(x,y,(2+r*5)*s,0,7);g.fill()}}
+
+function drawBrew(){
+ const g=bc.getContext("2d");g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+ const ft=FT,mob=MOB(),S=Math.min(W/(mob?520:640),H/820,1.25),fOf=y=>(y-ft)/FH;
+ const bg=ramp(BG,fOf(H/2)),ac=ramp(ACC,fOf(H/2)),key=bg.join()+ac.join();
+ if(key!==lastBg){cafe.style.setProperty("--cbg",rgba(bg));cafe.style.setProperty("--cacc",rgba(ac));lastBg=key}
+ if(ft>H||ft+FH<0||!CH.length)return;
+ const at=(i,k)=>ft+CH[i].top+CH[i].h*k;
+ // 1 bean
+ const by=at(0,mob?.3:.42),bx=W*anchorX(fOf(by)),wake=sm((H*.95-by)/(H*.4)),split=sm((H*.52-by)/(H*.3));
+ // 2 dripper + kettle
+ const dy=at(1,mob?.3:.38),dx=W*anchorX(fOf(dy)),enter=sm((H*1.1-dy)/(H*.4)),pour=sm((H*.8-dy)/(H*.3));
+ // 4 cup locks in place and becomes the painting
+ const cxp=W*(mob?.5:.66),cRaw=ft+CH[3].top+H*.55,cy=Math.max(cRaw,H*(mob?.36:.47)),artP=sm((cy-cRaw)/(H*.38)),inP=sm((H*1.3-cy)/(H*.5));
+ const drB=dy+(96+10)*S,ye0=cy<H+60?cy:H+60,ye=pour>=.999?ye0:Math.min(ye0,drB+pour*H*1.5),endP=sm((artP-.15)/.6),ys=mix(drB,ye0,endP);
+ const xOf=y=>{const f=fOf(y);let x=W*anchorX(f)+(reduce?0:Math.sin(y*.011-T*1.3))*10*S+Math.sin(y*.024-T*2.1+1)*spiralA(f)*W*(mob?.18:.13);
+  x=mix(dx,x,sm((y-drB)/(H*.2)));if(cy<H+60)x=mix(x,cxp,sm(1-(cy-y)/(H*.3)));return x};
+ if(window.MINA3D){const zOf=y=>Math.cos(y*.024-T*2.1+1)*spiralA(fOf(y))*W*(mob?.18:.13)*.9;window.MINA3D.frame({W,H,S,mob,bx,by,wake,split,dx,dy,enter,pour,drB,ys,ye,xOf,fOf,zOf,cxp,cy,artP,inP,ribbonOn:pour*(1-endP)});return}
+ cupTop(g,cxp,cy,S*(mob?.9:1),artP,inP,pour*(1-endP));
+ if(pour>0)ribbon(g,ys,ye,S,fOf,xOf,drB);
+ // grounds and tumbling beans fall from the split bean into the dripper
+ if(split>0&&by<H+100){const x1=dx,y1=dy;g.fillStyle=`rgba(42,23,13,${.9*split})`;
+  for(let i=0;i<90;i++){const r=rnd(i),p=((reduce?.5:T*.45)+i/90)%1;const x=mix(bx,x1,sm(p))+(r-.5)*mix(8,54,Math.sin(p*Math.PI))*S,y=mix(by,y1,p*p);if(y<-10||y>H+10)continue;g.beginPath();g.arc(x,y,(1.2+r*2.4)*S,0,7);g.fill()}
+  for(let i=0;i<7;i++){const p=((reduce?.3:T*.28)+i/7)%1;const x=mix(bx,x1,sm(p))+(rnd(i+90)-.5)*60*S,y=mix(by,y1,p*p);if(y>-20&&y<H+20){g.globalAlpha=split*clamp((1-p)*4);miniBean(g,x,y,S*1.1,T*2+i);g.globalAlpha=1}}}
+ if(enter>0&&dy<H+300&&drB>-40){
+  const kx=dx+(mob?150:200)*S+(1-ease(enter))*W*.5,ky=dy-150*S,tip=kettle(g,kx,ky,S,-.6*pour);
+  if(pour>.04){g.strokeStyle=`rgba(225,240,248,${.85*pour})`;g.lineWidth=3.4*S;g.lineCap="round";g.beginPath();g.moveTo(tip[0],tip[1]);g.quadraticCurveTo(tip[0]-4*S,(tip[1]+dy)/2,dx+8*S,dy);g.stroke()}
+  dripper(g,dx,dy,S,pour)}
+ if(by>-200&&by<H+200)bean(g,bx,by-split*H*.04,S*(mob?1:1.15),reduce?0:Math.sin(T*.9)*.06,wake,split);
+}
+function brewLoop(){if(!reduce)T+=.016;if(FT===null)progress();FT+=(FTt-FT)*(reduce?1:.2);if(!document.getElementById("view-cafe").hidden)drawBrew();requestAnimationFrame(brewLoop)}
+addEventListener("scroll",progress,{passive:true});addEventListener("resize",()=>{sizeBrew();progress()});
+if(document.fonts)document.fonts.ready.then(()=>sizeBrew());
+sizeBrew();progress();brewLoop();
+
+// 3D LAYER — the same choreography rendered as real 3D objects with light, reflections and shadows (three.js).
+// Falls back to the 2D canvas above when WebGL or the library is unavailable.
+window.MINA3D=(()=>{try{
+ if(!window.THREE)return null;const TH=THREE;const cv=document.getElementById("brew3d");if(!cv)return null;
+ const R=new TH.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:"high-performance"});
+ R.setClearColor(0x000000,0);R.outputColorSpace=TH.SRGBColorSpace;R.toneMapping=TH.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
+ R.shadowMap.enabled=true;R.shadowMap.type=TH.PCFSoftShadowMap;
+ const scene=new TH.Scene(),cam=new TH.PerspectiveCamera(30,1,10,20000);
+ // studio environment for porcelain, steel and the glossy coffee
+ const pm=new TH.PMREMGenerator(R),env=new TH.Scene();
+ env.add(new TH.Mesh(new TH.SphereGeometry(100,48,24),new TH.ShaderMaterial({side:TH.BackSide,vertexShader:"varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+  fragmentShader:"varying vec3 v;void main(){float t=v.y*.5+.5;vec3 c=mix(vec3(.22,.15,.1),vec3(1.,.95,.88),smoothstep(.15,.85,t));c+=vec3(2.2,2.,1.8)*smoothstep(.9,.985,dot(v,normalize(vec3(-.5,.65,.6))));c+=vec3(1.)*smoothstep(.93,.99,dot(v,normalize(vec3(.75,.25,.55))));gl_FragColor=vec4(c,1.);}"})));
+ scene.environment=pm.fromScene(env,.03).texture;
+ scene.add(new TH.HemisphereLight(0xfff4e6,0x5a3a24,.55));
+ const key=new TH.DirectionalLight(0xfff0dc,2.4);key.castShadow=true;key.shadow.bias=-.0004;key.shadow.normalBias=1.5;scene.add(key,key.target);
+ const shadowPlane=new TH.Mesh(new TH.PlaneGeometry(1,1),new TH.ShadowMaterial({opacity:.13}));shadowPlane.position.z=-140;shadowPlane.receiveShadow=true;scene.add(shadowPlane);
+ const PM=o=>new TH.MeshPhysicalMaterial(o),col=h=>new TH.Color(h);
+ const mat={bean:PM({color:0x5a341e,roughness:.4,clearcoat:.55,clearcoatRoughness:.3}),inner:PM({color:0xb07a4e,roughness:.75}),crease:PM({color:0x170a04,roughness:.6}),
+  eye:PM({color:0xfff4e6,roughness:.25,clearcoat:1}),pupil:PM({color:0x120804,roughness:.15,clearcoat:1}),grounds:PM({color:0x2a170d,roughness:.8}),
+  clay:PM({color:0xb4552e,roughness:.55,clearcoat:.35,clearcoatRoughness:.4}),bloom:PM({color:0x5a2e14,roughness:.35,clearcoat:.8}),foam:PM({color:0xd6a068,roughness:.4}),
+  steel:PM({color:0xdfe3e6,metalness:1,roughness:.2}),dark:PM({color:0x262321,roughness:.45,clearcoat:.4}),water:PM({color:0xdff1fb,roughness:.05,transparent:true,opacity:.75,clearcoat:1}),
+  porcelain:PM({color:0xffffff,roughness:.22,clearcoat:.9,clearcoatRoughness:.15}),ultra:PM({color:0x1c34d9,roughness:.35,clearcoat:.6}),
+  ribbon:PM({vertexColors:true,roughness:.16,clearcoat:1,clearcoatRoughness:.08,side:TH.DoubleSide}),drop:PM({roughness:.15,clearcoat:1}),
+  frame:PM({color:0x3a2fb0,roughness:.85,transparent:true}),dot:PM({color:0xe0457b,roughness:.6,transparent:true})};
+ const shadowy=o=>{o.traverse(m=>{if(m.isMesh){m.castShadow=true}});return o};
+ // ---- bean: two halves that open like a book, crease, waking eyes
+ const RX=64,RY=88,RZ=46,bean=new TH.Group(),halves=[];
+ const surfZ=(x,y)=>RZ*Math.sqrt(Math.max(0,1-(x/RX)**2-(y/RY)**2));
+ for(const side of [-1,1]){const h=new TH.Group();
+  const m=new TH.Mesh(new TH.SphereGeometry(1,56,40,side>0?Math.PI/2:-Math.PI/2,Math.PI),mat.bean);m.scale.set(RX,RY,RZ);h.add(m);
+  const cap=new TH.Mesh(new TH.CircleGeometry(1,48),mat.inner);cap.scale.set(RZ*.97,RY*.97,1);cap.rotation.y=side>0?-Math.PI/2:Math.PI/2;h.add(cap);
+  const ex=side*RX*.46,ey=RY*.1,ez=surfZ(ex,ey);const eye=new TH.Group();eye.position.set(ex,ey,ez-2);
+  const w=new TH.Mesh(new TH.SphereGeometry(9,24,16),mat.eye);const p=new TH.Mesh(new TH.SphereGeometry(4.6,16,12),mat.pupil);p.position.set(side*1.5,-1,7.5);eye.add(w,p);h.add(eye);h.userData={side,eye};
+  halves.push(h);bean.add(h)}
+ const crv=[];for(let i=0;i<=40;i++){const t=-1+i/20,y=-t*RY*.84,x=-RX*.34*Math.sin(Math.PI*t*.95);crv.push(new TH.Vector3(x,y,surfZ(x,y)+1))}
+ const crease=new TH.Mesh(new TH.TubeGeometry(new TH.CatmullRomCurve3(crv),80,4.6,10,false),mat.crease);bean.add(crease);
+ const mouth=new TH.Mesh(new TH.TorusGeometry(10,2.3,10,28,Math.PI*.7),mat.eye);mouth.rotation.z=Math.PI+Math.PI*.15;mouth.position.set(0,-RY*.2,surfZ(0,-RY*.2)+1);bean.add(mouth);
+ scene.add(shadowy(bean));
+ // grounds and small tumbling beans
+ const grounds=new TH.InstancedMesh(new TH.IcosahedronGeometry(1,1),mat.grounds,90);grounds.castShadow=true;scene.add(grounds);
+ const minis=new TH.InstancedMesh(new TH.SphereGeometry(1,14,10),mat.bean,7);minis.castShadow=true;scene.add(minis);
+ // ---- dripper (terracotta V60 shape)
+ const dr=new TH.Group(),drIn=new TH.Group();dr.add(drIn);
+ const prof=[[0,6],[22,6],[84,96],[86,100],[93,101],[93,105],[82,105],[24,0],[0,0]].map(p=>new TH.Vector2(p[0],p[1]));
+ drIn.add(new TH.Mesh(new TH.LatheGeometry(prof.reverse(),72),mat.clay));
+ const foot=new TH.Mesh(new TH.CylinderGeometry(66,72,10,64),mat.clay);foot.position.y=-4;drIn.add(foot);
+ for(let k=0;k<14;k++){const a=k/14*Math.PI*2,rib=new TH.Mesh(new TH.CylinderGeometry(1.6,1.6,98,6),mat.clay);rib.position.set(Math.cos(a)*53.5,50,Math.sin(a)*53.5);rib.lookAt(Math.cos(a)*115.5,140,Math.sin(a)*115.5);rib.rotateX(Math.PI/2);drIn.add(rib)}
+ const bloomDisk=new TH.Mesh(new TH.CircleGeometry(78,48),mat.bloom);bloomDisk.rotation.x=-Math.PI/2;bloomDisk.position.y=92;drIn.add(bloomDisk);
+ const bubbles=new TH.InstancedMesh(new TH.SphereGeometry(1,10,8),mat.foam,18);drIn.add(bubbles);
+ scene.add(shadowy(dr));
+ // ---- gooseneck kettle
+ const ket=new TH.Group(),ketIn=new TH.Group();ket.add(ketIn);ketIn.position.y=-58;
+ ketIn.add(new TH.Mesh(new TH.LatheGeometry([[0,0],[62,0],[67,5],[70,40],[63,88],[51,110],[48,116],[0,116]].map(p=>new TH.Vector2(p[0],p[1])),72),mat.steel));
+ const band=new TH.Mesh(new TH.CylinderGeometry(67.5,66,8,64),mat.dark);band.position.y=5;ketIn.add(band);
+ const lid=new TH.Mesh(new TH.SphereGeometry(49,40,12,0,Math.PI*2,0,Math.PI/2),mat.steel);lid.scale.y=.28;lid.position.y=115;ketIn.add(lid);
+ const knob=new TH.Mesh(new TH.SphereGeometry(8,20,14),mat.dark);knob.position.y=132;ketIn.add(knob);
+ const tube=(pts,r,m)=>new TH.Mesh(new TH.TubeGeometry(new TH.CatmullRomCurve3(pts.map(p=>new TH.Vector3(p[0],p[1],p[2]||0))),64,r,12,false),m);
+ ketIn.add(tube([[50,100],[100,118],[126,90],[122,40],[64,20]],6,mat.dark));
+ ketIn.add(tube([[-56,22],[-104,16],[-118,70],[-126,126],[-150,150]],5.6,mat.steel));
+ const tip=new TH.Object3D();tip.position.set(-153,152,0);ketIn.add(tip);
+ scene.add(shadowy(ket));
+ const water=new TH.Mesh(new TH.BufferGeometry(),mat.water);scene.add(water);
+ // ---- the ribbon of coffee: a real twisting sheet with a painted stripe
+ const ROWS=520,VPR=6,OFF=[-1,-.05,-.05,.55,.55,1];
+ const rg=new TH.BufferGeometry(),rPos=new Float32Array(ROWS*VPR*3),rCol=new Float32Array(ROWS*VPR*3),idx=[];
+ for(let i=0;i<ROWS-1;i++)for(const k of [0,2,4]){const a=i*VPR+k,b=a+1,c=a+VPR,d=c+1;idx.push(a,c,b,b,c,d)}
+ rg.setIndex(idx);rg.setAttribute("position",new TH.BufferAttribute(rPos,3).setUsage(TH.DynamicDrawUsage));rg.setAttribute("color",new TH.BufferAttribute(rCol,3).setUsage(TH.DynamicDrawUsage));
+ const rib=new TH.Mesh(rg,mat.ribbon);rib.castShadow=true;rib.frustumCulled=false;scene.add(rib);
+ const drops=new TH.InstancedMesh(new TH.SphereGeometry(1,12,10),mat.drop,34);drops.castShadow=true;scene.add(drops);
+ // ---- cup on saucer, latte surface painted live, painted frame behind
+ const cup=new TH.Group(),cupIn=new TH.Group();cup.add(cupIn);
+ cupIn.add(new TH.Mesh(new TH.LatheGeometry([[0,2],[50,0],[58,6],[96,52],[124,92],[134,110],[127,110],[116,92],[90,56],[54,13],[0,13]].map(p=>new TH.Vector2(p[0],p[1])).reverse(),96),mat.porcelain));
+ const rimR=new TH.Mesh(new TH.TorusGeometry(130.5,2.6,12,120),mat.ultra);rimR.rotation.x=Math.PI/2;rimR.position.y=110.5;cupIn.add(rimR);
+ const handle=new TH.Mesh(new TH.TorusGeometry(30,9,18,40,Math.PI*1.25),mat.porcelain);handle.position.set(128,60,0);handle.rotation.z=-Math.PI*.62;cupIn.add(handle);
+ const saucer=new TH.Mesh(new TH.LatheGeometry([[0,-12],[150,-12],[186,-4],[194,2],[188,3],[146,-4],[0,-4]].map(p=>new TH.Vector2(p[0],p[1])).reverse(),96),mat.porcelain);cupIn.add(saucer);
+ const lc=document.createElement("canvas");lc.width=lc.height=512;const ltex=new TH.CanvasTexture(lc);ltex.colorSpace=TH.SRGBColorSpace;ltex.anisotropy=4;
+ const liquid=new TH.Mesh(new TH.CircleGeometry(117,72),PM({map:ltex,roughness:.3,clearcoat:.7,clearcoatRoughness:.2}));liquid.rotation.x=-Math.PI/2;liquid.position.y=99;cupIn.add(liquid);
+ scene.add(shadowy(cup));
+ const frame=new TH.Group();
+ for(const [x,y,w,h] of [[0,1,2,0],[0,-1,2,0],[1,0,0,2],[-1,0,0,2]]){const b=new TH.Mesh(new TH.BoxGeometry(1,1,1),mat.frame);b.userData={x,y,w,h};frame.add(b)}
+ const dots=new TH.InstancedMesh(new TH.SphereGeometry(1,10,8),mat.dot,64);frame.add(dots);scene.add(shadowy(frame));
+ // live latte painting: crème → swirl in the artwork's colours → the artwork
+ function paintLiquid(artP,flow){const g=lc.getContext("2d"),x=256,y=256,L=256;g.setTransform(1,0,0,1,0,0);
+  const lg=g.createRadialGradient(x,y,4,x,y,L);lg.addColorStop(0,"#EBCDA5");lg.addColorStop(.55,"#B9773F");lg.addColorStop(1,"#6E3E1E");g.fillStyle=lg;g.fillRect(0,0,512,512);
+  const sw=sm(artP*2.2),rev=sm((artP-.3)/.55);
+  if(sw>0){g.lineCap="round";["#FFF4E6","#22C2C4","#E3A511","#C2243A","#3A2FB0"].forEach((c,k)=>{g.strokeStyle=c;g.globalAlpha=(k?sw:1-sw*.3)*(1-rev*.6);g.lineWidth=k?20:30;g.beginPath();for(let r=6;r<L;r+=5){const a=r*.032+T*.5+k*1.25,px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;r===6?g.moveTo(px,py):g.lineTo(px,py)}g.stroke()})}
+  else{g.fillStyle="#FFF4E6";g.globalAlpha=.92;const hs=84;g.beginPath();g.moveTo(x,y+hs*.45);g.bezierCurveTo(x-hs*1.2,y-hs*.1,x-hs*.5,y-hs*.75,x,y-hs*.2);g.bezierCurveTo(x+hs*.5,y-hs*.75,x+hs*1.2,y-hs*.1,x,y+hs*.45);g.fill()}
+  if(rev>0&&art.complete&&art.naturalWidth){g.globalAlpha=rev;g.translate(x,y);g.rotate((1-rev)*1.6);const k=Math.max(2*L/art.naturalWidth,2*L/art.naturalHeight)*1.08;g.drawImage(art,-art.naturalWidth*k/2,-art.naturalHeight*k*.48,art.naturalWidth*k,art.naturalHeight*k);g.setTransform(1,0,0,1,0,0)}
+  if(flow>0&&!reduce){g.strokeStyle="#FFF4E6";g.lineWidth=4;for(let i=0;i<3;i++){const r=((T*.6+i/3)%1)*L;g.globalAlpha=flow*.5*(1-r/L);g.beginPath();g.arc(x,y,r,0,7);g.stroke()}}
+  g.globalAlpha=.5;g.strokeStyle="#FFF8EE";g.lineWidth=10;g.beginPath();g.arc(x,y,L-5,0,7);g.stroke();g.globalAlpha=1;ltex.needsUpdate=true}
+ let lastW=0,lastH=0,lastLiquid="";
+ const M4=new TH.Matrix4(),Q=new TH.Quaternion(),E=new TH.Euler(),V=new TH.Vector3(),SC=new TH.Vector3(),C=new TH.Color();
+ const setI=(im,i,x,y,z,s,rx=0,ry=0,rz=0,sy=s,sz=s)=>{V.set(x,y,z);Q.setFromEuler(E.set(rx,ry,rz));SC.set(s,sy,sz);M4.compose(V,Q,SC);im.setMatrixAt(i,M4)};
+ const srgb=(c,o)=>o.setRGB(c[0]/255,c[1]/255,c[2]/255,TH.SRGBColorSpace);
+ function resize(W,H){R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(W,H,false);cam.aspect=W/H;cam.fov=30;const d=(H/2)/Math.tan(15*Math.PI/180);cam.position.set(0,0,d);cam.near=Math.max(10,d-3000);cam.far=d+3000;cam.updateProjectionMatrix();
+  const sz=W<760?1024:2048;if(key.shadow.mapSize.x!==sz){key.shadow.mapSize.set(sz,sz);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null}}
+  const sc=key.shadow.camera;sc.left=-W;sc.right=W;sc.top=H;sc.bottom=-H;sc.near=10;sc.far=d*3;sc.updateProjectionMatrix();
+  key.position.set(-W*.18,H*.55,d*1.1);key.target.position.set(0,0,-140);shadowPlane.scale.set(W*3,H*3,1);lastW=W;lastH=H}
+ function frame3(o){const {W,H,S,mob}=o;if(W!==lastW||H!==lastH)resize(W,H);
+  const wx=x=>x-W/2,wy=y=>H/2-y;
+  // bean
+  const bOn=o.by>-260&&o.by<H+260;bean.visible=bOn;
+  if(bOn){bean.position.set(wx(o.bx),wy(o.by-o.split*H*.04),40);bean.scale.setScalar(S*(mob?1:1.15));bean.rotation.set(.12,(reduce?0:Math.sin(T*.9))*.38-.15,-.18);
+   const fa=clamp(1-o.split*3);crease.visible=mouth.visible=o.split<.02;mouth.scale.setScalar(Math.max(.001,(o.wake>.6?1:0)*fa));
+   halves.forEach(h=>{const s=h.userData.side;h.position.set(s*o.split*80,o.split*24,0);h.rotation.set(0,s*o.split*.65,-s*o.split*.7);const e=h.userData.eye;e.scale.set(Math.max(.001,fa),Math.max(.06,o.wake)*Math.max(.001,fa),Math.max(.001,fa))})}
+  // grounds + small beans falling into the dripper
+  const gOn=o.split>0&&bOn;grounds.visible=minis.visible=gOn;
+  if(gOn){for(let i=0;i<90;i++){const r=rnd(i),p=((reduce?.5:T*.45)+i/90)%1,x=mix(o.bx,o.dx,sm(p))+(r-.5)*mix(8,54,Math.sin(p*Math.PI))*S,y=mix(o.by,o.dy,p*p);setI(grounds,i,wx(x),wy(y),(rnd(i+7)-.5)*60*S,(1.4+r*2.6)*S*o.split,r*6,r*3,0)}grounds.instanceMatrix.needsUpdate=true;
+   for(let i=0;i<7;i++){const p=((reduce?.3:T*.28)+i/7)%1,x=mix(o.bx,o.dx,sm(p))+(rnd(i+90)-.5)*60*S,y=mix(o.by,o.dy,p*p),s=S*clamp((1-p)*4)*o.split;setI(minis,i,wx(x),wy(y),(rnd(i+3)-.5)*80*S,Math.max(.001,s*9),T*2+i,T*1.3+i,i,Math.max(.001,s*12),Math.max(.001,s*7))}minis.instanceMatrix.needsUpdate=true}
+  // dripper + kettle + water
+  const dOn=o.enter>0&&o.dy<H+300&&o.drB>-200;dr.visible=ket.visible=dOn;water.visible=dOn&&o.pour>.04;
+  if(dOn){dr.scale.setScalar(S);dr.position.set(wx(o.dx),wy(o.dy)-100*S*Math.cos(.32),0);dr.rotation.set(.32,0,0);
+   for(let i=0;i<18;i++){const r=rnd(i+3),a=r*Math.PI*2,rr=12+rnd(i+30)*58,s=(2.5+r*5)*o.pour*(.7+.3*Math.sin(T*3+i));setI(bubbles,i,Math.cos(a)*rr,94,Math.sin(a)*rr,Math.max(.001,s))}bubbles.instanceMatrix.needsUpdate=true;bloomDisk.visible=o.pour>.02;
+   ket.scale.setScalar(S);ket.position.set(wx(o.dx+(mob?150:200)*S+(1-ease(o.enter))*W*.5),wy(o.dy-150*S),30);ket.rotation.set(.08,-.28,.62*o.pour);ket.updateMatrixWorld(true);
+   if(water.visible){const t0=tip.getWorldPosition(new TH.Vector3()),t1=new TH.Vector3(wx(o.dx+6*S),wy(o.dy)-6*S,8);const mid=new TH.Vector3((t0.x+t1.x)/2-4*S,(t0.y+t1.y)/2,(t0.z+t1.z)/2);
+    water.geometry.dispose();water.geometry=new TH.TubeGeometry(new TH.QuadraticBezierCurve3(t0,mid,t1),24,1.9*S*o.pour,8,false)}}
+  // ribbon
+  let n=0;
+  if(o.pour>0&&o.ye-o.ys>4){const step=Math.max(3,(o.ye-o.ys)/(ROWS-2));const pts=[];for(let y=o.ys;y<o.ye&&pts.length<ROWS-1;y+=step)pts.push(y);pts.push(o.ye);n=pts.length;
+   const P=pts.map(y=>{const f=o.fOf(y);let w=mix(9,30,sm((f-.25)/.45))*S;w*=sm((y-o.drB)/(26*S));w*=mix(.45,1,sm((o.ye-y)/(70*S)));return {x:wx(o.xOf(y)),y:wy(y),z:o.zOf(y),f,w,th:y*.019-T*2.6+f*6}});
+   const t=new TH.Vector3(),nn=new TH.Vector3(),b=new TH.Vector3(),wv=new TH.Vector3();const mc=new TH.Color(),scc=new TH.Color();
+   for(let i=0;i<n;i++){const p=P[i],q0=P[Math.max(0,i-1)],q1=P[Math.min(n-1,i+1)];t.set(q1.x-q0.x,q1.y-q0.y,q1.z-q0.z).normalize();nn.set(-t.y,t.x,0).normalize();b.crossVectors(t,nn).normalize();
+    wv.copy(nn).multiplyScalar(Math.cos(p.th)).addScaledVector(b,Math.sin(p.th)).multiplyScalar(p.w);
+    srgb(ramp(STREAM,p.f),mc);const sa=sm((p.f-.4)/.16);srgb(ramp(STRIPE,p.f),scc);scc.lerp(mc,1-sa*.95);
+    for(let k=0;k<VPR;k++){const j=(i*VPR+k)*3,of=OFF[k];rPos[j]=p.x+wv.x*of;rPos[j+1]=p.y+wv.y*of;rPos[j+2]=p.z+wv.z*of;const cc=(k===2||k===3)?scc:mc;rCol[j]=cc.r;rCol[j+1]=cc.g;rCol[j+2]=cc.b}}
+   rg.attributes.position.needsUpdate=true;rg.attributes.color.needsUpdate=true;rg.setDrawRange(0,Math.max(0,(n-1))*18);rg.computeVertexNormals();rg.computeBoundingSphere()}
+  rib.visible=n>1;
+  let dc=0;if(n>1){for(let i=0;i<34;i++){const r=rnd(i+11),y=o.ys+(((reduce?0:T*.22)+r)%1)*(o.ye-o.ys),f=o.fOf(y),A=spiralA(f);if(A<.08)continue;const x=o.xOf(y)+(rnd(i+40)-.5)*170*S*A;setI(drops,dc,wx(x),wy(y),o.zOf(y)+(rnd(i+60)-.5)*120*S*A,(2+r*5)*S*A);srgb(ramp(i%2?STREAM:STRIPE,f),C);drops.setColorAt(dc,C);dc++}}
+  drops.count=dc;drops.instanceMatrix.needsUpdate=true;if(drops.instanceColor)drops.instanceColor.needsUpdate=true;
+  // cup + frame
+  const cOn=o.inP>.01&&o.cy<H+400;cup.visible=frame.visible=cOn;
+  if(cOn){const cs=S*(mob?.9:1)*(.82+.18*o.inP);cup.scale.setScalar(cs);cup.position.set(wx(o.cxp),wy(o.cy),0);cupIn.position.y=-110;cup.rotation.set(Math.PI/2-.5,(reduce?0:Math.sin(T*.5))*.05,-.12+o.artP*.12);
+   const key2=(o.artP*200|0)+":"+(((o.ribbonOn>0||(o.artP>0&&o.artP<1))&&!reduce)?(T*30|0):0);if(key2!==lastLiquid){paintLiquid(o.artP,o.ribbonOn);lastLiquid=key2}
+   const fa=sm(o.artP*1.4)*o.inP,F=250*S*(mob?.9:1)*(.92+.08*fa);frame.visible=fa>.01;frame.position.set(wx(o.cxp),wy(o.cy),-120);frame.rotation.set(0,.16*(1-fa),-.018);mat.frame.opacity=mat.dot.opacity=fa;
+   frame.children.forEach(m=>{if(!m.userData||m.isInstancedMesh)return;const u=m.userData;m.position.set(u.x*F,u.y*F,0);m.scale.set(u.w?2*F+22*S:22*S,u.h?2*F+22*S:22*S,10*S)});
+   for(let i=0;i<64;i++){const t=i/64*4,sd=Math.floor(t),u=t-sd,P2=[[-F+u*2*F,F],[F,F-u*2*F],[F-u*2*F,-F],[-F,-F+u*2*F]][sd];setI(dots,i,P2[0],P2[1],7*S,4.8*S)}dots.instanceMatrix.needsUpdate=true}
+  R.render(scene,cam)}
+ return {frame:frame3}
+}catch(err){console.warn("MINA 3D unavailable, using 2D",err);return null}})();
+if(window.MINA3D)document.getElementById("brew").style.display="none";
+
+// STREET: the tram arrives, stops at "Rijksmuseum", people get off and on, then it rides on; cyclists pass both ways
+(function(){
+ const svg=document.getElementById("street");if(!svg)return;
+ const box=svg.closest(".mapbox")||svg,tram=svg.querySelector("#tram"),doors=[...tram.querySelectorAll(".door")],ppl=[...svg.querySelectorAll(".person")],cycs=[...svg.querySelectorAll(".cyc")];
+ const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=t=>(t=cl(t),t*t*(3-2*t)),eo=t=>1-Math.pow(1-cl(t),3),ei=t=>Math.pow(cl(t),3);
+ const STOP=+tram.dataset.stop,LEN=+tram.dataset.len,DX=tram.dataset.doors.split(",").map(Number),TY=tram.getAttribute("transform").match(/ ([\d.]+)\)/)[1];
+ function leg(g,ph){const l=g.querySelector(".pleg");if(!l)return;const a=Math.sin(ph)*3.2;l.setAttribute("d",`M0 -10 L${(-a).toFixed(1)} 0 M0 -10 L${a.toFixed(1)} 0`)}
+ function draw(){const r=box.getBoundingClientRect();if(!r.height)return;const f=cl((innerHeight-r.top)/(innerHeight+r.height));
+  const A=.4,B=.6;let x;if(f<A)x=-LEN-20+(STOP+LEN+20)*(1-Math.pow(1-f/A,2));else if(f<B)x=STOP;else x=STOP+(940-STOP)*Math.pow((f-B)/(1-B),2);
+  tram.setAttribute("transform",`translate(${x.toFixed(1)} ${TY})`);
+  const d=cl((f-A)/(B-A)),open=sm(d/.12)*(1-sm((d-.86)/.1));
+  doors.forEach(el=>{el.style.opacity=(1-open).toFixed(2)});
+  ppl.forEach(g=>{const role=g.dataset.role,i=+g.dataset.i,door=STOP+DX[+g.dataset.door%DX.length];let px,op=1,y=176,ph=0;
+   if(role==="alight"){const t0=.14+i*.11,p=cl((d-t0)/.36);if(d<t0||p>=1||f>=B){op=0;px=door}else{y=p<.18?158+18*sm(p/.18):176;const q=cl((p-.18)/.82);px=door+(+g.dataset.to-door)*q;op=p>.88?(1-p)/.12:1;ph=q*26}}
+   else{const t0=.3+i*.1,p=cl((d-t0)/.32);const sx=+g.dataset.x;if(p>=1||f>=B){op=0;px=door}else{px=sx+(door-sx)*sm(p);op=p>.85?(1-p)/.15:1;ph=p*18;y=p>.9?176-6*(p-.9)/.1:176}}
+   g.setAttribute("transform",`translate(${px.toFixed(1)} ${y.toFixed(1)})`);g.style.opacity=op.toFixed(2);leg(g,ph)});
+  cycs.forEach(c=>{const dd=+c.dataset.dir,o=+c.dataset.o,sp=+c.dataset.s;const cx=((((o+f*sp*dd)%1)+1)%1)*980-40;c.setAttribute("transform",`translate(${cx.toFixed(1)} ${c.dataset.y})${dd<0?" scale(-1 1)":""}`);
+   const lg=c.querySelector(".leg");if(lg){const a=f*sp*40+o*9;lg.setAttribute("d",`M9 -11 L${(8+Math.cos(a)*4).toFixed(1)} ${(-1+Math.sin(a)*4).toFixed(1)}`)}})}
+ addEventListener("scroll",()=>requestAnimationFrame(draw),{passive:true});addEventListener("resize",draw);addEventListener("hashchange",()=>setTimeout(draw,50));draw();
+})();
+
+// MENU tabs
+document.querySelectorAll(".m-tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".m-tabs button").forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on})}));
+// form (prototype: nothing is sent)
+document.getElementById("prop").addEventListener("submit",e=>{e.preventDefault();const f=e.target,ok=document.getElementById("ok");
+ if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){ok.textContent="Add your name and a valid email address.";return}
+ ok.textContent="Thanks, "+f.name.value.trim().split(" ")[0]+". This is a prototype, so nothing was sent yet.";f.reset()});
+
+
+// ROUTER: home sections vs. Playground / Instagram pages
+const VIEWS={playground:"view-playground",instagram:"view-instagram",cafe:"view-cafe"};
+function route(){const h=(location.hash||"").slice(1);const page=VIEWS[h];
+ document.getElementById("view-home").hidden=!!page;Object.values(VIEWS).forEach(id=>document.getElementById(id).hidden=VIEWS[h]!==id);
+ document.querySelectorAll(".nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+h?"page":"false"));
+ if(page){scrollTo(0,0)}else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+ if(h==="cafe"){FT=null;requestAnimationFrame(()=>{sizeBrew();progress()})}}
+addEventListener("hashchange",route);
+
+// INSTAGRAM contact sheet
+const IG=[
+ {n:1,c:"exhibitions",t:"What you need to know about AI art. Love it or question it, it is changing the art world.",d:"29 Nov 2026",u:"p/DgVZ9c2jR9I",pick:1},
+ {n:2,c:"exhibitions",t:"From Ganbrood to Men & Machine: last month Ganbrood filled our walls, now digital art where human imagination meets technology.",d:"Nov 2026",u:"reel/DgH6y9ytm2e",r:1},
+ {n:3,c:"moments",t:"A day at MINA: golden autumn light, fresh coffee and art on every wall.",d:"Nov 2026",u:"reel/DgGEhz5Nhll",r:1},
+ {n:4,c:"coffee",t:"The best way to drink coffee: by the window, watching the street, inspired by the art around you.",d:"Nov 2026",u:"reel/DgDGt8kNlcq",r:1},
+ {n:5,c:"coffee",t:"Breakfast & Art, every day from 8 am.",d:"19 Nov 2026",u:"p/Df7r3S7DZk_",pick:1},
+ {n:6,c:"coffee",t:"Melted cheese, croissants and the house-made granola bowl, everyone's favourite.",d:"Nov 2026",u:"reel/Df5By6RNQMO",r:1},
+ {n:7,c:"events",t:"A chill night at MINA: art talks and pizza. Everyone is welcome, whatever you know about art.",d:"Nov 2026",u:"p/Df2S0cVjX8a"},
+ {n:8,c:"events",t:"Art talks & pizza: come and say what you think.",d:"Nov 2026",u:"reel/DfxJjzutthp",r:1},
+ {n:9,c:"exhibitions",t:"Digital art lovers: Men & Machine at MINA Gallery, open every day 8:00 – 18:00.",d:"12 Nov 2026",u:"p/DfpijH5t-Pb",pick:1},
+ {n:10,c:"space",t:"A meeting room that doesn't put anyone to sleep: MINA's Playground, up to 12 people, digital art on the walls.",d:"Nov 2026",u:"reel/DfmyEaptBA-",r:1},
+ {n:11,c:"moments",t:"Open hours 08:00 – 18:00: fresh coffee, a place to work, free wifi.",d:"9 Nov 2026",u:"p/Dfha4TdtsTl"},
+ {n:12,c:"coffee",t:"Where art and coffee collide.",d:"Nov 2026",u:"reel/DffU2nFtSPy",r:1}];
+const pad2=n=>String(n).padStart(2,"0");
+function renderIG(f){const g=document.getElementById("igGrid");g.innerHTML="";IG.filter(x=>f==="all"||x.c===f).forEach(x=>{
+ const b=document.createElement("button");b.className="shot"+(x.pick?" pick":"");b.dataset.ig=x.n;b.setAttribute("aria-label",x.t);
+ b.innerHTML=`<div class="im"><img src="img/ig-${pad2(x.n)}.jpg" alt="" loading="lazy">${x.r?'<span class="play">▶ REEL</span>':""}<div class="cap"></div></div><div class="fr"><span>${pad2(x.n)}A</span><span>${x.d.toUpperCase()}</span></div>`;
+ b.querySelector(".cap").textContent=x.t;b.querySelector("img").alt=x.t;g.appendChild(b)})}
+document.querySelectorAll("[data-ig]").forEach(ch=>{if(ch.classList.contains("chip"))ch.addEventListener("click",()=>{document.querySelectorAll(".chip[data-ig]").forEach(c=>c.setAttribute("aria-pressed",c===ch));renderIG(ch.dataset.ig)})});
+const igb=document.getElementById("igbox");
+document.getElementById("igGrid").addEventListener("click",e=>{const t=e.target.closest(".shot");if(!t)return;const x=IG.find(y=>y.n==t.dataset.ig);lastFocus=t;
+ document.getElementById("ig-no").textContent=`Frame ${pad2(x.n)}A · ${x.r?"Reel":"Post"} · ${x.d}`;const im=document.getElementById("ig-img");im.src=`img/ig-${pad2(x.n)}.jpg`;im.alt=x.t;
+ document.getElementById("ig-cap").textContent=x.t;document.getElementById("ig-meta").textContent="Category: "+x.c;document.getElementById("ig-link").href="https://www.instagram.com/minagallery.cafe/"+x.u+"/";
+ igb.hidden=false;requestAnimationFrame(()=>{igb.classList.add("on");sc.classList.add("on");document.getElementById("igx").focus()})});
+function closeIG(){igb.classList.remove("on");sc.classList.remove("on");setTimeout(()=>{igb.hidden=true},450);if(lastFocus)lastFocus.focus()}
+document.getElementById("igx").onclick=closeIG;sc.addEventListener("click",()=>{if(!igb.hidden)closeIG()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!igb.hidden)closeIG()});
+renderIG("all");
+document.getElementById("book").addEventListener("submit",e=>{e.preventDefault();const f=e.target,ok=document.getElementById("bok");
+ if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){ok.textContent="Add your name and a valid email address.";return}
+ ok.textContent="Thanks, "+f.name.value.trim().split(" ")[0]+". This is a prototype, so nothing was sent yet.";f.reset()});
+route();
+
+const opts=document.getElementById("opts");const ostep=()=>{const f=opts.querySelector(".opt");return f?f.getBoundingClientRect().width+22:300};
+document.getElementById("optNext").onclick=()=>opts.scrollBy({left:ostep(),behavior:"smooth"});document.getElementById("optPrev").onclick=()=>opts.scrollBy({left:-ostep(),behavior:"smooth"});
+
+render();drawSpot();
+
+</script>
