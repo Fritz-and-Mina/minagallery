@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MINA Gallery Wall</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="MINA Gallery & Café, Weteringschans 69 Amsterdam, opposite the Rijksmuseum. Contemporary and digital art, specialty coffee, and an open call for artists.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +26,7 @@
   --plaster:#121315; --plaster-2:#1A1C1F; --ink:#E9EAE6; --ink-2:#A3A8AD; --rule:#2E3135;
   --ultra:#7C8DFF; --ultra-ink:#0B0D1A; --canal:#1B2633; --bike:#4A2F2B; --road:#25282C; --tram:#D9DCD8; --wall:#0B0C0D; --wall-ink:#ECEDEA; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--plaster);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--plaster);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--wall)}
 a{color:inherit}
 .wrap{padding-left:var(--gut);padding-right:var(--gutR);max-width:1320px;margin:0 auto}
@@ -38,7 +42,8 @@ a{color:inherit}
 .nav a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.8;position:relative}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .nav a:hover{opacity:1}.nav a:hover::after{transform:scaleX(1)}
-@media (max-width:720px){.nav{display:none}}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid currentColor;color:inherit;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;cursor:pointer}
+@media (max-width:720px){.top .wrap{flex-wrap:wrap;row-gap:0}.menu-btn{display:block}.nav{display:none;flex-direction:column;gap:0;width:100%;margin:8px 0 4px}.top.open .nav{display:flex}.nav a{font-size:14px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}.nav a::after{display:none}}
 
 /* hero: dark wall with spotlight */
 .hero{position:relative;background:var(--wall);color:var(--wall-ink);overflow:hidden;isolation:isolate}
@@ -316,7 +321,8 @@ footer .mono{opacity:.65}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#now">MINA<small>GALLERY &amp; CAFÉ</small></a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="nav" id="main-nav" aria-label="Main">
       <a href="#now">Now</a><a href="#archive">Archive</a><a href="#cafe">Café</a><a href="#playground">Playground</a><a href="#instagram">Instagram</a><a href="#visit">Visit</a><a href="#call">Propose a show</a>
     </nav>
   </div>
@@ -1055,6 +1061,12 @@ document.getElementById("prop").addEventListener("submit",e=>{e.preventDefault()
 
 
 // ROUTER: home sections vs. Playground / Instagram pages
+// Mobile menu: toggle the nav under the header, close it after choosing a link
+{const top=document.querySelector(".top"),btn=top.querySelector(".menu-btn");
+ const set=o=>{top.classList.toggle("open",o);btn.setAttribute("aria-expanded",String(o));btn.textContent=o?"Close":"Menu"};
+ btn.addEventListener("click",()=>set(!top.classList.contains("open")));
+ top.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>set(false)))}
+
 const VIEWS={playground:"view-playground",instagram:"view-instagram",cafe:"view-cafe"};
 function route(){const h=(location.hash||"").slice(1);const page=VIEWS[h];
  document.getElementById("view-home").hidden=!!page;Object.values(VIEWS).forEach(id=>document.getElementById(id).hidden=VIEWS[h]!==id);
