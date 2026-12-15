@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MINA Gallery Wall</title>
+<title>MINA Gallery &amp; Café · Contemporary &amp; digital art opposite the Rijksmuseum</title>
+<link rel="canonical" href="https://minagallery.nl/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://minagallery.nl/">
+<meta property="og:title" content="MINA Gallery &amp; Café, Amsterdam"><meta property="og:description" content="Contemporary and digital art with good coffee, Weteringschans 69, opposite the Rijksmuseum.">
+<meta property="og:image" content="https://minagallery.nl/img/pg-1.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -319,6 +323,38 @@ footer .mono{opacity:.65}
 .shot.pick .im::after{content:"";position:absolute;inset:6px;border:2px solid rgba(224,71,46,.85);border-radius:46% 54% 48% 52%/55% 45% 55% 45%;transform:rotate(-3deg);pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* TRAM 7 PAINTS THE WETERINGSCHANS: Fritz-illustratie in MINA-stijl (15-12-2026) */
+.tramart{margin:clamp(40px,6vw,72px) 0 clamp(32px,5vw,56px)}
+.tramart .street-pin{position:relative;height:clamp(1500px,320vh,2800px)}
+.tramart .street-stick{position:sticky;top:max(74px,calc(50vh - 250px))}
+.artframe{position:relative;margin-inline:auto;max-width:min(100%,calc((100vh - 250px) * 1.4122));padding:clamp(8px,1.6vw,18px);background:#0B0C0D;box-shadow:0 34px 70px -26px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06) inset}
+.artframe::before{content:"";position:absolute;left:50%;top:-60px;width:70%;height:120px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,248,226,.18),transparent);pointer-events:none}
+.ill-view{position:relative;overflow:hidden;background:linear-gradient(#2a2622 0 55.5%,#e9dccb 55.5%,#dccbb4 100%);outline:1px solid rgba(124,141,255,.35)}
+.ill{position:relative;width:100%;aspect-ratio:2172/1538;will-change:transform}
+.ill>*{position:absolute;display:block;max-width:none}
+.ill-svg{left:0;top:0;width:100%;height:100%;pointer-events:none}
+.ill-bg,.ill-rijks{left:0;width:100%}
+.ill-lane{left:0;width:100%;background:linear-gradient(#2b2f3a,#232733 55%,#1b1e27);border-top:3px solid #7C8DFF;border-bottom:3px solid #7C8DFF}
+.ill-lane::after{content:"";position:absolute;left:0;right:0;top:46%;border-top:2px dashed rgba(255,233,184,.55)}
+.ill-sp,.ill-halte,.ill-tourist{width:auto;left:0;transform-origin:50% 100%}
+.ill-tram{left:0;aspect-ratio:1324/722;isolation:isolate}
+.ill-tram img{display:block;height:100%;width:100%}
+.liv{position:absolute;background:#1C34D9;mix-blend-mode:color;pointer-events:none}
+.liv-body{left:18.3%;top:64.8%;width:63.8%;height:18.4%}
+.liv-n1{left:11%;top:24.6%;width:6.4%;height:10%}.liv-n2{left:83.3%;top:24.6%;width:6.4%;height:10%}
+/* de schets: alles rechts van de tram is ultramarijn, de tram kleurt het in */
+.ill-ink{top:0;height:100%;z-index:30;pointer-events:none;-webkit-backdrop-filter:grayscale(1) sepia(1) hue-rotate(188deg) saturate(3.4) brightness(.8) contrast(1.15);backdrop-filter:grayscale(1) sepia(1) hue-rotate(188deg) saturate(3.4) brightness(.8) contrast(1.15);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%);mask-image:linear-gradient(90deg,transparent,#000 4%)}
+.ill-brush{top:-2%;height:104%;width:3.2%;z-index:31;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 1000' preserveAspectRatio='none'%3E%3Cpath d='M20 0C30 90 8 170 22 260S12 430 24 520 10 690 21 780 14 930 20 1000' fill='none' stroke='%231C34D9' stroke-width='9' stroke-linecap='round' opacity='.85'/%3E%3Cpath d='M26 0C33 120 18 210 28 330S20 520 29 640 22 860 27 1000' fill='none' stroke='%237C8DFF' stroke-width='3' opacity='.7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@supports not ((backdrop-filter:grayscale(1)) or (-webkit-backdrop-filter:grayscale(1))){.ill-ink,.ill-brush{display:none}}
+.walllabel{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:14px auto 0;max-width:min(100%,calc((100vh - 250px) * 1.4122));font-size:14px}
+.walllabel b{display:block;font-family:var(--display);font-size:17px}
+.walllabel span{color:var(--ink-2)}
+.walllabel .painted{white-space:nowrap;color:var(--ink-2)}.walllabel .painted span{color:var(--ultra);font-weight:600}
+@media (max-width:700px){.tramart .street-pin{height:260vh}.tramart .street-stick{top:max(66px,calc(50vh - 190px))}.artframe,.walllabel{max-width:100%}.ill{width:240%}.walllabel{flex-direction:column;align-items:start;gap:6px}}
+@media (prefers-reduced-motion:reduce){.tramart .street-pin{height:auto}.tramart .street-stick{position:static}}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.tbc{display:none!important}
 </style>
 
 <header class="top">
@@ -412,6 +448,57 @@ footer .mono{opacity:.65}
       <div class="fact"><div class="mono">Opening hours</div><div class="big">Every day<br>08:00 – 18:00</div><p class="muted">Openings run 17:30 – 20:30 on the first night of a show.</p></div>
       <div class="fact"><div class="mono">Getting here</div><div class="big">Metro 52 · Vijzelgracht</div><p class="muted">A few minutes on foot. Tram stops at the Rijksmuseum and Weteringcircuit.</p></div>
     </div>
+
+    <figure class="tramart" aria-labelledby="tram-cap">
+      <div class="street-pin"><div class="street-stick">
+        <div class="artframe"><div class="ill-view" id="illView"><div class="ill" id="ill" role="img" aria-label="Illustrated Weteringschans as an artwork: the street starts as an ultramarine sketch, and tram 7 in MINA blue paints it into full colour as it rides in, stops at Rijksmuseum &amp; MINA Gallery and rides on. MINA Gallery and The Fritz side by side, cyclists, a cargo bike, walkers and the Rijksmuseum across the street.">
+ <img class="ill-bg" src="img/ill-panorama.webp" alt="" width="2172" height="724" style="top:0;height:47.074%;z-index:1">
+<svg class="ill-svg" viewBox="0 0 2172 1538" style="z-index:2" aria-hidden="true">
+ <g font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
+
+  <rect x="902" y="503" width="114" height="34" rx="3" fill="#16181B" stroke="#C49A4A" stroke-width="2"/>
+  <text x="959" y="527" font-size="18" font-weight="700" letter-spacing="1" fill="#FFFFFF">THE FRITZ</text>
+
+  <rect x="1140" y="497" width="172" height="28" rx="2" fill="#1C34D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="1226" y="518" font-size="16" font-weight="700" letter-spacing="1.5" fill="#FFFFFF">MINA GALLERY</text>
+ </g>
+
+ <g transform="translate(1905 0)">
+  <rect x="-3" y="512" width="6" height="126" fill="#16181B"/>
+  <rect x="-66" y="524" width="132" height="30" rx="3" fill="#1D3F8F" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="0" y="544.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#FFFFFF" text-rendering="geometricPrecision">Weteringschans</text>
+ </g>
+</svg>
+ <img class="ill-sp" data-dir="1" data-o="0.15" data-v="0.45" src="img/ill-walker.webp" alt="" style="top:35.176%;height:6.242%;z-index:3">
+ <img class="ill-sp" data-dir="-1" data-o="0.62" data-v="0.38" src="img/ill-couple.webp" alt="" style="top:34.980%;height:6.502%;z-index:3">
+ <img class="ill-sp" data-dir="1" data-o="0.85" data-v="0.32" src="img/ill-couple.webp" alt="" style="top:34.980%;height:6.372%;z-index:3;filter:saturate(.7) brightness(.92)">
+ <img class="ill-sp" data-dir="-1" data-o="0.4" data-v="0.5" src="img/ill-walker.webp" alt="" style="top:35.306%;height:6.112%;z-index:3;filter:sepia(.25) brightness(.95)">
+ <img class="ill-sp" data-dir="-1" data-o="0.35" data-v="0.7" src="img/ill-armchair.webp" alt="" style="top:36.476%;height:5.852%;z-index:4">
+ <img class="ill-sp" data-dir="-1" data-o="0.75" data-v="1.7" src="img/ill-student.webp" alt="" style="top:36.736%;height:5.722%;z-index:4">
+ <img class="ill-sp" data-dir="-1" data-o="0.05" data-v="1.15" src="img/ill-shopper.webp" alt="" style="top:36.541%;height:5.852%;z-index:4">
+ <div class="ill-tram" id="illTram" style="top:20.676%;height:24.707%;z-index:6"><img src="img/ill-tram7.webp" alt=""><i class="liv liv-body"></i><i class="liv liv-n1"></i><i class="liv liv-n2"></i></div>
+ <div class="ill-lane" style="top:47.074%;height:8.453%;z-index:7"></div>
+ <img class="ill-halte" src="img/ill-halte.webp" alt="" style="left:0.460%;top:29.194%;height:18.661%;z-index:8">
+<svg class="ill-svg" viewBox="0 0 2172 1538" style="z-index:8" aria-hidden="true" text-rendering="geometricPrecision">
+ <rect x="424.6" y="515.4" width="156" height="46" rx="3" fill="#1C34D9" stroke="#FFFFFF" stroke-width="2"/>
+ <text x="502.6" y="536.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#FFFFFF">Rijksmuseum</text>
+ <text x="502.6" y="554.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" fill="#FFE9B8">&amp; MINA Gallery</text>
+</svg>
+ <img class="ill-tourist" id="illTourist" src="img/ill-tourist.webp" alt="" style="top:38.231%;height:9.753%;z-index:8;opacity:0">
+ <img class="ill-sp" data-dir="1" data-o="0.05" data-v="1.25" src="img/ill-cyclist.webp" alt="" style="top:41.352%;height:13.004%;z-index:9">
+ <img class="ill-sp" data-dir="1" data-o="0.45" data-v="2.0" src="img/ill-hipdog.webp" alt="" style="top:41.482%;height:13.524%;z-index:10">
+ <img class="ill-sp" data-dir="1" data-o="0.72" data-v="1.1" src="img/ill-shopper.webp" alt="" style="top:41.222%;height:13.394%;z-index:9">
+ <img class="ill-sp" data-dir="1" data-o="0.25" data-v="0.85" src="img/ill-gentleman.webp" alt="" style="top:41.092%;height:13.394%;z-index:9">
+ <img class="ill-sp" data-dir="1" data-o="0.9" data-v="0.95" src="img/ill-bakfiets.webp" alt="" style="top:41.482%;height:12.744%;z-index:9">
+ <img class="ill-rijks" src="img/ill-rijks.webp" alt="" width="2172" height="684" loading="lazy" style="top:55.527%;height:44.473%;z-index:1">
+ <div class="ill-ink" id="illInk" aria-hidden="true"></div><div class="ill-brush" id="illBrush" aria-hidden="true"></div>
+        </div></div></div>
+        <figcaption class="walllabel" id="tram-cap">
+          <div><b>Tram 7 paints the Weteringschans</b><span>MINA Gallery &amp; The Fritz, 2026 · digital illustration, ultramarine and scroll</span></div>
+          <div class="mono painted" aria-hidden="true">Painted <span id="illPct">0%</span></div>
+        </figcaption>
+      </div></div>
+    </figure>
     <div class="mapbox" aria-label="Schematic street map">
       <svg id="street" viewBox="0 0 900 424" role="img" aria-label="Schematic street: Leidseplein to the west, The Fritz and MINA side by side on Weteringschans, tram 7 stopping at the Rijksmuseum &amp; MINA Gallery stop, cyclists and cargo bikes on both bike lanes and the Rijksmuseum to the south">
   <defs><g id="cyc"><circle cx="0" cy="0" r="6.5" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/><circle cx="21" cy="0" r="6.5" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/><path d="M0 0 L8 -1 L17 -10 L21 0 M8 -1 L6 -12 M17 -10 L18 -14" fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke:var(--ink)"/><path d="M6 -12 L12 -24 L18 -14" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--ink)"/><circle cx="13" cy="-28" r="3.6" style="fill:var(--ink)"/></g><g id="bak"><circle cx="0" cy="0" r="6.5" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/><circle cx="34" cy="1.5" r="5" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/><path d="M0 0 L8 -1 L16 -2 L34 1.5 M8 -1 L6 -12 M16 -2 L17 -15 M15 -15 H20" fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke:var(--ink)"/><path d="M20 -12 H40 L38 -3 H22 Z" stroke-width="1.2" style="fill:#b98a55;stroke:var(--ink)"/><path d="M23 -9 H37" stroke-width=".6" style="stroke:var(--ink)" opacity=".5"/><circle cx="31" cy="-16" r="3" style="fill:var(--ink)"/><path d="M28 -13 h6" stroke-width="2" style="stroke:var(--ultra)"/><path d="M6 -12 L10 -24 L17 -15" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--ink)"/><circle cx="11" cy="-28" r="3.6" style="fill:var(--ink)"/></g></defs>
@@ -468,7 +555,7 @@ footer .mono{opacity:.65}
       <p>We show new artists, small groups and digital work, and we host launches, talks and workshops. Tell us what you want to show; we reply to every proposal.</p>
       <p class="mono" style="opacity:.8">Or call +31 6 2036 8280</p>
     </div>
-    <form id="prop" novalidate>
+    <form id="prop" action="/forms/send.php" method="post" novalidate><input type="hidden" name="form" value="proposal"><input type="hidden" name="t" value="0"><div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="f" for="p-name">Name<input id="p-name" name="name" required placeholder="Your name"></label>
       <label class="f" for="p-mail">Email<input id="p-mail" name="email" type="email" required placeholder="you@studio.com"></label>
       <label class="f" for="p-kind">What do you propose<select id="p-kind" name="kind"><option>Solo exhibition</option><option>Group show</option><option>Digital / crypto art</option><option>Workshop or talk</option><option>Event or launch</option></select></label>
@@ -548,7 +635,7 @@ footer .mono{opacity:.65}
       <p>Tell us the date, the group and what you want to do. We reply with availability and a price. You can also send a DM to @minagallery.cafe.</p>
       <p class="mono" style="opacity:.8">Half day €220 · Full day €400 · +31 6 2036 8280</p>
     </div>
-    <form id="book" novalidate>
+    <form id="book" action="/forms/send.php" method="post" novalidate><input type="hidden" name="form" value="playground"><input type="hidden" name="t" value="0"><div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="f" for="b-name">Name<input id="b-name" name="name" required placeholder="Your name"></label>
       <label class="f" for="b-mail">Email<input id="b-mail" name="email" type="email" required placeholder="you@company.com"></label>
       <label class="f" for="b-date">Date<input id="b-date" name="date" type="date"></label>
@@ -581,7 +668,7 @@ footer .mono{opacity:.65}
       <button class="chip" aria-pressed="false" data-ig="moments">Moments</button>
     </div>
     <div class="sheet"><div class="sheet-grid" id="igGrid"></div></div>
-    <p class="mono muted" style="margin-top:14px">Prototype: the 12 posts of 30 Nov 2026. The live site pulls new posts automatically through the Instagram API.</p>
+    <p class="mono muted" style="margin-top:14px">More on Instagram: <a href="https://www.instagram.com/minagallery.cafe/" target="_blank" rel="noopener">@minagallery.cafe</a></p>
   </div>
 </section>
 </div>
@@ -639,10 +726,10 @@ footer .mono{opacity:.65}
     <div class="foot-id"><div class="foot-name">MINA Gallery</div><address>Weteringschans 69<br>1017 RX, Amsterdam</address></div>
     <div class="cols">
       <div><div class="mono">Open</div><p style="opacity:.8">Gallery &amp; Café<br>Every day 08:00 – 18:00</p></div>
-      <div><div class="mono">Newsletter</div><p style="opacity:.8">Openings and new shows, once a month. <span class="tbc">signup tbc</span></p></div>
+      <div><div class="mono">News</div><p style="opacity:.8">Openings and new shows: follow <a href="https://www.instagram.com/minagallery.cafe/" target="_blank" rel="noopener">@minagallery.cafe</a>.</p></div>
       <div><div class="mono">Follow</div><p style="opacity:.8"><a href="https://www.instagram.com/minagallery.cafe/" target="_blank" rel="noopener">Instagram @minagallery.cafe</a><br>+31 6 2036 8280</p></div>
     </div>
-    <div class="proto">Prototype v7 · 30-11-2026 · posters and photos from minagallery.nl and @minagallery.cafe; Playground images are AI impressions.</div>
+    <div class="proto">Playground images are artist impressions.</div>
   </div>
 </footer>
 
@@ -735,8 +822,8 @@ function openShow(id){const s=SHOWS.find(x=>x.id===id);if(!s)return;lastFocus=do
  document.getElementById("d-no").textContent=`Wall label No. ${pad(SHOWS.indexOf(s)+1)} / ${SHOWS.length}`;
  document.getElementById("d-title").textContent=s.title;document.getElementById("d-artist").textContent=s.artist;
  const dl=document.getElementById("d-dl");dl.innerHTML="";[["Dates",s.dates],["Medium",s.medium],["Type",s.k.join(", ")],["Year",String(s.y)]].forEach(([k,v])=>{const dt=document.createElement("dt");dt.textContent=k;dt.style.opacity=".6";const dd=document.createElement("dd");dd.textContent=v;dd.style.margin="0";dl.append(dt,dd)});
- document.getElementById("d-text").textContent=s.text||"Exhibition text from the original page will be placed here.";
- document.getElementById("d-note").textContent=(s.url.startsWith("instagram")?"Source: Instagram @minagallery.cafe":`Original page: minagallery.nl${s.url} (kept as redirect)`)+(s.tbc?` · To confirm: ${s.tbc}`:"");
+ document.getElementById("d-text").textContent=s.text||"";
+ document.getElementById("d-note").textContent=(s.url.startsWith("instagram")?"Source: Instagram @minagallery.cafe":"");
  dr.hidden=false;requestAnimationFrame(()=>{dr.classList.add("on");sc.classList.add("on");const di=document.getElementById("d-img");di.src=s.c?"":"img/"+(s.img||s.id)+".jpg";di.hidden=!!s.c;di.alt="Poster: "+s.title;di.parentElement.style.aspectRatio=s.sq?"1/1":"3/4";document.getElementById("dx").focus()})}
 function closeShow(){dr.classList.remove("on");sc.classList.remove("on");setTimeout(()=>{dr.hidden=true},450);if(lastFocus)lastFocus.focus()}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t)openShow(t.dataset.open)});
@@ -1055,12 +1142,45 @@ if(window.MINA3D)document.getElementById("brew").style.display="none";
  addEventListener("scroll",()=>requestAnimationFrame(draw),{passive:true});addEventListener("resize",draw);addEventListener("hashchange",()=>setTimeout(draw,50));draw();
 })();
 
+// TRAM 7 PAINTS THE WETERINGSCHANS: tram komt aan, stopt bij Rijksmuseum & MINA Gallery, rijdt door en kleurt de ultramarijn schets in
+(function(){
+ const ill=document.getElementById("ill");if(!ill)return;
+ const pin=ill.closest(".street-pin"),view=document.getElementById("illView"),tram=document.getElementById("illTram"),ink=document.getElementById("illInk"),brush=document.getElementById("illBrush"),pct=document.getElementById("illPct"),tu=document.getElementById("illTourist"),sps=[...ill.querySelectorAll(".ill-sp")];
+ const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),eo=t=>1-Math.pow(1-cl(t),2.2),ei=t=>Math.pow(cl(t),2.2);
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function draw(){const r=pin.getBoundingClientRect();if(!r.height)return;const W=ill.offsetWidth,TW=tram.offsetWidth||W*.3;
+  const f=reduce?.45:cl((innerHeight*.6-r.top)/(r.height-innerHeight*.3));
+  const STOP=W*880/2172-TW,A=.35,B=.62;let x;
+  if(f<A)x=-TW-20+(STOP+TW+20)*eo(f/A);else if(f<B)x=STOP;else x=STOP+(W+40-STOP)*ei((f-B)/(1-B));
+  tram.style.transform=`translateX(${x.toFixed(1)}px)`;
+  const front=cl(x+TW,0,W),bw=brush.offsetWidth||W*.03;
+  ink.style.left=front.toFixed(1)+"px";ink.style.width=Math.max(0,W-front+4).toFixed(1)+"px";
+  brush.style.transform=`translateX(${(front-bw*.5).toFixed(1)}px)`;brush.style.opacity=front>2&&front<W-2?1:0;
+  pct.textContent=Math.round(front/W*100)+"%";
+  if(tu){const t0=A+.06;if(f<t0){tu.style.opacity=0}else{const q=(f-t0)/(1-t0),door=STOP+TW*.82;tu.style.opacity=Math.min(1,q*12).toFixed(2);const mid=W*.5,a=.32,b=.62;let tx,fl='';if(q<a)tx=door+(mid-door)*(q/a);else if(q<b){tx=mid;if(q>a+.04&&q<b-.05)fl=' scaleX(-1)'}else tx=mid+(W*1.05-mid)*((q-b)/(1-b));tu.style.transform=`translateX(${tx.toFixed(1)}px)${fl}`}}
+  sps.forEach(e=>{const d=+e.dataset.dir,o=+e.dataset.o,v=+e.dataset.v,ew=e.offsetWidth;const p=((o+f*v*d)%1+1)%1;const px=-ew+p*(W+ew);e.style.transform=`translateX(${px.toFixed(1)}px)${d<0?" scaleX(-1)":""}`});
+  if(W>view.clientWidth+2){const vw=view.clientWidth;const sh=cl(f<B+.08?x+TW-vw*.38:W*.47-vw/2,0,W-vw);ill.style.transform=`translateX(${-sh.toFixed(1)}px)`}else ill.style.transform="";}
+ addEventListener("scroll",()=>requestAnimationFrame(draw),{passive:true});addEventListener("resize",draw);addEventListener("hashchange",()=>setTimeout(draw,60));
+ ill.querySelectorAll("img").forEach(im=>{if(!im.complete)im.addEventListener("load",draw,{once:true})});draw();
+})();
+
 // MENU tabs
 document.querySelectorAll(".m-tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".m-tabs button").forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on})}));
-// form (prototype: nothing is sent)
-document.getElementById("prop").addEventListener("submit",e=>{e.preventDefault();const f=e.target,ok=document.getElementById("ok");
+// FORMULIEREN -> /forms/send.php -> info@ (alleen op minagallery.nl; elders wordt niets verstuurd)
+const LIVE=/^(www\.)?minagallery\.nl$/.test(location.hostname);
+document.querySelectorAll('form[action="/forms/send.php"] input[name="t"]').forEach(i=>i.value=Date.now());
+function wireForm(id,okId,thanks){const f=document.getElementById(id);if(!f)return;f.addEventListener("submit",async e=>{e.preventDefault();const ok=document.getElementById(okId);
  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){ok.textContent="Add your name and a valid email address.";return}
- ok.textContent="Thanks, "+f.name.value.trim().split(" ")[0]+". This is a prototype, so nothing was sent yet.";f.reset()});
+ const first=f.name.value.trim().split(" ")[0];
+ if(!LIVE){ok.textContent="Preview: nothing was sent. The form sends on minagallery.nl.";return}
+ const bt=f.querySelector('button[type="submit"]');bt.disabled=true;ok.textContent="Sending…";
+ try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});const j=await r.json();
+  if(j.ok){ok.textContent=`Thanks, ${first}. ${thanks}`;f.reset();f.t.value=Date.now()}else ok.textContent="Please check your name and email address and try again."}
+ catch(err){ok.textContent="Sorry, that didn't go through. Please try again, or call +31 6 2036 8280."}
+ bt.disabled=false})}
+wireForm("prop","ok","Your proposal is in. We reply to every proposal by email.");
+wireForm("book","bok","Your request is in. We'll get back to you by email with availability.");
+if(new URLSearchParams(location.search).get("sent")==="1"){const o=document.getElementById(location.hash==="#playground"?"bok":"ok");if(o)o.textContent="Thanks, your message is in. We'll reply by email."}
 
 
 // ROUTER: home sections vs. Playground / Instagram pages
@@ -1106,9 +1226,7 @@ document.getElementById("igGrid").addEventListener("click",e=>{const t=e.target.
 function closeIG(){igb.classList.remove("on");sc.classList.remove("on");setTimeout(()=>{igb.hidden=true},450);if(lastFocus)lastFocus.focus()}
 document.getElementById("igx").onclick=closeIG;sc.addEventListener("click",()=>{if(!igb.hidden)closeIG()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!igb.hidden)closeIG()});
 renderIG("all");
-document.getElementById("book").addEventListener("submit",e=>{e.preventDefault();const f=e.target,ok=document.getElementById("bok");
- if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){ok.textContent="Add your name and a valid email address.";return}
- ok.textContent="Thanks, "+f.name.value.trim().split(" ")[0]+". This is a prototype, so nothing was sent yet.";f.reset()});
+
 route();
 
 const opts=document.getElementById("opts");const ostep=()=>{const f=opts.querySelector(".opt");return f?f.getBoundingClientRect().width+22:300};
