@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
-<script>{const h=location.hash.slice(1),m={cafe:"/cafe/",menu:"/cafe/#menu",playground:"/playground/","pg-book":"/playground/#pg-book",instagram:"/instagram/"};if(m[h])location.replace(m[h])}</script>
+<script>{const h=location.hash.slice(1),m={archive:"/archive/",cafe:"/cafe/",menu:"/cafe/#menu",playground:"/playground/","pg-book":"/playground/#pg-book",instagram:"/instagram/"};if(m[h])location.replace(m[h])}</script>
 </head>
 <body>
 <header class="top">
@@ -24,7 +24,7 @@
     <a class="logo" href="/">MINA<small>GALLERY &amp; CAFÉ</small></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="nav" id="main-nav" aria-label="Main">
-      <a href="/" aria-current="page">Now</a><a href="/#archive">Archive</a><a href="/cafe/">Café</a><a href="/playground/">Playground</a><a href="/instagram/">Instagram</a><a href="/#visit">Visit</a><a href="/#call">Propose a show</a>
+      <a href="/" aria-current="page">Now</a><a href="/archive/">Archive</a><a href="/cafe/">Café</a><a href="/playground/">Playground</a><a href="/instagram/">Instagram</a><a href="/#visit">Visit</a><a href="/#call">Propose a show</a>
     </nav>
   </div>
 </header>
@@ -38,7 +38,7 @@
       <h1>MINA<span class="thin">Contemporary &amp; digital art, with good coffee</span></h1>
       <p class="lede">A small gallery and café where artists and (digital) art lovers meet. New work every month, openings you can walk into, coffee while you look.</p>
       <div class="btns">
-        <a class="btn solid" href="#archive">See the exhibitions <span class="arr">→</span></a>
+        <a class="btn solid" href="/archive/">See the exhibitions <span class="arr">→</span></a>
         <a class="btn" href="#visit">Plan your visit</a>
       </div>
     </div>
@@ -51,32 +51,9 @@
         <dt>Open</dt><dd>Every day 08:00 – 18:00</dd>
         <dt>Before</dt><dd>Ganbrood, Oct 2026</dd>
       </dl>
-      <div class="no"><span>Wall label No. 01</span><button class="chip" style="padding:4px 8px" data-open="menmachine">Read more</button></div>
+      <div class="no"><span>Wall label No. 01</span><a class="chip" style="padding:4px 8px;text-decoration:none" href="/archive/#menmachine">Read more</a></div>
     </aside>
   </div>
-</section>
-
-<section class="band" id="archive" aria-labelledby="arch-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="mono muted">Archive 2024 – 2026 · 18 shows</div><h2 id="arch-h">Everything that hung on our walls</h2></div>
-      <div class="filters" role="group" aria-label="Filter exhibitions">
-        <button class="chip" aria-pressed="true" data-f="all">All</button>
-        <button class="chip" aria-pressed="false" data-f="2026">2026</button>
-        <button class="chip" aria-pressed="false" data-f="2025">2025</button>
-        <button class="chip" aria-pressed="false" data-f="2024">2024</button>
-        <button class="chip" aria-pressed="false" data-f="solo">Solo</button>
-        <button class="chip" aria-pressed="false" data-f="group">Group</button>
-        <button class="chip" aria-pressed="false" data-f="digital">Digital</button>
-        <button class="chip" aria-pressed="false" data-f="workshop">Workshop</button>
-      </div>
-    </div>
-    <div class="wallbar">
-      <div class="counter mono" aria-live="polite">Wall label No. <b id="cnum">01</b> / <span id="ctot">16</span></div>
-      <div class="arrows"><button id="prev" aria-label="Previous work">←</button><button id="next" aria-label="Next work">→</button></div>
-    </div>
-  </div>
-  <div class="wrap"><div class="wall" id="wall" tabindex="0" aria-label="Exhibition wall, scroll sideways"></div></div>
 </section>
 
 <section class="band cafe-teaser" aria-labelledby="cafe-teaser-h">
@@ -214,17 +191,6 @@
   </div>
 </footer>
 
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
-  <button class="x" id="dx" aria-label="Close">×</button>
-  <div class="mono muted" id="d-no"></div>
-  <div class="poster"><img id="d-img" alt=""></div>
-  <h3 id="d-title"></h3>
-  <div class="ttl" id="d-artist" style="font-style:italic;font-size:20px;margin:6px 0 14px"></div>
-  <dl class="mono" id="d-dl" style="display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 18px;font-size:12px"></dl>
-  <p id="d-text"></p>
-  <div class="note" id="d-note"></div>
-</aside>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ArtGallery","name":"MINA Gallery & Café","address":{"@type":"PostalAddress","streetAddress":"Weteringschans 69","addressLocality":"Amsterdam","addressCountry":"NL"},"telephone":"+31620368280","foundingDate":"2018","url":"https://minagallery.nl/"}

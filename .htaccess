@@ -9,14 +9,32 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.minagallery\.nl$ [NC]
 RewriteRule ^ https://minagallery.nl%{REQUEST_URI} [R=301,L,NE]
 
+# Exposities met een eigen kaart in het archief: openen direct
+RewriteRule ^dutchtide\-exhibition/?$ /archive/#dutchtide [R=301,L,NE]
+RewriteRule ^telescore\-project\-exhibition\-amsterdam/?$ /archive/#telescore [R=301,L,NE]
+RewriteRule ^echos\-in\-the\-wild/?$ /archive/#echoes [R=301,L,NE]
+RewriteRule ^mimi\-yamanaka/?$ /archive/#mimi [R=301,L,NE]
+RewriteRule ^orange\-feest/?$ /archive/#orange [R=301,L,NE]
+RewriteRule ^szilvia\-medgyesi\-emotional\-landscapes/?$ /archive/#szilvia [R=301,L,NE]
+RewriteRule ^point\-of\-stability\-saeed\-zam\-zam/?$ /archive/#saeed [R=301,L,NE]
+RewriteRule ^dmytro\-exposition/?$ /archive/#dmytro [R=301,L,NE]
+RewriteRule ^emelly\-velasco\-exhibition/?$ /archive/#emelly [R=301,L,NE]
+RewriteRule ^emelly\-velasco\-polariteit/?$ /archive/#emelly [R=301,L,NE]
+RewriteRule ^beading\-workshop/?$ /archive/#beading [R=301,L,NE]
+RewriteRule ^roxanne\-exhibition/?$ /archive/#roxxane [R=301,L,NE]
+RewriteRule ^wessam\-matouk/?$ /archive/#wessam [R=301,L,NE]
+RewriteRule ^oana\-maria\-exposition/?$ /archive/#oana [R=301,L,NE]
+RewriteRule ^kirilla\-mihai\-exposition/?$ /archive/#kirillai [R=301,L,NE]
+RewriteRule ^ioana\-exposition/?$ /archive/#ioana [R=301,L,NE]
+RewriteRule ^petemoei\-exposition/?$ /archive/#petemoei [R=301,L,NE]
 # Oude WordPress-adressen (sitemap 15-12-2026) -> juiste plek op de nieuwe site
-RewriteRule ^(alla\-prima\-portraiture\-with\-julia\-sterland|amsterdam\-sketchbook\-social|antonio\-kelly|antonio\-kelly\-2|artist\-meetup|beading\-workshop|calverita\-workshop|category/artists|category/exhibition|category/uncategorized|chloe\-blobs|chloe\-blobs\-2|christmas\-workshop|clyde\-jimenez|clyde\-jimenez\-2|crypto\-art\-museum\-ams|dmytro\-exposition|dutchtide\-exhibition|echoes|echoes\-2|echos\-in\-the\-wild|emelly\-velasco\-exhibition|emelly\-velasco\-polariteit|events|gallery|hello\-world|hello\-world\-2|hello\-world\-3|ioana\-exposition|kathrine\-koehler|kathrine\-koehler\-2|kirilla\-mihai\-exposition|levi\-fleming|levi\-fleming\-2|luis\-miles|luis\-miles\-2|mimi\-yamanaka|my\-life|my\-life\-2|oana\-maria\-exposition|orange\-feest|petemoei\-exposition|point\-of\-stability\-saeed\-zam\-zam|rebellious\-heart|rebellious\-heart\-2|reclusion|reclusion\-2|renna\-daugherty|renna\-daugherty\-2|reunion|reunion\-2|root\-to\-resonance|roxanne\-exhibition|stephanie\-russell|stephanie\-russell\-2|stories|stories\-2|szilvia\-medgyesi\-emotional\-landscapes|telescore\-project\-exhibition\-amsterdam|the\-originals|the\-originals\-2|transparent|transparent\-2|wessam\-matouk)/?$ /#archive [R=301,L,NE]
+RewriteRule ^(alla\-prima\-portraiture\-with\-julia\-sterland|amsterdam\-sketchbook\-social|antonio\-kelly|antonio\-kelly\-2|artist\-meetup|beading\-workshop|calverita\-workshop|category/artists|category/exhibition|category/uncategorized|chloe\-blobs|chloe\-blobs\-2|christmas\-workshop|clyde\-jimenez|clyde\-jimenez\-2|crypto\-art\-museum\-ams|dmytro\-exposition|dutchtide\-exhibition|echoes|echoes\-2|echos\-in\-the\-wild|emelly\-velasco\-exhibition|emelly\-velasco\-polariteit|events|gallery|hello\-world|hello\-world\-2|hello\-world\-3|ioana\-exposition|kathrine\-koehler|kathrine\-koehler\-2|kirilla\-mihai\-exposition|levi\-fleming|levi\-fleming\-2|luis\-miles|luis\-miles\-2|mimi\-yamanaka|my\-life|my\-life\-2|oana\-maria\-exposition|orange\-feest|petemoei\-exposition|point\-of\-stability\-saeed\-zam\-zam|rebellious\-heart|rebellious\-heart\-2|reclusion|reclusion\-2|renna\-daugherty|renna\-daugherty\-2|reunion|reunion\-2|root\-to\-resonance|roxanne\-exhibition|stephanie\-russell|stephanie\-russell\-2|stories|stories\-2|szilvia\-medgyesi\-emotional\-landscapes|telescore\-project\-exhibition\-amsterdam|the\-originals|the\-originals\-2|transparent|transparent\-2|wessam\-matouk)/?$ /archive/ [R=301,L]
 RewriteRule ^(author/sebas_mathas_1985|cart|checkout|my\-account|sample\-page|shop|test\-home\-page)/?$ / [R=301,L,NE]
-# Eigen pagina's sinds 17-12-2026 (waren #cafe, #playground, #instagram op de one-pager)
-RewriteRule ^(cafe|playground|instagram)$ /$1/ [R=301,L]
+# Eigen pagina's sinds 17-12-2026 (waren #archive, #cafe, #playground, #instagram op de one-pager)
+RewriteRule ^(archive|cafe|playground|instagram)$ /$1/ [R=301,L]
 RewriteRule ^(contact|vacancies)/?$ /#visit [R=301,L,NE]
 RewriteRule ^(meeting\-room\-for\-rent\-amsterdam\-city\-center|vergader\-ruimte\-te\-huur\-amsterdam\-centrum)/?$ /playground/ [R=301,L]
-RewriteRule ^category/ /#archive [R=301,L,NE]
+RewriteRule ^category/ /archive/ [R=301,L]
 RewriteRule ^(feed|comments/feed)/?$ / [R=301,L]
 # WordPress-restanten en scans: niet meer bestaand
 RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json) - [G,L]
