@@ -12,9 +12,10 @@ RewriteRule ^ https://minagallery.nl%{REQUEST_URI} [R=301,L,NE]
 # Oude WordPress-adressen (sitemap 15-12-2026) -> juiste plek op de nieuwe site
 RewriteRule ^(alla\-prima\-portraiture\-with\-julia\-sterland|amsterdam\-sketchbook\-social|antonio\-kelly|antonio\-kelly\-2|artist\-meetup|beading\-workshop|calverita\-workshop|category/artists|category/exhibition|category/uncategorized|chloe\-blobs|chloe\-blobs\-2|christmas\-workshop|clyde\-jimenez|clyde\-jimenez\-2|crypto\-art\-museum\-ams|dmytro\-exposition|dutchtide\-exhibition|echoes|echoes\-2|echos\-in\-the\-wild|emelly\-velasco\-exhibition|emelly\-velasco\-polariteit|events|gallery|hello\-world|hello\-world\-2|hello\-world\-3|ioana\-exposition|kathrine\-koehler|kathrine\-koehler\-2|kirilla\-mihai\-exposition|levi\-fleming|levi\-fleming\-2|luis\-miles|luis\-miles\-2|mimi\-yamanaka|my\-life|my\-life\-2|oana\-maria\-exposition|orange\-feest|petemoei\-exposition|point\-of\-stability\-saeed\-zam\-zam|rebellious\-heart|rebellious\-heart\-2|reclusion|reclusion\-2|renna\-daugherty|renna\-daugherty\-2|reunion|reunion\-2|root\-to\-resonance|roxanne\-exhibition|stephanie\-russell|stephanie\-russell\-2|stories|stories\-2|szilvia\-medgyesi\-emotional\-landscapes|telescore\-project\-exhibition\-amsterdam|the\-originals|the\-originals\-2|transparent|transparent\-2|wessam\-matouk)/?$ /#archive [R=301,L,NE]
 RewriteRule ^(author/sebas_mathas_1985|cart|checkout|my\-account|sample\-page|shop|test\-home\-page)/?$ / [R=301,L,NE]
-RewriteRule ^(cafe)/?$ /#cafe [R=301,L,NE]
+# Eigen pagina's sinds 17-12-2026 (waren #cafe, #playground, #instagram op de one-pager)
+RewriteRule ^(cafe|playground|instagram)$ /$1/ [R=301,L]
 RewriteRule ^(contact|vacancies)/?$ /#visit [R=301,L,NE]
-RewriteRule ^(meeting\-room\-for\-rent\-amsterdam\-city\-center|vergader\-ruimte\-te\-huur\-amsterdam\-centrum)/?$ /#playground [R=301,L,NE]
+RewriteRule ^(meeting\-room\-for\-rent\-amsterdam\-city\-center|vergader\-ruimte\-te\-huur\-amsterdam\-centrum)/?$ /playground/ [R=301,L]
 RewriteRule ^category/ /#archive [R=301,L,NE]
 RewriteRule ^(feed|comments/feed)/?$ / [R=301,L]
 # WordPress-restanten en scans: niet meer bestaand

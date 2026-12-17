@@ -11,7 +11,8 @@ $json = isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'appli
 function done($ok, $anchor) {
     global $json;
     if ($json) { header('Content-Type: application/json; charset=utf-8'); echo json_encode(['ok' => $ok]); exit; }
-    header('Location: /?sent=' . ($ok ? '1' : '0') . '#' . $anchor, true, 303); exit;
+    $page = $anchor === 'pg-book' ? '/playground/' : '/';
+    header('Location: ' . $page . '?sent=' . ($ok ? '1' : '0') . '#' . $anchor, true, 303); exit;
 }
 function field($k, $max = 200) {
     $v = (isset($_POST[$k]) && is_string($_POST[$k])) ? trim($_POST[$k]) : '';
@@ -22,7 +23,7 @@ function oneline($v) { return preg_replace('/[\r\n\t]+/', ' ', $v); }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Location: /', true, 303); exit; }
 
 $form = field('form', 20) === 'playground' ? 'playground' : 'proposal';
-$anchor = $form === 'playground' ? 'playground' : 'call';
+$anchor = $form === 'playground' ? 'pg-book' : 'call';
 
 // Bots: verborgen veld ingevuld of binnen 3 seconden verstuurd -> doen alsof het gelukt is, niets mailen.
 $t = (int) field('t', 20);
