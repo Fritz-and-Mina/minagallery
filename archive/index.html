@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archive · Every exhibition at MINA Gallery &amp; Café, Amsterdam</title>
+<link rel="canonical" href="https://minagallery.nl/archive/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://minagallery.nl/archive/">
+<meta property="og:title" content="Archive · Every exhibition at MINA Gallery &amp; Café, Amsterdam"><meta property="og:description" content="Every exhibition at MINA Gallery &amp; Café since 2024: solo and group shows, digital and crypto art and workshops at Weteringschans 69, opposite the Rijksmuseum in Amsterdam.">
+<meta property="og:image" content="https://minagallery.nl/img/dutchtide.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Every exhibition at MINA Gallery &amp; Café since 2024: solo and group shows, digital and crypto art and workshops at Weteringschans 69, opposite the Rijksmuseum in Amsterdam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/">MINA<small>GALLERY &amp; CAFÉ</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="nav" id="main-nav" aria-label="Main">
+      <a href="/">Now</a><a href="/archive/" aria-current="page">Archive</a><a href="/cafe/">Café</a><a href="/playground/">Playground</a><a href="/instagram/">Instagram</a><a href="/#visit">Visit</a><a href="/#call">Propose a show</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band" id="archive" aria-labelledby="arch-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="mono muted">Archive 2024 – 2026 · 18 shows</div><h1 id="arch-h" class="as-h2">Everything that hung on our walls</h1></div>
+      <div class="filters" role="group" aria-label="Filter exhibitions">
+        <button class="chip" aria-pressed="true" data-f="all">All</button>
+        <button class="chip" aria-pressed="false" data-f="2026">2026</button>
+        <button class="chip" aria-pressed="false" data-f="2025">2025</button>
+        <button class="chip" aria-pressed="false" data-f="2024">2024</button>
+        <button class="chip" aria-pressed="false" data-f="solo">Solo</button>
+        <button class="chip" aria-pressed="false" data-f="group">Group</button>
+        <button class="chip" aria-pressed="false" data-f="digital">Digital</button>
+        <button class="chip" aria-pressed="false" data-f="workshop">Workshop</button>
+      </div>
+    </div>
+    <div class="wallbar">
+      <div class="counter mono" aria-live="polite">Wall label No. <b id="cnum">01</b> / <span id="ctot">16</span></div>
+      <div class="arrows"><button id="prev" aria-label="Previous work">←</button><button id="next" aria-label="Next work">→</button></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="wall" id="wall" tabindex="0" aria-label="Exhibition wall, scroll sideways"></div></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-id"><div class="foot-name">MINA Gallery</div><address>Weteringschans 69<br>1017 RX, Amsterdam</address></div>
+    <div class="cols">
+      <div><div class="mono">Open</div><p style="opacity:.8">Gallery &amp; Café<br>Every day 08:00 – 18:00</p></div>
+      <div><div class="mono">News</div><p style="opacity:.8">Openings and new shows: follow <a href="https://www.instagram.com/minagallery.cafe/" target="_blank" rel="noopener">@minagallery.cafe</a>.</p></div>
+      <div><div class="mono">Next door</div><p style="opacity:.8"><a href="https://thefritzamsterdam.com/book/" target="_blank" rel="noopener">The Fritz Hotel Amsterdam</a>: book a room<br><a href="https://weteringschansoffices.nl/" target="_blank" rel="noopener">Weteringschans Offices</a>: book an office</p></div>
+      <div><div class="mono">Follow</div><p style="opacity:.8"><a href="https://www.instagram.com/minagallery.cafe/" target="_blank" rel="noopener">Instagram @minagallery.cafe</a><br>+31 6 2036 8280</p></div>
+    </div>
+    <div class="proto">Playground images are artist impressions.</div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+  <button class="x" id="dx" aria-label="Close">×</button>
+  <div class="mono muted" id="d-no"></div>
+  <div class="poster"><img id="d-img" alt=""></div>
+  <h3 id="d-title"></h3>
+  <div class="ttl" id="d-artist" style="font-style:italic;font-size:20px;margin:6px 0 14px"></div>
+  <dl class="mono" id="d-dl" style="display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 18px;font-size:12px"></dl>
+  <p id="d-text"></p>
+  <div class="note" id="d-note"></div>
+</aside>
+
+<script src="/assets/shared.js"></script>
+<script src="/assets/archive.js"></script>
+</body>
+</html>
